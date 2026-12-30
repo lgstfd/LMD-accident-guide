@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>사고 현장 대응 가이드</title>
+<meta property="og:title" content="사고 현장 대응 가이드">
+<meta property="og:description" content="사고가 났을 때 현장에서 보는 참고 자료입니다.">
 <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
 <meta name="googlebot" content="noindex, nofollow">
 <meta name="theme-color" content="#ffffff">
@@ -695,9 +697,21 @@ const ROLES={
 };
 const ROLE='pro';
 
-/* 배포 정보 — 주소의 c · t 값 */
+/* 배포 정보 — 회사명은 주소의 ?c=, 연락처는 서버로 가지 않는 #t= 에 둔다. 예전 주소(?c=…&t=…)도 그대로 읽는다 */
 const QS=(()=>{ try{ return new URLSearchParams(location.search); }catch(e){ return new URLSearchParams(''); } })();
-const PARTNER=(QS.get('c')||'').slice(0,24);
+const COKEY='guide-co1';
+const CO=(()=>{
+  const m=/^#t=([\w-]*)/.exec(location.hash); let t=QS.get('t'), old=null;
+  if(m){ try{ t=new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))); }catch(e){ t=''; } }
+  let c=(QS.get('c')||'').trim().slice(0,24);
+  try{ old=JSON.parse(localStorage.getItem(COKEY)||'null'); }catch(e){}
+  /* 홈 화면 아이콘이 주소 뒷부분을 빠뜨리고 열릴 때 이 기기에 남은 값으로 채운다 */
+  if(old&&old.c&&t==null&&(!c||c===old.c)){ c=old.c; t=old.t; }
+  if(c){ try{ localStorage.setItem(COKEY,JSON.stringify({c,t:t||''})); }catch(e){} }
+  return {c,t:t||''};
+})();
+window.addEventListener('hashchange',()=>{ if(/^#t=/.test(location.hash)) location.reload(); });
+const PARTNER=CO.c;
 const PNAME=PARTNER||'회사';
 const fillP=t=>String(t).split('@@P@@').join(PNAME);
 function fillNodes(){
@@ -707,7 +721,7 @@ function fillNodes(){
 new MutationObserver(fillNodes).observe(document.documentElement,{childList:true,subtree:true});
 /* t = 대표|담당자1|담당자2 (이름:번호 형식) */
 const CONTACTS=(()=>{
-  const raw=(QS.get('t')||'').slice(0,140);
+  const raw=CO.t.slice(0,140);
   if(!raw) return [];
   const LABEL=['대표','사고처리 담당','사고처리 담당'];
   return raw.split('|').slice(0,3).map((x,i)=>{
@@ -719,7 +733,8 @@ const CONTACTS=(()=>{
   }).filter(Boolean);
 })();
 
-const REV='2026.12.30';
+const telFmt=t=>{ const d=t.replace(/\D/g,''); return /^\+/.test(t)?t:/^1\d{7}$/.test(d)?d.replace(/(\d{4})(\d{4})/,'$1-$2'):/^02\d{7,8}$/.test(d)?d.replace(/(02)(\d{3,4})(\d{4})/,'$1-$2-$3'):/^0\d{9,10}$/.test(d)?d.replace(/(\d{3})(\d{3,4})(\d{4})/,'$1-$2-$3'):t; };
+const REV='2026.12.31';
 
 
 
@@ -1813,7 +1828,7 @@ function progress(){
 const FIRST={fire:"불이나 연기가 남아 있으면 대피가 먼저입니다.", water:"물이 계속 나오면 물부터 멈추고, 젖은 콘센트에는 손대지 않는 것이 좋습니다.",
   break:"깨진 조각이나 떨어질 물건이 있으면 주변 안전을 먼저 확인하는 것이 좋습니다.", body:"상태 확인과 병원 안내가 먼저입니다."};
 const telHTML=()=>CONTACTS.length?'<div class="tels">'+CONTACTS.map(c=>
-  '<a class="tel" href="tel:'+esc(c.tel)+'"><b>'+esc(c.label)+'</b>'+(c.name?'<i>'+esc(c.name)+'</i>':'')+'<span>'+esc(c.tel)+'</span></a>').join('')+'</div>':'';
+  '<a class="tel" href="tel:'+esc(c.tel)+'"><b>'+esc(c.label)+'</b>'+(c.name?'<i>'+esc(c.name)+'</i>':'')+'<span>'+esc(telFmt(c.tel))+'</span></a>').join('')+'</div>':'';
 function firstHTML(){
   if(EDIT||!S.type||node==='type') return '';
   if(node==='injury'||(S.type==='body'&&node==='harm')) return '<div class="first">'+lines(FIRST[S.type])+'</div>';

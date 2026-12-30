@@ -5,147 +5,118 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>배포 준비 — 사고 현장 대응 가이드</title>
 <meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
 <style>
 :root{
-  --ink:#111; --ash:#39393b; --mute:#707072; --stone:#9e9ea0;
-  --canvas:#fff; --cloud:#f5f5f5; --hair:#e5e5e5; --hair-soft:#efefef; --acc:#d30005;
+  --ink:#111; --ash:#39393b; --mute:#707072; --stone:#8a8a8c;
+  --canvas:#fff; --cloud:#f5f5f5; --hair:#e5e5e5; --acc:#d30005; --info:#1151ff;
   --r-sm:10px; --r-md:14px; --r-full:9999px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
 body{background:var(--canvas);color:var(--ink);word-break:keep-all;text-wrap:pretty;
-  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,sans-serif;
+  font-family:"Pretendard Variable","Pretendard",-apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif;
   font-size:16px;font-weight:500;line-height:1.5;-webkit-font-smoothing:antialiased}
 .wrap{max-width:620px;margin:0 auto;padding:26px 22px calc(40px + env(safe-area-inset-bottom))}
 h1{font-size:26px;font-weight:500;letter-spacing:-.03em;margin:0 0 6px}
-.sub{font-size:14px;color:var(--mute);margin:0 0 26px;line-height:1.55}
-.bar{height:3px;background:var(--ink);margin-bottom:24px}
-
-.step{margin-bottom:30px}
-.st{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.st em{font-style:normal;flex:none;width:24px;height:24px;border-radius:var(--r-full);
-  background:var(--ink);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
-.st b{font-size:17px;font-weight:500;letter-spacing:-.02em}
-.sd{font-size:13.5px;color:var(--mute);margin:0 0 12px 34px;line-height:1.55}
-
-.fld{margin-left:34px}
-.fld input{width:100%;border:none;background:var(--cloud);border-radius:var(--r-sm);
-  padding:15px 16px;font:inherit;font-size:17px;color:var(--ink);
-  box-shadow:inset 0 0 0 1.5px var(--hair)}
-.fld input::placeholder{color:var(--stone)}
-.fld input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
-
-.pair{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.pair .pl{flex:none;width:96px;font-size:12.5px;color:var(--mute)}
-.pair input{border:none;background:var(--cloud);border-radius:var(--r-sm);
-  padding:12px 13px;font:inherit;font-size:15px;color:var(--ink);min-width:0;
-  box-shadow:inset 0 0 0 1.5px var(--hair)}
-.pair input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
-.pair .nm{width:78px;flex:none}
-.pair .tl{flex:1}
-.warn{margin:12px 0 0;font-size:12px;color:var(--mute);line-height:1.6}
-@media (max-width:420px){
-  .pair{flex-wrap:wrap}
-  .pair .pl{width:100%;margin-bottom:2px}
-  .pair .nm{width:72px}
-}
-
-.pair{display:flex;align-items:center;gap:8px;margin-bottom:8px}
-.pair .pl{flex:none;width:96px;font-size:12.5px;color:var(--mute)}
-.pair input{border:none;background:var(--cloud);border-radius:var(--r-sm);
-  padding:12px 13px;font:inherit;font-size:15px;color:var(--ink);min-width:0;
-  box-shadow:inset 0 0 0 1.5px var(--hair)}
-.pair input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
-.pair .nm{width:78px;flex:none}
-.pair .tl{flex:1}
-.warn{margin:12px 0 0;font-size:12px;color:var(--mute);line-height:1.6}
-@media (max-width:420px){
-  .pair{flex-wrap:wrap}
-  .pair .pl{width:100%;margin-bottom:2px}
-  .pair .nm{width:72px}
-}
-
-.out{margin-left:34px}
-.card{background:var(--cloud);border-radius:var(--r-md);padding:22px;text-align:center}
-.card canvas{width:230px;height:230px;display:block;margin:0 auto 14px;background:#fff;
-  border-radius:8px;padding:10px}
-.card .cap{font-size:14px;font-weight:500;color:var(--ink)}
-.card .lnk{font-size:11px;color:var(--mute);margin-top:8px;word-break:break-all;line-height:1.55}
-.empty{background:var(--cloud);border-radius:var(--r-md);padding:34px 20px;text-align:center;
-  font-size:14px;color:var(--stone)}
-
-.row{display:flex;gap:8px;margin-top:12px}
-button{flex:1;border:none;border-radius:var(--r-full);font:inherit;font-size:15px;font-weight:500;
+.sub{font-size:15px;color:var(--mute);margin:0 0 20px;line-height:1.55}
+.old{border-top:3px solid var(--ink);border-bottom:1px solid var(--hair);margin-bottom:30px}
+.old summary{padding:14px 0;font-size:15px;cursor:pointer;color:var(--ash)}
+.old div{display:flex;gap:8px;padding-bottom:14px}
+.old p{margin:0;padding:0 0 14px;font-size:14px;color:var(--mute)}
+section{margin-bottom:38px}
+h2{display:flex;align-items:baseline;gap:9px;margin:0 0 4px;font-size:19px;font-weight:500;letter-spacing:-.02em}
+h2 i{font-style:normal;font-weight:600;color:var(--info)}
+.sd{font-size:14px;color:var(--mute);margin:0 0 12px;line-height:1.55}
+input{width:100%;min-width:0;border:none;background:var(--cloud);border-radius:var(--r-sm);
+  padding:14px 15px;font:inherit;font-size:16px;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--hair)}
+input::placeholder{color:var(--stone)}
+input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)}
+input.bad{box-shadow:inset 0 0 0 2px var(--acc)}
+.pair{display:grid;grid-template-columns:112px 96px minmax(0,1fr);gap:4px 8px;align-items:center;margin-bottom:10px}
+.pair label{font-size:14px;color:var(--ash)}
+.er{grid-column:2/-1;font-size:14px;line-height:1.45;color:var(--acc)} .er:empty{display:none} .er.soft{color:var(--mute)}
+.warn{margin:12px 0 0;font-size:14px;color:var(--mute);line-height:1.6}
+@media (max-width:460px){.pair{grid-template-columns:92px minmax(0,1fr)} .pair label,.er{grid-column:1/-1}}
+button,.btn{flex:1;display:block;border:none;border-radius:var(--r-full);font:inherit;font-size:16px;font-weight:500;text-align:center;text-decoration:none;
   padding:14px 18px;cursor:pointer;background:var(--cloud);color:var(--ink)}
-button.pri{background:var(--ink);color:#fff}
-button:active{opacity:.7}
-button[disabled]{opacity:.35;cursor:default}
-
-.note{margin-left:34px;margin-top:12px;font-size:12.5px;color:var(--mute);line-height:1.6}
-.foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--hair);
-  font-size:12px;color:var(--stone);line-height:1.6}
-.msg{margin-left:34px;margin-top:10px;font-size:13px;color:var(--acc);min-height:18px}
+.pri{background:var(--ink);color:#fff}
+button:active,.btn:active{opacity:.7}
+button:focus-visible,.btn:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.row{display:flex;gap:8px;margin-top:12px}
+.empty{background:var(--cloud);border-radius:var(--r-md);padding:26px 20px;text-align:center;font-size:15px;color:var(--mute)}
+/* 설치프로 화면에 보일 모습 */
+.pv{border:2px solid var(--info);border-radius:18px;background:var(--cloud);padding:16px 16px 14px}
+.pv p{margin:0 0 12px;font-size:16px;line-height:1.5} .pv p b{color:var(--info);font-weight:500}
+.tel{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;margin-top:8px;padding:11px 16px;border:1.5px solid var(--hair);border-radius:24px;background:#fff}
+.tel b{font-size:14px;font-weight:500;color:var(--mute)} .tel i{font-style:normal;font-size:15px} .tel span{margin-left:auto;font-size:17px;color:var(--info)}
+.pv .no{margin:0;font-size:14px;color:var(--mute)} .co{margin:8px 0 0;font-size:14px;color:var(--mute)}
+h3{margin:22px 0 8px;font-size:16px;font-weight:600}
+.txt{background:var(--cloud);border-radius:var(--r-md);padding:16px 18px;font-size:15px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.card{background:var(--cloud);border-radius:var(--r-md);padding:20px;text-align:center}
+.card img{display:block;width:230px;max-width:100%;margin:0 auto;background:#fff;border-radius:8px;image-rendering:pixelated}
+.card p{margin:10px 0 0;font-size:15px}
+.msg{margin-top:10px;font-size:15px;color:var(--info);min-height:23px}
+.pt{margin:0;padding:0;list-style:none} .pt li{padding:10px 0 10px 14px;border-left:2px solid var(--hair);margin-bottom:8px;font-size:15px;color:var(--ash);line-height:1.55}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>배포 준비</h1>
-  <p class="sub">사고 현장 대응 가이드를 설치프로에게 배포하기 위한 화면입니다.<br>
-    회사명을 입력하면 전용 주소와 QR 코드가 만들어집니다.</p>
-  <div class="bar"></div>
+  <p class="sub">사고 현장 대응 가이드를 소속 설치프로에게 배포하기 위한 화면입니다.<br>회사명과 연락처를 입력하면 전용 주소와 QR 코드가 만들어집니다.</p>
 
-  <div class="step">
-    <div class="st"><em>1</em><b>회사명을 입력해주세요</b></div>
+  <details class="old"><summary>전에 만든 주소를 고치는 경우</summary>
+    <div><input id="oldUrl" type="text" placeholder="전에 만든 주소 붙여넣기" aria-label="전에 만든 주소" autocomplete="off"><button id="bOld" type="button" style="flex:none">불러오기</button></div>
+    <p id="oldMsg">주소를 붙여넣으면 아래 칸이 채워집니다.</p>
+  </details>
+
+  <section>
+    <h2><i>1</i>회사명을 입력해주세요</h2>
     <p class="sd">입력하신 이름이 가이드 화면 하단에 표시됩니다.</p>
-    <div class="fld">
-      <input id="name" type="text" maxlength="24" placeholder="예) ○○로지스" autocomplete="organization">
-    </div>
-  </div>
+    <input id="name" type="text" maxlength="24" placeholder="예) ○○로지스" autocomplete="organization" aria-label="회사명">
+  </section>
 
-  <div class="step">
-    <div class="st"><em>2</em><b>연락처를 입력해주세요</b></div>
-    <p class="sd">사고 발생 시 설치프로가 바로 연락할 수 있도록 가이드 화면에 표시됩니다.
-      번호를 누르면 바로 전화가 걸립니다. 비워두시면 표시되지 않습니다.</p>
-    <div class="fld">
-      <div class="pair"><span class="pl">대표</span>
-        <input class="nm" id="n0" type="text" maxlength="12" placeholder="성함">
-        <input class="tl" id="t0" type="tel" maxlength="20" placeholder="연락처" inputmode="tel"></div>
-      <div class="pair"><span class="pl">사고처리 담당 1</span>
-        <input class="nm" id="n1" type="text" maxlength="12" placeholder="성함">
-        <input class="tl" id="t1" type="tel" maxlength="20" placeholder="연락처" inputmode="tel"></div>
-      <div class="pair"><span class="pl">사고처리 담당 2</span>
-        <input class="nm" id="n2" type="text" maxlength="12" placeholder="성함">
-        <input class="tl" id="t2" type="tel" maxlength="20" placeholder="연락처" inputmode="tel"></div>
-      <p class="warn">개인 휴대폰 번호보다 업무용 번호를 권장드립니다. 입력하신 번호는 주소에만 사용되며 어디에도 저장되지 않습니다.</p>
-    </div>
-    <div class="msg" id="msg"></div>
-  </div>
+  <section>
+    <h2><i>2</i>연락처를 입력해주세요</h2>
+    <p class="sd">사고가 났을 때 설치프로가 눌러서 바로 전화할 수 있습니다. 비워두시면 표시되지 않습니다.</p>
+    <div id="ppl"></div>
+    <p class="warn">개인 휴대폰보다 업무용 번호를 권장드립니다.</p>
+  </section>
 
-  <div class="step">
-    <div class="st"><em>3</em><b>QR 코드를 저장해주세요</b></div>
-    <p class="sd">아래 QR을 길게 눌러 저장하시거나 화면을 캡처해 사용하시면 됩니다.</p>
-    <div class="out" id="out">
-      <div class="empty">회사명을 입력하면 여기에 표시됩니다.</div>
-    </div>
-    <div class="row" style="margin-left:34px">
-      <button class="pri" id="bShare" disabled>주소 공유</button>
-      <button id="bCopy" disabled>주소 복사</button>
-    </div>
-    <p class="note">QR을 찍으면 설치프로용 화면이 열립니다. 협력사 담당자용 · LM용 화면과는 별도 주소입니다.</p>
-  </div>
+  <section>
+    <h2><i>3</i>설치프로 화면을 확인해주세요</h2>
+    <p class="sd">다친 분이 있거나 피해가 큰 사고에서 이렇게 보입니다.</p>
+    <div id="pv"><div class="empty">회사명을 입력하면 여기에 표시됩니다.</div></div>
+    <div class="row" id="openRow" hidden><a class="btn" id="bOpen" target="_blank" rel="noopener">설치프로 화면 열어보기</a></div>
+  </section>
 
-  <div class="step">
-    <div class="st"><em>4</em><b>설치프로에게 전달해주세요</b></div>
-    <p class="sd">QR 코드 또는 주소를 전달하시면 됩니다. 받으신 분은 별도 설치 없이 바로 열 수 있고,
-      홈 화면에 추가하면 앱과 동일하게 사용할 수 있습니다.</p>
-  </div>
+  <section>
+    <h2><i>4</i>설치프로에게 전달해주세요</h2>
+    <p class="sd">메시지로 보내거나, QR 안내지를 저장해 전달하시면 됩니다.</p>
+    <div class="empty" id="wait">회사명을 입력하면 여기에 표시됩니다.</div>
+    <div id="give" hidden>
+      <h3>메시지로 보내기</h3>
+      <div class="txt" id="txt"></div>
+      <div class="row"><button class="pri" id="bShare" type="button">보내기</button><button id="bCopy" type="button">복사</button></div>
+      <h3>QR로 전달하기</h3>
+      <div class="card"><img id="qr" alt=""><p id="qrCap"></p></div>
+      <div class="row"><button id="bSave" type="button">QR 안내지 저장</button></div>
+      <div class="msg" id="msg" role="status"></div>
+    </div>
+  </section>
 
-  <div class="foot">
-    입력하신 회사명과 연락처는 주소에만 사용되며 어디에도 저장되지 않습니다.
-  </div>
+  <section>
+    <h2>알아두실 점</h2>
+    <ul class="pt" style="margin-top:12px">
+      <li>연락처가 바뀌면 새로 만들어 다시 전달해주세요. 이미 전달한 주소의 번호는 바뀌지 않습니다.</li>
+      <li>주소와 QR에는 입력하신 이름과 번호가 들어 있습니다. 소속 설치프로에게만 전달해주세요.</li>
+      <li>이 화면에 입력하신 내용은 따로 저장되지 않습니다. 만든 주소를 보관해두시면 나중에 불러와 고칠 수 있습니다.</li>
+    </ul>
+  </section>
 </div>
 
 <script>
@@ -2447,92 +2418,79 @@ var qrcode = function() {
 }(function () {
     return qrcode;
 }));
-
 </script>
 <script>
-const BASE = location.origin + location.pathname.replace(/setup\/?$/, '');
-const $ = id => document.getElementById(id);
-const nameEl=$('name'), out=$('out'), msg=$('msg');
-let curUrl='';
-
-function contactParam(){
-  const out=[];
-  for(let i=0;i<3;i++){
-    const nm=(document.getElementById('n'+i).value||'').trim();
-    const tel=(document.getElementById('t'+i).value||'').replace(/[^0-9+\-]/g,'');
-    out.push(tel ? (nm? nm+':'+tel : tel) : '');
-  }
-  while(out.length && !out[out.length-1]) out.pop();
-  return out.join('|');
-}
-
-function makeUrl(n){
-  const p=[];
-  if(n) p.push('c='+encodeURIComponent(n));
-  const t=contactParam();
-  if(t) p.push('t='+encodeURIComponent(t));
-  return BASE + (p.length ? '?'+p.join('&') : '');
-}
-
+const BASE=location.origin+location.pathname.replace(/setup\/?(index\.html)?$/,'');
+const $=id=>document.getElementById(id), WHO=['대표','사고처리 담당 1','사고처리 담당 2'];
+const esc=t=>String(t).replace(/[&<>"]/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
+$('ppl').innerHTML=WHO.map((w,i)=>'<div class="pair"><label for="n'+i+'">'+w+'</label>'+
+  '<input id="n'+i+'" type="text" maxlength="12" placeholder="성함" autocomplete="off">'+
+  '<input id="t'+i+'" type="tel" maxlength="20" placeholder="연락처" inputmode="tel" autocomplete="off" aria-label="'+w+' 연락처" aria-describedby="e'+i+'">'+
+  '<div class="er" id="e'+i+'"></div></div>').join('');
+const digits=t=>{ let d=String(t).trim(); const p=/^\+/.test(d); d=d.replace(/\D/g,''); return p&&d.indexOf('82')===0?'0'+d.slice(2).replace(/^0/,''):(p?'+':'')+d; };
+/* 010 은 11자리, 그 밖의 지역 · 인터넷 전화는 9~11자리, 1588 같은 대표번호는 8자리 */
+const okTel=d=>/^010\d{8}$/.test(d)||/^0(?!10)\d{8,10}$/.test(d)||/^1\d{7}$/.test(d)||/^\+\d{8,15}$/.test(d);
+const telFmt=d=>/^1\d{7}$/.test(d)?d.replace(/(\d{4})(\d{4})/,'$1-$2'):/^02\d{7,8}$/.test(d)?d.replace(/(02)(\d{3,4})(\d{4})/,'$1-$2-$3'):/^0\d{9,10}$/.test(d)?d.replace(/(\d{3})(\d{3,4})(\d{4})/,'$1-$2-$3'):d;
+const clean=t=>t.replace(/[|:]/g,' ').trim();
+const people=()=>WHO.map((w,i)=>({w,n:clean($('n'+i).value),d:digits($('t'+i).value)}));
+const b64=s=>{ let x=''; new TextEncoder().encode(s).forEach(c=>x+=String.fromCharCode(c)); return btoa(x).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); };
+const unb=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));
+/* 회사명은 ?c=, 연락처는 서버로 보내지 않는 # 뒤에 둔다 */
+function makeUrl(n,P){ const a=P.map(p=>p.d?(p.n?p.n+':'+p.d:p.d):''); while(a.length&&!a[a.length-1]) a.pop();
+  return BASE+'?c='+encodeURIComponent(n)+'#t='+b64(a.join('|')); }
+let URLNOW='', TXT='';
 function render(){
-  const n = nameEl.value.trim();
-  $('bShare').disabled = !n;
-  $('bCopy').disabled = !n;
-  if(!n){
-    out.innerHTML = '<div class="empty">회사명을 입력하면 여기에 표시됩니다.</div>';
-    curUrl=''; msg.textContent=''; return;
-  }
-  curUrl = makeUrl(n);
-  try{
-    const qr = qrcode(0, 'H');
-    qr.addData(curUrl);
-    qr.make();
-    out.innerHTML = '<div class="card">' + qr.createImgTag(6, 0, n + ' 배포용 QR') +
-      '<div class="cap">' + escape2(n) + ' 배포용</div>' +
-      '<div class="lnk">' + escape2(prettyUrl(curUrl)) + '</div></div>';
-    const img = out.querySelector('img');
-    if(img){ img.style.width='230px'; img.style.height='230px'; img.style.display='block';
-      img.style.margin='0 auto 14px'; img.style.background='#fff';
-      img.style.borderRadius='8px'; img.style.padding='10px'; img.style.imageRendering='pixelated'; }
-    msg.textContent='';
-  }catch(e){
-    out.innerHTML = '<div class="empty">QR을 만들지 못했습니다. 회사명을 짧게 입력해주세요.</div>';
-  }
+  const n=$('name').value.trim(), P=people(); let bad=0;
+  P.forEach((p,i)=>{ const e=$('e'+i), t=$('t'+i), wrong=p.d&&!okTel(p.d), lone=p.n&&!p.d; if(wrong) bad++;
+    const say=wrong&&document.activeElement!==t; t.classList.toggle('bad',!!say); t.setAttribute('aria-invalid',!!say);
+    e.className='er'+(lone?' soft':''); e.textContent=say?'번호 자릿수가 맞지 않습니다. 다시 확인해주세요.':lone&&document.activeElement!==t?'번호가 없으면 표시되지 않습니다.':''; });
+  const ok=n&&!bad, L=P.filter(p=>p.d);
+  URLNOW=ok?makeUrl(n,P):'';
+  $('pv').innerHTML=!n?'<div class="empty">회사명을 입력하면 여기에 표시됩니다.</div>':
+    '<div class="pv"><p><b>지금 바로 전화로</b> 공유할 건입니다.</p>'+(L.length?L.map(p=>'<div class="tel"><b>'+p.w+'</b><i>'+esc(p.n)+'</i><span>'+esc(telFmt(p.d))+'</span></div>').join(''):'<p class="no">연락처를 입력하지 않아 전화 버튼이 나오지 않습니다.</p>')+'</div><p class="co">화면 하단에는 '+esc(n)+' 배포라고 표시됩니다.</p>';
+  $('openRow').hidden=!ok; if(ok) $('bOpen').href=URLNOW; else $('bOpen').removeAttribute('href');
+  $('give').hidden=!ok; $('wait').hidden=!!ok; $('wait').textContent=bad?'번호를 확인하면 여기에 표시됩니다.':'회사명을 입력하면 여기에 표시됩니다.';
+  if(!ok) return;
+  TXT='['+n+'] 사고 현장 대응 가이드\n사고가 났을 때 현장에서 보는 참고 자료입니다. '+(L.length?'촬영할 부위와 연락할 번호를 볼 수 있습니다.':'촬영할 부위와 응대 방법을 볼 수 있습니다.')+'\n처음 열었을 때 홈 화면에 추가해두시면 다음부터 바로 열 수 있습니다.\n'+URLNOW;
+  $('txt').textContent=TXT;
+  const q=qrcode(0,'M'); q.addData(URLNOW); q.make();
+  $('qr').src=q.createDataURL(8,32); $('qr').alt=n+' 배포용 QR 코드'; $('qrCap').textContent=n+' 배포용';
+  render.q=q; render.n=n;
 }
-const prettyUrl = u => { try{ return decodeURIComponent(u); }catch(e){ return u; } };
-const escape2 = t => String(t).replace(/[&<>"]/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]));
-
-nameEl.oninput = render;
-['n0','t0','n1','t1','n2','t2'].forEach(id=>{
-  const el=document.getElementById(id); if(el) el.oninput=render;
-});
-['n0','t0','n1','t1','n2','t2'].forEach(id=>{
-  const el=document.getElementById(id); if(el) el.oninput=render;
-});
-
-$('bShare').onclick = () => {
-  if(!curUrl) return;
-  const n = nameEl.value.trim();
-  if(navigator.share){
-    navigator.share({title:'사고 현장 대응 가이드', text:n+' 배포용 가이드', url:curUrl}).catch(()=>{});
-  } else copy();
+const say=t=>{ $('msg').textContent=t; clearTimeout(say.t); say.t=setTimeout(()=>$('msg').textContent='',4000); };
+async function copy(){
+  let ok=false; try{ await navigator.clipboard.writeText(TXT); ok=true; }catch(e){}
+  if(!ok){ const a=document.createElement('textarea'); a.value=TXT; a.style.cssText='position:fixed;opacity:0'; document.body.appendChild(a); a.select(); try{ ok=document.execCommand('copy'); }catch(e){} a.remove(); }
+  const b=$('bCopy'); b.textContent=ok?'복사했습니다':'길게 눌러 복사'; setTimeout(()=>b.textContent='복사',2200);
+}
+$('bCopy').onclick=copy;
+if(!navigator.share){ $('bShare').hidden=true; $('bCopy').classList.add('pri'); $('bCopy').textContent='복사'; }
+$('bShare').onclick=()=>navigator.share({text:TXT}).catch(e=>{ if(e.name!=='AbortError') copy(); });
+/* QR 안내지 — 인쇄하거나 그림으로 전달 */
+function sheet(){
+  const q=render.q, n=render.n, W=1080, H=1440, c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
+  const F=(s,w)=>w+' '+s+'px "Pretendard Variable","Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+  g.fillStyle='#fff'; g.fillRect(0,0,W,H); g.fillStyle='#111'; g.textAlign='center'; g.textBaseline='alphabetic';
+  let s=68; g.font=F(s,600); g.fillText('사고 현장 대응 가이드',W/2,150);
+  s=44; do{ g.font=F(s,500); s-=2; }while(g.measureText(n).width>W-160&&s>20); g.fillStyle='#707072'; g.fillText(n,W/2,222);
+  const m=q.getModuleCount(), px=Math.floor(800/m), x0=Math.round((W-px*m)/2), y0=300; g.fillStyle='#000';
+  for(let r=0;r<m;r++) for(let k=0;k<m;k++) if(q.isDark(r,k)) g.fillRect(x0+k*px,y0+r*px,px,px);
+  const y=y0+px*m; g.fillStyle='#111'; g.font=F(44,600); g.fillText('휴대폰 카메라로 비추면 열립니다',W/2,y+110);
+  g.fillStyle='#39393b'; g.font=F(34,500); g.fillText('처음 열었을 때 홈 화면에 추가해두시면',W/2,y+172); g.fillText('다음부터 바로 열 수 있습니다.',W/2,y+220);
+  g.fillStyle='#707072'; g.font=F(27,500); g.fillText('의무적인 준수사항이 아닌 참고 자료입니다.',W/2,H-46);
+  return c;
+}
+$('bSave').onclick=()=>sheet().toBlob(b=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='사고현장대응가이드_QR_'+render.n.replace(/[\\/:*?"<>|\s]+/g,'_')+'.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),10000); say('저장했습니다. 저장되지 않으면 QR을 길게 눌러 저장해주세요.'); },'image/png');
+/* 전에 만든 주소 불러오기 — 예전 방식(?c=…&t=…)도 읽는다 */
+$('bOld').onclick=()=>{
+  const M=$('oldMsg'); try{
+    const s=($('oldUrl').value.match(/https?:\/\/\S+/)||[$('oldUrl').value.trim()])[0], u=new URL(s), c=(u.searchParams.get('c')||'').trim(), m=/^#t=([\w-]*)/.exec(u.hash);
+    if(!c) throw 0; const t=(m?unb(m[1]):u.searchParams.get('t')||'').split('|');
+    $('name').value=c.slice(0,24); WHO.forEach((w,i)=>{ const p=(t[i]||'').split(':'); $('n'+i).value=p.length>1?p[0]:''; const d=digits(p.length>1?p.slice(1).join(''):p[0]); $('t'+i).value=d?telFmt(d):''; });
+    M.textContent='불러왔습니다. 바뀐 곳을 고친 뒤 다시 전달해주세요.'; render();
+  }catch(e){ M.textContent='주소를 읽지 못했습니다. 주소 전체를 붙여넣어 주세요.'; }
 };
-$('bCopy').onclick = copy;
-
-function copy(){
-  if(!curUrl) return;
-  const done = () => { msg.textContent='주소가 복사되었습니다.'; setTimeout(()=>msg.textContent='', 2200); };
-  if(navigator.clipboard && window.isSecureContext){
-    navigator.clipboard.writeText(curUrl).then(done, fallback);
-  } else fallback();
-  function fallback(){
-    const ta=document.createElement('textarea');
-    ta.value=curUrl; ta.style.position='fixed'; ta.style.opacity='0';
-    document.body.appendChild(ta); ta.select();
-    try{ document.execCommand('copy'); done(); }catch(e){ msg.textContent='주소를 길게 눌러 복사해주세요.'; }
-    ta.remove();
-  }
-}
+document.querySelectorAll('section input').forEach(e=>{ e.oninput=render; e.onblur=()=>{ if(e.type==='tel'){ const d=digits(e.value); if(d&&okTel(d)) e.value=telFmt(d); } render(); }; });
 render();
 </script>
 </body>
