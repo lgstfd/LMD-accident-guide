@@ -225,6 +225,7 @@ button.tab.on i{color:rgba(255,255,255,.6)}
 .alert .d{font-size:14px;font-weight:500;color:var(--mute);line-height:1.5;text-wrap:pretty}
 .alert.hard{background:var(--canvas);padding:0 0 var(--s-lg);border-bottom:1px solid var(--ink);
   border-radius:0;margin-bottom:var(--s-lg)}
+.alert:not(.hard)+.alert.hard{margin-top:var(--s-xl)}
 .alert.hard{--c:var(--ink)}
 .res.t-fire .alert.hard{--c:var(--sale)}
 .res.t-water .alert.hard{--c:var(--info)}
@@ -284,6 +285,75 @@ button.tab.on i{color:rgba(255,255,255,.6)}
 label.ck{display:flex;gap:var(--s-lg);align-items:flex-start;padding:var(--s-lg) 0;
   border-bottom:1px solid var(--hair-soft);cursor:pointer}
 label.ck:last-child{border-bottom:none}
+.ci{border-bottom:1px solid var(--hair-soft);padding:var(--s-lg) 0}
+.ci:last-child{border-bottom:none}
+.ci label.ck{border-bottom:none;padding:0}
+.ci.one{display:grid;grid-template-columns:minmax(0,1fr) 108px;gap:var(--s-md);align-items:start}
+.pv{display:grid;gap:8px;width:100%;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:zoom-in}
+.pv[hidden],.pv span[hidden]{display:none}
+.ci:not(.one) .pv{margin-top:var(--s-md)}
+.pv.n2,.pv.n4{grid-template-columns:repeat(2,minmax(0,1fr))} .pv.n3,.pv.n5{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pv span{display:block;min-width:0}
+@media(min-width:760px){.ci:not(.one) .pv{width:calc(100% - 38px);margin-left:38px;grid-template-columns:repeat(auto-fill,200px)}}
+.pv img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#f5f5f5;border-radius:6px}
+.pv i{display:block;font-style:normal;font-size:13px;font-weight:500;color:var(--mute);line-height:1.4;margin-top:5px}
+.pv:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pz-on{overflow:hidden}
+.pz{position:fixed;inset:0;z-index:150;background:var(--canvas);display:flex;flex-direction:column;outline:none}
+.pz-h,.pz-f{flex:none;display:flex;align-items:center;justify-content:space-between;gap:var(--s-md);width:100%;max-width:760px;margin:0 auto;padding:10px 20px;box-sizing:border-box;font-size:14px;font-weight:500;color:var(--mute)}
+.pz-h{padding-top:max(10px,env(safe-area-inset-top))} .pz-f{padding-bottom:max(12px,env(safe-area-inset-bottom));border-top:1px solid var(--hair-soft)}
+.pz button{min-width:84px;height:46px;padding:0 18px;border:0;border-radius:var(--r-full);background:var(--cloud);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.pz button[disabled]{opacity:.35;cursor:default}
+.pz-b{flex:1;min-height:0;overflow:auto;width:100%;max-width:760px;margin:0 auto;padding:6px 20px 28px;box-sizing:border-box}
+.pz-b h2{margin:0;font-size:22px;font-weight:500;letter-spacing:-.025em;line-height:1.4}
+.pz-b>p{margin:6px 0 0;font-size:15px;font-weight:500;color:var(--mute);line-height:1.55}
+.pz figure{margin:20px 0 0} .pz figcaption{margin-bottom:8px;font-size:15px;font-weight:500}
+.pz img{display:block;width:100%;max-height:70vh;object-fit:contain;background:#f5f5f5;border-radius:8px}
+.pz .pn{margin:8px 0 0;font-size:14px;font-weight:500;color:var(--mute);line-height:1.5}
+/* ── 촬영 화면: 사진 한 장이 그림 한 칸 ── */
+.sheet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px;align-items:end;margin:0 0 var(--s-lg)}
+.sh{display:block;min-width:0;margin:0;padding:0;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.sh.w{grid-column:1/-1}
+.sh.lone{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:center}
+.sh:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
+.sp{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.sp.n2,.sp.n4{grid-template-columns:repeat(2,minmax(0,1fr))} .sp.n3,.sp.n5{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.sf{position:relative;display:block;min-width:0} .sf[hidden]{display:none}
+.sf img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#f5f5f5;border-radius:10px}
+.sf i{position:absolute;left:6px;top:6px;padding:1px 8px;border-radius:var(--r-full);background:rgba(17,17,17,.72);color:#fff;font-style:normal;font-size:13px;font-weight:500;line-height:1.6}
+.sh b{display:block;margin:0 0 8px;font-size:17px;font-weight:600;line-height:1.35;letter-spacing:-.02em} .sh b u{margin-right:7px;text-decoration:none;color:var(--info)}
+.t-fire .sh b u{color:var(--sale)} .t-break .sh b u{color:var(--teal)} .t-body .sh b u{color:var(--maroon)}
+.sp.ar{gap:22px} .sp.ar .sf:first-child::after{content:"";position:absolute;right:-14px;top:50%;width:9px;height:9px;margin-top:-6px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(-45deg)}
+.sp.n3.ar{gap:6px} .sp.n3.ar .sf:first-child::after{display:none}
+.sh .rq{position:absolute;right:6px;top:6px;left:auto;background:var(--ink);z-index:1} .sh .rqt{margin-left:8px;padding:1px 8px;border-radius:var(--r-full);background:var(--ink);color:#fff;font-size:13px;font-weight:500;font-style:normal}
+.sh.lone b{margin:0} .sh.nr .sf img{aspect-ratio:auto} .sh em{display:block;margin-top:4px;font-style:normal;font-size:14px;font-weight:500;color:var(--mute);line-height:1.5}
+.sh.tx{padding:12px 0;border-top:1px solid var(--hair-soft)} div.sh{cursor:default} .sh.tx b{margin:0}
+.more{border-bottom:1px solid var(--hair-soft)}
+.more summary{display:block;position:relative;padding:16px 34px 16px 0;cursor:pointer;list-style:none} .more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";position:absolute;right:8px;top:24px;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg)}
+.more[open] summary::after{top:28px;transform:rotate(-135deg)}
+.more summary b{display:block;font-size:17px;font-weight:500;line-height:1.4}
+.more summary span{display:block;margin-top:3px;font-size:14px;font-weight:500;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.more[open] summary span{display:none}
+.hint{margin:0 0 var(--s-sm);font-size:15px;font-weight:500;color:var(--mute);line-height:1.5}
+.pz .want{flex:none;width:calc(100% - 40px);max-width:720px;margin:0 auto 10px;background:var(--cloud)} .pz .want.on{background:var(--ink);color:#fff}
+/* 한 장씩 크게: 한 항목이 화면 하나에 다 들어온다 */
+.tk{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;width:100%;max-width:760px;margin:0 auto}
+.tk::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;padding:4px 20px 12px;box-sizing:border-box;overflow-y:auto}
+.sl h2{flex:none;margin:0;font-size:24px;font-weight:500;letter-spacing:-.025em;line-height:1.35}
+.sl>p{flex:none;margin:5px 0 0;font-size:16px;font-weight:500;color:var(--ash);line-height:1.5}
+.sv{flex:1;min-height:200px;margin-top:12px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr)}
+.sv.n3,.sv.n4,.sv.n5,.sv.n6{grid-template-columns:repeat(2,minmax(0,1fr))} .sv.n3 figure:first-child,.sv.n5 figure:first-child{grid-column:1/-1}
+.pz .sv figure{margin:0;min-height:0;display:flex;flex-direction:column} .sv:not(.n1) figure{cursor:zoom-in}
+.pz .sv figcaption{flex:none;margin-bottom:4px;font-size:15px} .pz .sv img{flex:1;min-height:0;max-height:none;background:none;border-radius:0;object-position:center top}
+.pz .sv.n1 img{object-position:center} .pz .sv .pn{flex:none;margin-top:4px}
+.pz .sv.big{grid-template-columns:minmax(0,1fr)} .sv.big figure:not(.on){display:none!important} .sv.big figure.on{grid-column:1/-1;cursor:zoom-out}
+.sv.n2,.sv.n3,.sv.n4{min-height:320px} .sv.n5,.sv.n6{min-height:425px}
+@media(max-height:700px){.sl h2{font-size:20px} .sl>p{font-size:15px} .pz-f,.pz-h{padding-top:6px;padding-bottom:6px}}
+@media(min-width:760px){.sheet{grid-template-columns:repeat(4,minmax(0,1fr))} .sh.w{grid-column:span 2} .sh.w3,.sh.tx{grid-column:1/-1} .sv.n2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(orientation:landscape) and (max-height:500px){.sv.n1,.sv.n2,.sv.n3{min-height:150px} .sv.n4,.sv.n5,.sv.n6{min-height:330px;grid-template-columns:repeat(3,minmax(0,1fr))} .sv.n5 figure:first-child{grid-column:auto} .sl h2{font-size:18px} .sv.n2{grid-template-columns:repeat(2,minmax(0,1fr))} .sv.n3{grid-template-columns:repeat(3,minmax(0,1fr))} .sv.n3 figure:first-child{grid-column:auto} .pz-h,.pz-f{padding-top:4px;padding-bottom:4px}}
+
 label.ck input{display:none}
 label.ck .bx{flex:none;width:20px;height:20px;border-radius:var(--r-full);margin-top:2px;
   background:var(--canvas);box-shadow:0 0 0 1px var(--hair);transition:box-shadow .15s,background .15s}
@@ -393,7 +463,7 @@ button.rl.on:after{content:"";position:absolute;right:20px;top:50%;margin-top:-5
 
 
 /* ── 보상 기준 ── */
-button.comp-btn{margin-left:auto;flex:none;border:none;background:var(--ink);color:var(--on-ink);
+button.comp-btn{margin-left:auto;flex:none;border:none;background:var(--cloud);color:var(--ash);
   font:inherit;font-size:12px;font-weight:500;padding:7px 11px;border-radius:var(--r-full);
   cursor:pointer;letter-spacing:-.02em;white-space:nowrap}
 button.comp-btn:active{opacity:.7}
@@ -484,12 +554,58 @@ button.comp-btn + button.role{margin-left:6px}
 .rev{margin-top:var(--s-lg);padding-top:var(--s-md);border-top:1px solid var(--hair-soft);
   font-size:15px;font-weight:500;color:var(--ash);text-align:right;letter-spacing:-.02em}
 
+
+/* ── 묻는 순서 · 이어 보기 · 공유할 내용 ── */
+.first{background:var(--cloud);border-radius:var(--r-sm);padding:14px 18px;margin:0 0 var(--s-xl);font-size:15px;font-weight:500;color:var(--ash);line-height:1.5}
+.first.call{box-shadow:inset 0 0 0 1.5px var(--c)} .first.t-fire{--c:var(--sale)} .first.t-water{--c:var(--info)} .first.t-break{--c:var(--teal)} .first.t-body{--c:var(--maroon)}
+.again{display:flex;align-items:center;gap:var(--s-md);background:var(--cloud);border-radius:var(--r-sm);padding:12px 12px 12px 18px;margin:0 0 var(--s-xl);font-size:14px;font-weight:500;color:var(--ash);line-height:1.5}
+.again span{flex:1} .again button,button.ed{flex:none;border:none;background:var(--canvas);color:var(--ink);font:inherit;font-size:14px;font-weight:500;min-height:44px;padding:0 16px;border-radius:var(--r-full);cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--hair)}
+button.ed{margin-top:var(--s-md)}
+button.go:disabled{background:var(--cloud);color:var(--stone);cursor:default}
+.nextt{display:block;width:100%;margin-top:var(--s-xxl);flex:none}
+.ask-in.wide{max-width:460px;max-height:86vh;display:flex;flex-direction:column} .edl{overflow-y:auto;margin:0 0 var(--s-lg);border-top:1px solid var(--hair)}
+.edl button{display:block;width:100%;text-align:left;border:none;border-bottom:1px solid var(--hair-soft);background:none;font:inherit;padding:11px 2px;min-height:48px;cursor:pointer;color:var(--ink)}
+.edl span{display:block;font-size:13px;font-weight:500;color:var(--mute)} .edl b{display:block;font-size:16px;font-weight:500}
+.nform .fld span{font-size:13px} .nform input,.nform textarea{display:block;width:100%;border:none;background:var(--cloud);border-radius:var(--r-sm);padding:14px 16px;font:inherit;font-size:16px;font-weight:500;color:var(--ink);resize:vertical;min-height:48px}
+.nform ::placeholder{color:var(--mute);opacity:1}
+.pvw{margin-top:var(--s-md)} .pvw summary{font-size:15px;font-weight:500;padding:12px 0;cursor:pointer} .pvw pre{white-space:pre-wrap;word-break:break-word;background:var(--cloud);border-radius:var(--r-sm);padding:16px 18px;margin:0;font:inherit;font-size:14px;line-height:1.6;color:var(--ash)}
+.fld2 .fld{min-width:0} .fld2 .fld input{min-width:0}
+.notice{max-width:none}
+@media (max-width:999px){ .res .side{display:contents} .tabs{top:var(--htop,59px)} }
+
+/* ── 읽기와 누르기 ── 야외에서도 읽히게 글자는 13px부터, 옅은 회색은 쓰지 않는다. 누르는 자리는 44px부터 */
+.step,.tab i,button.tab i,.grp span,.grp u,.row .k,a.tel b,.fld span,.foot,.say .eyebrow,.notice,.cstd-k,.cstd-h em{font-size:13px}
+.grp u,.say .eyebrow,.co-empty,.prog .pt i{color:var(--mute)} button.tab:not(.on) i{color:var(--mute)} button.tab.on i{color:rgba(255,255,255,.85)}
+button.tab{font-size:14.5px;padding:0 2px} button.tab i{margin-left:2px}
+button.comp-btn,button.reset{font-size:13px;min-height:44px;padding:0 13px} .htop{padding-top:8px;padding-bottom:7px;min-height:59px} button.comp-x{min-height:44px}
+label.ck input:checked ~ .tx b,label.ck input:checked ~ .tx span{color:var(--mute)}
+.refbig b,ol.flow em,.alert .flow em{font-size:13px} a.lk{display:inline-block;padding:12px 0}
+/* 요약 카드는 낮게 — 탭과 첫 할 일이 첫 화면에 들어오게 */
+@media (max-width:999px){
+ .sign{padding:16px 18px;margin-bottom:12px} .sign.urgent{padding-left:24px}
+ .sign .kind{font-size:26px!important;line-height:1.2} .sign .ic,.sign .ic svg{width:26px!important;height:26px!important} .sign .head{gap:8px}
+ .sign .d{margin-top:8px;font-size:15px} .sign .d .ln+.ln{margin-top:0} .tels{margin-top:10px;padding-top:10px} a.tel{padding:10px 14px;min-height:44px;align-items:center}
+ .chips{margin-top:10px;gap:5px 6px} .chips span{padding:4px 10px} .dept,.cmpl{margin-top:10px}
+ .alert.hard .t{font-size:24px!important}
+}
+.chips button.ed{margin:0;min-height:0;padding:4px 12px;font-size:13px;position:relative;color:var(--ink)} .chips button.ed:after{content:"";position:absolute;inset:-9px -4px}
+/* 여러 개 고르는 질문은 고르기 전에도 동그라미가 보이고, 다음 버튼은 늘 아래에 있다 */
+.opts.multi .opt .chk{opacity:1;background:var(--canvas);box-shadow:inset 0 0 0 1.5px var(--hair)} .opts.multi .opt .chk:after{opacity:0} .opts.multi .opt.on .chk{box-shadow:none} .opts.multi .opt.on .chk:after{opacity:1}
+.opts.multi+.actions{position:sticky;bottom:0;background:var(--canvas);padding:12px 0 calc(12px + env(safe-area-inset-bottom));margin-top:12px}
+/* 응대는 제목만 훑고 필요한 것만 연다 */
+details.say{padding:0} details.say>summary{list-style:none;cursor:pointer;padding:15px 28px 15px 0;position:relative;min-height:48px} details.say>summary::-webkit-details-marker{display:none}
+details.say>summary:after{content:"";position:absolute;right:6px;top:50%;width:8px;height:8px;margin-top:-6px;border:solid var(--mute);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)} details.say[open]>summary:after{transform:rotate(225deg);margin-top:-2px}
+details.say .stp{margin:0} details.say .stp b{font-size:17px} details.say .eyebrow{margin-bottom:2px} details.say .bd{padding:0 0 20px}
+.shead{display:flex;align-items:center;border-bottom:2px solid var(--ink);margin-top:var(--s-xxl)} .shead .subh{flex:1;margin:0;padding:0;border:0} .shead button{border:none;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--ash);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 0 0 12px;cursor:pointer}
+/* 안내 글은 한 덩어리로 */
+.note+.note{margin-top:0;padding-top:4px} .prog{margin-bottom:var(--s-lg)}
+.nform input,.nform textarea{background:var(--canvas)!important;border:none;box-shadow:inset 0 0 0 1.5px var(--hair)!important} .nform input:focus,.nform textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--ink)!important}
 /* ── 넓은 화면: 좌측 고정 락업 + 세로 탭, 우측 본문 ── */
 @media (min-width:1000px){
   header .htop{max-width:1160px;padding-left:40px;padding-right:40px}
   main{max-width:1160px;padding:var(--s-sec) 40px 72px}
   .res{display:grid;grid-template-columns:320px 1fr;gap:var(--s-sec);align-items:start}
-  .side{position:sticky;top:112px}
+  .side{position:sticky;top:calc(var(--htop,59px) + 53px)}
   .side .sign{margin-bottom:var(--s-xl)}
   .side .sign .kind{font-size:44px}
   .tabs{display:flex;flex-direction:column;align-items:flex-start;gap:var(--s-sm);
@@ -519,7 +635,7 @@ button.comp-btn + button.role{margin-left:6px}
 
 .printdoc{display:none}
 @media print{
-  header,.tabs,.tools,.actions{display:none}
+  header,.notice,.tabs,.tools,.actions,.nextt,.ed,.again{display:none}
   .res{display:block}
   body.printing main>.res>.panel{display:none}
   body.printing .printdoc{display:block;padding:0 4mm}
@@ -527,6 +643,7 @@ button.comp-btn + button.role{margin-left:6px}
   .pchunk:first-child{margin-top:0}
   .pchunk .ph{font-size:15pt;font-weight:500;letter-spacing:-.02em;margin:0 0 4mm;
     padding-bottom:2mm;border-bottom:1.5pt solid var(--ink);break-after:avoid}
+  .pv,.pz{display:none!important}
   .say,.row,label.ck,.alert,.box{break-inside:avoid}
   .sign{break-inside:avoid;margin-bottom:6mm;padding:6mm;border-radius:3mm}
   .sign .kind{font-size:22pt}
@@ -600,7 +717,7 @@ const CONTACTS=(()=>{
   }).filter(Boolean);
 })();
 
-const REV='2026.08.11';
+const REV='2026.12.30';
 
 
 
@@ -801,187 +918,207 @@ const COMP_STD=[
 ];
 
 /* ══ 상태 ══ */
-const S = { type:null, injury:null, scale:null, when:null, fprod:null, fire119:null, svc:null, felapsed:null, hist:[], prod:null, work:null, ord:null, side:null, drill:null, spread:null, target:null, found:null, harm:null, elapsed:null, route:null, flags:[], org:[] };
+const S = { type:null, injury:null, scale:null, when:null, fprod:null, fpart:null, fire119:null, svc:null, felapsed:null, hist:[], prod:null, acform:null, work:null, ord:null, side:null, drill:null, spread:null, target:null, found:null, harm:null, elapsed:null, route:null, flags:[], noflag:null, org:[] };
 let stack = [], node = 'type';
 
 /* ══ 질문 ══ */
 const Q = {
   type: {
-    q:"사고 유형", s:"해당하는 사고유형을 선택해주세요.", key:"type",
+    q:"어떤 사고인가요?", s:"유형을 선택하면 확인할 내용이 이어집니다.", key:"type",
     opts:[
       { v:"fire",  t:"화재" },
       { v:"water", t:"누수" },
       { v:"break", t:"파손" },
-      { v:"body",  t:"대인" },
-    ],
-    next: v => ({fire:"fprod", water:"prod", break:"target", body:"harm"})[v] || "soon"
+      { v:"body",  t:"대인", d:"물건 피해 없이 사람만 다친 경우" },
+    ]
+  },
+
+  /* ── 공통: 사람이 먼저 ── */
+  injury: {
+    q:"다친 사람이 있나요?", s:"경미해 보여도 다친 분이 있으면 있음에 해당합니다.", key:"injury",
+    opts:[
+      { v:"y", t:"있음" },
+      { v:"n", t:"없음" },
+    ]
+  },
+  harm: {
+    q:"얼마나 다쳤나요?", s:"확인된 사실을 기준으로 합니다. 이후 상태가 달라지면 다시 공유하는 것이 좋습니다.", key:"harm",
+    opts:[
+      { v:"none", t:"병원 이송 없음", d:"현장에서 확인된 부상" },
+      { v:"hosp", t:"병원 이송" },
+      { v:"adm",  t:"입원 · 수술 등 중상해" },
+    ]
   },
 
   /* ── 화재 ── */
+  scale: {
+    q:"어디까지 번졌나요?", s:"애매한 경우 더 큰 쪽에 해당합니다.", key:"scale",
+    opts:[
+      { v:1, t:"소규모", d:"제품만 탄 경우 · 제품 주변 일부만 그을린 경우" },
+      { v:2, t:"세대 내 확산", d:"벽면 · 천장 · 바닥 · 가재도구까지 번진 경우. 연기 · 그을음 · 물에 젖은 피해가 있으면 포함" },
+      { v:3, t:"인접 세대 확산", d:"상하층 · 옆세대까지 번진 경우. 연기 · 그을음 · 물에 젖은 피해가 있으면 포함" },
+    ]
+  },
   fprod: {
     q:"어떤 제품에서 났나요?", s:"", key:"fprod",
     opts:[
       { v:"ac",  t:"에어컨" },
       { v:"etc", t:"에어컨 외", d:"세탁기 · 냉장고 · TV 등" },
-    ], next:()=>"injury"
+    ]
   },
-  injury: {
-    q:"인명피해가 있습니까", s:"경미해 보여도 다친 분이 있으면 있음에 해당합니다.", key:"injury",
+  fpart: {
+    q:"탄 흔적은 주로 어디에 있나요?", s:"보이는 대로 선택합니다. 원인을 정하는 질문이 아니며, 선택에 따라 촬영할 자리가 달라집니다.", key:"fpart",
     opts:[
-      { v:"y", t:"있음" },
-      { v:"n", t:"없음" },
-    ], next: v => v==="y" ? "harm" : "scale"
-  },
-  harm: {
-    q:"인명피해 정도", s:"확인된 사실을 기준으로 선택합니다. 이후 상태가 달라지면 변경 내용이 별도로 전달되어야 합니다.", key:"harm",
-    opts:[
-      { v:"none", t:"병원 이송 없음", d:"현장에서 확인된 부상" },
-      { v:"hosp", t:"병원 이송" },
-      { v:"adm",  t:"입원 · 수술 등 중상해" },
-    ], next:()=> S.type==="fire" ? "scale" : "flags"
-  },
-  scale: {
-    q:"화재 규모", s:"애매한 경우 더 큰 구분에 해당합니다.", key:"scale",
-    opts:[
-      { v:1, t:"소규모", d:"제품만 탄 경우 · 제품 주변 일부만 그을린 경우" },
-      { v:2, t:"세대 내 확산", d:"벽면 · 천장 · 바닥 · 가재도구까지 번진 경우. 연기 · 그을음 · 물에 젖은 피해가 있으면 포함" },
-      { v:3, t:"인접 세대 확산", d:"상하층 · 옆세대까지 번진 경우. 연기 · 그을음 · 물에 젖은 피해가 있으면 포함" },
-    ], next:()=>"when"
+      { v:"out", t:"실외기 쪽", d:"실외기 · 실외기실 · 실외기 전원선" },
+      { v:"in",  t:"실내기 쪽", d:"실내기와 그 주변 벽" },
+      { v:"?",   t:"확인되지 않음", d:"양쪽 모두 탔거나 구분이 어려운 경우" },
+    ]
   },
   when: {
-    q:"소방서 · 경찰서 신고 건인가요?", s:"", key:"when",
+    q:"소방이나 경찰에 신고되었나요?", s:"", key:"when",
     opts:[
+      { v:"rep",  t:"신고됨" },
       { v:"self", t:"신고되지 않음", d:"고객이 자체 진화한 경우" },
-      { v:"rep",  t:"신고된 화재사고" },
-    ], next:()=>"svc"
+    ]
   },
   svc: {
-    q:"서비스센터 방문 후 연락받았나요?", s:"서비스와 동행 예정인 경우 방문 전에 해당합니다.", key:"svc",
+    q:"서비스센터가 다녀갔나요?", s:"", key:"svc",
     opts:[
-      { v:"pre",  t:"서비스 방문 전" },
-      { v:"post", t:"서비스 방문 후" },
-    ], next:()=>"felapsed"
+      { v:"pre",  t:"아직 다녀가지 않음", d:"함께 방문할 예정인 경우 포함" },
+      { v:"post", t:"다녀감" },
+    ]
   },
   felapsed: {
-    q:"설치 후 얼마나 지났나요?", s:"설치 시점과 화재 발생 사이의 간격이 판단에 사용됩니다.", key:"felapsed",
+    q:"설치 후 얼마나 지났나요?", s:"설치와 화재 사이의 간격에 따라 확인할 내용이 달라집니다.", key:"felapsed",
     opts:[
       { v:"y1",  t:"1년 이내" },
       { v:"y3",  t:"1년 ~ 3년" },
       { v:"y3p", t:"3년 초과" },
-      { v:"?",   t:"확인되지 않음", d:"설치일이 확인되지 않는 경우" },
-    ], next:()=>"hist"
+      { v:"?",   t:"확인되지 않음" },
+    ]
   },
   hist: {
-    q:"설치 후 이런 일이 있었나요?", s:"고객에게 확인한 내용을 기준으로 합니다.", key:"hist", multi:true,
+    q:"설치 후 이런 일이 있었나요?", s:"화재가 나기 전까지의 이력입니다. 고객에게 확인한 내용을 모두 선택합니다.", key:"hist", multi:true,
     opts:[
       { v:"svc",  t:"서비스 방문 · 수리" },
       { v:"elec", t:"세대 전기공사 · 리모델링" },
       { v:"move", t:"이전설치 · 재설치" },
       { v:"none", t:"해당 없음" },
       { v:"?",    t:"확인되지 않음" },
-    ], next:()=>"flags"
+    ]
+  },
+
+  /* ── 누수 ── */
+  spread: {
+    q:"물이 어디까지 번졌나요?", s:"", key:"spread",
+    opts:[
+      { v:1, t:"제품 · 설치 주변에 한정" },
+      { v:2, t:"세대 내 확산" },
+      { v:3, t:"아랫집 · 인접 세대 확산" },
+    ]
   },
   prod: {
-    q:"제품 · 작업 구분", s:"선택에 따라 확인할 체결부가 달라집니다.", key:"prod",
+    q:"어떤 제품이나 작업인가요?", s:"선택에 따라 확인할 체결부가 달라집니다.", key:"prod",
     opts:[
       { v:"ac",    t:"에어컨" },
       { v:"dish",  t:"식기세척기" },
-      { v:"water", t:"정수기 · 정수기냉장고" },
-      { v:"wash",  t:"세탁기 · 워시타워" },
+      { v:"water", t:"정수기" },
+      { v:"fridge", t:"정수기냉장고" },
+      { v:"wash",  t:"세탁기", d:"건조기만 있는 경우 포함" },
+      { v:"tower", t:"워시타워" },
       { v:"robot", t:"로봇청소기" },
-      { v:"tv",    t:"TV" },
+      { v:"tv",    t:"TV", d:"벽 타공 중 배관이 손상된 경우" },
       { v:"work",  t:"기타 작업", d:"배수구 클리닝 · 배수통 교체 · 세탁실 클리닝 · 배수트랩" },
-    ],
-    next: v => v==="work" ? "work" : "side"
+    ]
   },
   work: {
-    q:"작업 구분", s:"기존 설비를 취급하는 작업입니다.", key:"work",
+    q:"어떤 작업이었나요?", s:"기존 설비를 취급하는 작업입니다.", key:"work",
     opts:[
       { v:"clean", t:"배수구 클리닝" },
       { v:"tank",  t:"배수통 교체" },
       { v:"room",  t:"세탁실 클리닝" },
       { v:"trap",  t:"배수트랩" },
-    ], next:()=>"ord"
+    ]
   },
   ord: {
-    q:"주문 연계 여부", s:"선택에 따라 처리 경로가 달라집니다.", key:"ord",
+    q:"제품 설치 주문에 포함된 작업인가요?", s:"선택에 따라 처리 경로가 달라집니다.", key:"ord",
     opts:[
-      { v:"y", t:"제품 설치 주문에 포함된 작업" },
-      { v:"n", t:"단독 작업", d:"주문 없이 작업만 진행" },
-      { v:"?", t:"확인되지 않음", d:"단독 작업 기준으로 처리" },
-    ], next:()=>"elapsed"
+      { v:"y", t:"포함된 작업" },
+      { v:"n", t:"단독 작업", d:"제품 주문 없이 작업만 진행" },
+      { v:"?", t:"확인되지 않음", d:"단독 작업 기준으로 안내" },
+    ]
   },
   side: {
-    q:"누수 계통", s:"현장에서 확인된 내용을 기준으로 합니다.", key:"side",
+    q:"어디에서 샜나요?", s:"현장에서 확인된 내용을 기준으로 합니다. 짐작이면 확인되지 않음에 해당합니다.", key:"side",
     opts:[
-      { v:"in",   t:"급수", only:["dish","water","wash","robot"] },
-      { v:"out",  t:"배수", only:["ac","dish","water","wash","robot"] },
-      { v:"both", t:"급수 · 배수 모두", only:["dish","water","wash","robot"] },
-      { v:"hole", t:"타공", d:"벽 타공 중 배관 손상" },
-      { v:"seal", t:"마감 미흡", d:"타공부 실리콘 등 마감 불량" },
-    ],
-    next: v => (v==="hole") ? "drill" : "elapsed"
+      { v:"in",   t:"급수", d:"물이 들어오는 쪽 — 밸브 · 어댑터 · 급수호스 · 튜빙선", only:["dish","water","fridge","wash","tower","robot"] },
+      { v:"out",  t:"배수", d:"물이 빠지는 쪽 — 배수호스 · 드레인호스 · Y커넥터", only:["ac","dish","water","fridge","wash","tower","robot"] },
+      { v:"both", t:"급수 · 배수 모두", only:["dish","water","fridge","wash","tower","robot"] },
+      { v:"hole", t:"타공", d:"벽 타공 중 배관 손상", only:["ac","dish","water","tower","robot"] },
+      { v:"seal", t:"마감 미흡", d:"배관이 지나는 타공부 둘레의 실리콘 등", only:["ac"] },
+      { v:"?",    t:"확인되지 않음", d:"새는 자리를 찾지 못했거나 이미 마른 경우" },
+    ]
+  },
+  acform: {
+    q:"에어컨이 어떻게 설치되어 있나요?", s:"실내기 쪽만 매립이면 매립에 해당합니다. 스탠드와 벽걸이가 함께 있으면 따로 확인하시기를 권장드립니다.", key:"acform",
+    opts:[
+      { v:"sin",  t:"스탠드 — 매립", d:"드레인호스가 벽 속 매립배수관에 꽂힌 경우" },
+      { v:"sout", t:"스탠드 — 일반", d:"배관이 타공부를 지나 베란다나 집 밖으로 나간 경우" },
+      { v:"win",  t:"벽걸이 — 매립", d:"드레인호스가 벽 속 매립배수관에 꽂힌 경우" },
+      { v:"wout", t:"벽걸이 — 일반", d:"배관이 타공부를 지나 베란다나 집 밖으로 나간 경우" },
+    ]
   },
   drill: {
-    q:"타공 전 도면을 확인했습니까", s:"", key:"drill",
+    q:"타공 전에 도면을 확인했나요?", s:"", key:"drill",
     opts:[
       { v:"yes",  t:"확인함" },
       { v:"none", t:"확인 안 함 — 도면이 없었음", d:"관리사무소에 도면 미보유" },
       { v:"nog",  t:"확인 안 함 — 요청했으나 받지 못함" },
       { v:"no",   t:"확인 안 함 — 요청하지 않음" },
-    ], next:()=>"elapsed"
+    ]
   },
   elapsed: {
-    q:"설치 후 얼마나 지났습니까", s:"설치 시점과 누수 발생 사이의 간격이 판단에 사용됩니다.", key:"elapsed",
+    q:()=> (S.prod==="work"?"작업":"설치")+" 후 얼마나 지났나요?", s:()=>(S.prod==="work"?"작업":"설치")+"와 누수 사이의 간격에 따라 확인할 내용이 달라집니다.".replace(/^와/, S.prod==="work"?"과":"와"), key:"elapsed",
     opts:[
+      { v:"d0",  t:"당일", d:"작업 중이거나 마친 직후 포함" },
       { v:"m1",  t:"1개월 이내" },
       { v:"y1",  t:"1개월 ~ 1년" },
       { v:"y3",  t:"1년 ~ 3년" },
       { v:"y3p", t:"3년 초과" },
-      { v:"?",   t:"확인되지 않음", d:"설치일이 확인되지 않는 경우" },
-    ], next:()=>"route"
+      { v:"?",   t:"확인되지 않음" },
+    ]
   },
   route: {
-    q:"어떻게 접수되었습니까", s:"", key:"route",
+    q:"사고를 어떻게 알게 되었나요?", s:"", key:"route",
     opts:[
+      { v:"self", t:"작업 중 현장에서 발견" },
       { v:"cust", t:"고객이 직접 알림" },
       { v:"svc",  t:"서비스가 다녀온 뒤 통보" },
       { v:"down", t:"아랫집 · 관리사무소가 알림" },
-    ], next:()=>"spread"
-  },
-  winjury: {
-    q:"다친 사람이 있나요?", s:"경미해 보여도 다친 분이 있으면 있음에 해당합니다.", key:"injury",
-    opts:[
-      { v:"y", t:"있음" },
-      { v:"n", t:"없음" },
-    ], next: v => v==="y" ? "harm" : "flags"
-  },
-  spread: {
-    q:"피해 범위", s:"", key:"spread",
-    opts:[
-      { v:1, t:"제품 · 설치 주변에 한정" },
-      { v:2, t:"세대 내 확산" },
-      { v:3, t:"아랫집 · 인접 세대 확산" },
-    ], next:()=>"winjury"
+    ]
   },
 
+  /* ── 파손 ── */
   target: {
-    q:"피해 대상", s:"선택에 따라 확인할 항목과 복구 방식이 달라집니다.", key:"target",
+    q:"무엇이 파손되었나요?", s:"선택에 따라 확인할 항목이 달라집니다.", key:"target",
     opts:[
       { v:"bld", t:"건물", d:"마루 · 벽지 · 문틀 · 창호 등 건물에 부착 · 고정된 시설물" },
+      { v:"pipe", t:"벽 속 배관 · 전선", d:"타공 중 손상된 경우. 물이 샜으면 사고 유형에서 누수를 선택" },
       { v:"obj", t:"일반 대물", d:"가구 · 가전 · 물품(가방 · 옷 등 기타) 등" },
       { v:"car", t:"차량", d:"설치작업 중 발생한 차량 파손" },
-    ], next:()=>"found"
+    ]
   },
   found: {
-    q:"언제 확인되었습니까", s:"설치 과정은 하차부터 퇴거까지를 말합니다.", key:"found",
+    q:"언제 확인되었나요?", s:"설치 과정은 하차부터 퇴거까지를 말합니다.", key:"found",
     opts:[
       { v:"now",  t:"현장에서 즉시 확인" },
       { v:"late", t:"퇴거 이후 발견", d:"고객 · 차주 등이 설치 후 발견한 경우" },
-    ], next:()=>"winjury"
+    ]
   },
+
+  /* ── 마무리 ── */
   flags: {
-    q:"해당하는 것이 있습니까", s:"해당하는 것을 모두 선택해주세요.", key:"flags", multi:true,
+    q:"이런 상황이 있나요?", s:"해당하는 것을 모두 선택합니다.", key:"flags", multi:true,
     opts:[
       { v:"third", t:"외부기관 접촉", d:"수사기관 · 언론 · 상대 보험사 · 변호사 등" },
       { v:"sign",  t:"고객 측에서 확인서 · 각서 서명 요구" },
@@ -989,12 +1126,10 @@ const Q = {
       { v:"deny",  t:"촬영 거부" },
       { v:"done",  t:"이미 조치가 끝난 뒤 접수됨" },
       { v:"none",  t:"해당 없음" },
-    ], next:()=>{ S.flags=(S.flags||[]).filter(x=>x!=="none");
-        if(!S.flags.includes("third")) S.org=[];
-        return S.flags.includes("third") ? "org" : "result"; }
+    ]
   },
   org: {
-    q:"어느 기관입니까", s:"해당하는 것을 모두 선택해주세요.", key:"org", multi:true,
+    q:"어느 기관인가요?", s:"해당하는 것을 모두 선택합니다.", key:"org", multi:true,
     opts:[
       { v:"police", t:"경찰 · 수사기관" },
       { v:"fire",   t:"소방서" },
@@ -1002,171 +1137,378 @@ const Q = {
       { v:"ins",    t:"보험사" },
       { v:"law",    t:"변호사 · 법률대리인" },
       { v:"etc",    t:"기타" },
-    ], next:()=>"result"
+    ]
   },
 };
+/* 묻는 순서 — 사람 → 번진 범위 → 제품 · 자리 → 시점 · 경로 → 그 밖.
+   바로 전화할 건인지를 먼저 알 수 있게 한다. 다음 질문은 모두 이 순서로 정한다 */
 function order(){
-  if(S.type==="fire") return ["type","fprod","injury"].concat(S.injury==="y"?["harm"]:[]).concat(["scale","when","svc","felapsed","hist","flags"]).concat((S.flags||[]).includes("third")?["org"]:[]);
-  const ex=(S.flags||[]).includes("third")?["org"]:[];
-  if(S.type==="body") return ["type","harm","flags"].concat(ex);
-  if(S.type==="break") return ["type","target","found","winjury"].concat(S.injury==="y"?["harm"]:[]).concat(["flags"]).concat(ex);
-  if(S.type==="water") return (S.prod==="work"
-    ? ["type","prod","work","ord","elapsed","route","spread","winjury"]
-    : ["type","prod","side"].concat(S.side==="hole"?["drill"]:[])
-        .concat(["elapsed","route","spread","winjury"]))
-      .concat(S.injury==="y"?["harm"]:[]).concat(["flags"]).concat(ex);
-  return ["type"];
+  if(!S.type) return ["type"];
+  const a=["type"], add=(...x)=>a.push(...x);
+  if(S.type!=="body") add("injury");
+  if(S.type==="body"||S.injury==="y") add("harm");
+  if(S.type==="fire"){ add("scale","fprod"); if(S.fprod==="ac") add("fpart"); add("when","svc","felapsed","hist"); }
+  if(S.type==="water"){
+    add("spread","prod");
+    if(S.prod==="work") add("work","ord");
+    else{ if(S.prod!=="tv") add("side"); if(S.side==="hole") add("drill"); else if(S.prod==="ac") add("acform"); }
+    add("elapsed","route");
+  }
+  if(S.type==="break"){ add("target"); if(S.target==="pipe") add("drill"); add("found"); }
+  add("flags"); if((S.flags||[]).includes("third")) add("org");
+  return a;
+}
+const LISTS=["flags","org","hist"];
+const clearS=()=>Object.keys(S).forEach(k=>S[k]=LISTS.includes(k)?[]:null);
+/* 답이 바뀌면 그 답에 딸린 답만 지운다 */
+const DEP={prod:["side","acform","work","ord","drill"], fprod:["fpart"], side:["acform","drill"], target:["drill"], injury:["harm"]};
+function setAns(n,v){
+  const k=Q[n].key;
+  if(k==="type"){ if(S.type!==v){ clearS(); CK={}; saveCK(); clearNote(); } }
+  else if(S[k]!==v) (DEP[k]||[]).forEach(x=>S[x]=null);
+  S[k]=v;
+  if(k==="prod"&&v==="tv") S.side="hole";
+}
+const answered=n=>{ const k=Q[n].key; return n==="flags"?!!(S.flags.length||S.noflag):LISTS.includes(k)?S[k].length>0:S[k]!=null; };
+const ansText=n=>{ const k=Q[n].key; if(n==="flags"&&!S.flags.length) return S.noflag?"해당 없음":"";
+  const a=[].concat(S[k]==null?[]:S[k]); return Q[n].opts.filter(o=>a.includes(o.v)).map(o=>o.t).join(" · "); };
+let EDIT=null;   /* 결과 화면에서 답 하나를 고치는 중이면 고치기 전 상태 */
+function goNext(){
+  const O=order();
+  if(EDIT){ const m=O.find(n=>!answered(n)); if(m){ node=m; } else { EDIT=null; stack=O; node="result"; } }
+  else { stack.push(node); node=O[O.indexOf(node)+1]||"result"; }
+  render(); window.scrollTo(0,0);
+}
+function goBack(){
+  if(EDIT){ Object.assign(S,JSON.parse(EDIT)); EDIT=null; stack=order(); node="result"; }
+  else if(stack.length) node=stack.pop();
+  render(); window.scrollTo(0,0);
 }
 
 /* ══ 화재 촬영 ══ */
 const SHOTS_ETC = [
   { g:"먼저 촬영", must:true, items:[
-    { t:"현장 전경", d:"제품 위치와 주변 공간이 함께 보이게. 여러 방향에서" },
-    { t:"벽면 · 천장 그을음 전체", d:"불길이 퍼진 V자 모양이 식별되도록 벽면 전체가 한 화면에 들어오게" },
-    { t:"탄 범위 전체", d:"어디까지 번졌는지 경계가 보이게" },
-    { t:"피해 부위별 전경 → 근접 순", d:"부위마다 전경을 먼저 찍고 가까이 들어가기" },
-    { t:"명판", d:"모델명 · 제조번호 · 제조연월" },
+    { t:"현장 전경", d:"제품 위치와 주변 공간이 함께 보이게. 여러 방향에서", p:"f_e1_1" },
+    { t:"벽면 · 천장 그을음 전체", d:"불길이 퍼진 V자 모양이 식별되도록 벽면 전체가 한 화면에 들어오게. 제품에 가린 벽은 보이는 만큼만", p:"f_e1_2" },
+    { t:"탄 범위 전체", d:"어디까지 번졌는지 경계가 보이게", p:"f_e1_3" },
+    { t:"피해 부위별 전경 → 근접 순", d:"부위마다 전경을 먼저 촬영하고 같은 자리를 근접으로", p:"f_e1_3 f_e1_4" },
+    { t:"명판", d:"모델명 · 제조번호 · 제조연월", p:"plate" },
   ]},
   { g:"전원부", must:true, items:[
-    { t:"전원 연결부 · 플러그 상태", d:"제품과 콘센트 양쪽" },
-    { t:"콘센트 · 멀티탭 상태", d:"같은 콘센트에 꽂힌 다른 기기까지 함께" },
-    { t:"전선 눌림 · 꺾임 · 손상", d:"누르고 있는 가구 등이 함께 보이게" },
-    { t:"원인 확인용 증거물이 어디에 있는지", d:"소방 / 경찰 / 서비스 회수 / 현장에 있음 / 폐기" },
+    { t:"전원 연결부 · 플러그 상태", d:"제품 쪽 연결부와 플러그 · 콘센트 구멍 양쪽. 제품에 가려 있으면 보이는 만큼만", p:"f_e2_2 f_e2_1" },
+    { t:"콘센트 · 멀티탭 상태", d:"같은 콘센트에 꽂힌 다른 기기까지 함께", p:"f_e2_3" },
+    { t:"전선 눌림 · 꺾임 · 손상", d:"누르고 있는 가구 등이 함께 보이게", p:"f_e2_4" },
+    { t:"원인 확인용 증거물이 어디에 있는지", d:"소방 / 경찰 / 서비스 회수 / 현장에 있음 / 폐기", p:"f_x_2" },
   ]},
   { g:"주변 · 사용 상태", items:[
-    { t:"제품 설치 위치 · 주변 여유 공간" },
-    { t:"먼지 쌓임 · 습기 · 녹" },
-    { t:"고객이 손댄 흔적", d:"배선 늘림, 콘센트 교체, 직접 분해" },
-    { t:"분전반 · 차단기 상태", d:"내려가 있는지, 그을음이 있는지" },
+    { t:"제품 설치 위치 · 주변 여유 공간", d:"제품 양옆과 위쪽 틈이 보이게", p:"f_e2_5" },
+    { t:"먼지 쌓임 · 습기 · 녹", p:"f_e2_6" },
+    { t:"고객이 손댄 흔적", d:"배선 늘림, 콘센트 교체, 직접 분해", p:"f_a6_5" },
+    { t:"분전반 · 차단기 상태", d:"내려가 있는지, 그을음이 있는지", p:"f_a5_5" },
   ]},
 ];
 
 const SHOTS_F = [
   { g:"먼저 촬영", must:true, items:[
-    { t:"현장 전경", d:"제품 위치와 주변 공간이 함께 보이게. 여러 방향에서" },
-    { t:"벽면 · 천장 그을음 전체", d:"불길이 퍼진 V자 모양이 식별되도록 벽면 전체가 한 화면에 들어오게" },
-    { t:"탄 범위 전체", d:"어디까지 번졌는지 경계가 보이게" },
-    { t:"피해 부위별 전경 → 근접 순", d:"부위마다 전경을 먼저 찍고 가까이 들어가기" },
-    { t:"명판", d:"모델명 · 제조번호 · 제조연월. 실내기 우선, 실외기는 타서 없어졌을 수 있음" },
+    { t:"현장 전경", d:"제품 위치와 주변 공간이 함께 보이게. 여러 방향에서", p:"o_a_1|f_a1_1" },
+    { t:"벽면 · 천장 그을음 전체", d:"불길이 퍼진 V자 모양이 식별되도록 벽면 전체가 한 화면에 들어오게", p:"o_a_2|f_a1_2" },
+    { t:"탄 범위 전체", d:"어디까지 번졌는지 경계가 보이게", p:"o_a_3|f_a1_2" },
+    { t:"피해 부위별 전경 → 근접 순", d:"부위마다 전경을 먼저 촬영하고 같은 자리를 근접으로", p:"o_a_1 o_a_4|f_a1_1 f_a1_4" },
+    { t:"명판", d:"모델명 · 제조번호 · 제조연월. 실내기 우선, 실외기는 타서 없어졌을 수 있음", p:"plate" },
   ]},
   { g:"결선부", must:true, items:[
-    { t:"결선부가 남아 있는지", d:"타서 없어졌거나 수거된 경우 그 사실만 기록" },
-    { t:"결선 방법", d:"압착슬리브 / 꼬임 설치 / 커넥터 — 판단 없이 보이는 대로" },
-    { t:"전선이 끊어지거나 녹은 자리와 결선부 사이 거리", d:"떨어져 있으면 줄자를 대고 촬영" },
-    { t:"전원선 규격", d:"전선 피복에 적힌 규격 표시가 읽히게 근접 촬영" },
-    { t:"매립 환경인 경우 — 매립함 내부 전선 규격", d:"매립함을 열고 안쪽 전선 표시가 보이게" },
-    { t:"매립 환경인 경우 — 매립함에서 실외기까지 전선 규격", d:"매립함 안쪽과 다른 전선일 수 있어 따로 촬영" },
+    { t:"결선부가 남아 있는지", d:"타서 없어졌거나 수거된 경우 그 사실만 기록", p:"far_ac s_a_6" },
+    { t:"결선 방법", d:"압착슬리브 / 꼬임 설치 / 커넥터 — 판단 없이 보이는 대로. 꺼내거나 펼치기 전에 전체를 먼저, 압착슬리브는 이빨 자국이 보이게", p:"s_a_2 s_a_1 s_a_3 s_a_4" },
+    { t:"전선이 끊어지거나 녹은 자리와 결선부 사이 거리", d:"떨어져 있으면 줄자를 대고 촬영", p:"f_a2_3" },
+    { t:"전원선 규격", d:"전선 피복에 적힌 규격 표시가 읽히게 근접 촬영", p:"f_a2_4" },
+    { t:"매립 환경인 경우 — 매립함 내부 전선 규격", d:"매립함이 열려 있는 경우 안쪽 전선 표시가 보이게. 닫혀 있으면 닫힌 상태 그대로", p:"f_a2_5" },
+    { t:"매립 환경인 경우 — 매립함에서 실외기까지 전선 규격", d:"매립함 안쪽과 다른 전선일 수 있어 따로 촬영", p:"f_a2_6" },
   ]},
   { g:"주변 상태 · 증거물", must:true, items:[
-    { t:"실외기 주변에 쌓인 물건 · 통풍 상태", d:"실외기실 루버가 열려 있는지 닫혀 있는지 함께" },
-    { t:"실외기실 밀폐 여부 · 열이 빠져나갈 공간", d:"창 · 루버 · 환기구가 있는지, 막혀 있는지" },
-    { t:"실외기 이격거리 · 같은 실외기실 내 대수", d:"벽면 · 다른 실외기와의 간격이 보이게" },
-    { t:"멀티콘센트 사용 여부", d:"같은 콘센트에 꽂힌 다른 기기까지 함께" },
-    { t:"같은 집에 설치된 에어컨 대수 · 불난 위치", d:"어느 방 · 어느 기기인지 확인되게" },
+    { t:"실외기 주변에 쌓인 물건 · 통풍 상태", d:"실외기실 루버가 열려 있는지 닫혀 있는지 함께", o:1, p:"f_a4_1" },
+    { t:"실외기실 밀폐 여부 · 열이 빠져나갈 공간", d:"창 · 루버 · 환기구가 있는지, 막혀 있는지", o:1, p:"f_a4_2" },
+    { t:"실외기 이격거리 · 같은 실외기실 내 대수", d:"벽면 · 다른 실외기와의 간격이 보이게", o:1, p:"f_a4_3" },
+    { t:"멀티콘센트 사용 여부", d:"같은 콘센트에 꽂힌 다른 기기까지 함께", p:"f_a4_4" },
+    { t:"같은 집에 설치된 에어컨 대수 · 불난 위치", d:"어느 방 · 어느 기기인지 확인되게", p:"f_a4_5" },
     { t:"타사 에어컨이 있는지", d:"있으면 제조사와 설치 위치까지" },
-    { t:"원인 확인용 증거물이 어디에 있는지", d:"소방 / 경찰 / 서비스 회수 / 현장에 있음 / 폐기" },
+    { t:"원인 확인용 증거물이 어디에 있는지", d:"소방 / 경찰 / 서비스 회수 / 현장에 있음 / 폐기", p:"f_a4_6" },
   ]},
   { g:"결선부 · 추가", items:[
-    { t:"결선부 마감", d:"절연테이프 / 열수축튜브 / 마감 없음" },
-    { t:"결선부 위치", d:"실외기 전원선 연결부 · 선시공배선 연결부 · 벽체 관통부 · 접속함 내부" },
-    { t:"전선 변색 · 녹아내림 · 한 곳만 탄 자국", d:"붉은빛 · 푸른빛으로 변색된 부분, 구리가 녹아 방울처럼 뭉친 자국" },
+    { t:"결선부 마감", d:"절연테이프 / 열수축튜브 / 마감 없음", p:"s_a_5" },
+    { t:"결선부 위치", d:"실외기 전원선 연결부 · 선시공배선 연결부 · 벽체 관통부 · 접속함 내부", p:"f_a3_2 f_a3_3 f_a3_4" },
+    { t:"전선 변색 · 녹아내림 · 한 곳만 탄 자국", d:"붉은빛 · 푸른빛으로 변색된 부분, 구리가 녹아 방울처럼 뭉친 자국", p:"f_a3_5 f_a3_6" },
   ]},
   { g:"불이 난 부위", items:[
-    { t:"가장 심하게 탄 부위", d:"설치할 때 손댄 곳인지 아닌지 구분되게" },
-    { t:"불이 시작된 것으로 보이는 전선 부위", d:"벽 속 매립부 / 설치할 때 손댄 노출부" },
-    { t:"끊어진 전선이 에어컨과 이어진 상태", d:"연결부까지 한 화면에 들어오게" },
-    { t:"같은 경로를 지나는 다른 배선", d:"전등 · 통신 · 소방 배선" },
-    { t:"에어컨 외에 탄 곳" },
-    { t:"불이 번져나간 흔적", d:"그을음이 어느 방향으로 났는지, 아래가 좁고 위가 넓은 V자 모양인지 보이게" },
+    { t:"가장 심하게 탄 부위", d:"설치할 때 손댄 곳인지 아닌지 구분되게", p:"f_a5_1" },
+    { t:"불이 시작된 것으로 보이는 전선 부위", d:"벽 속 매립부 / 설치할 때 손댄 노출부", p:"f_a5_2" },
+    { t:"끊어진 전선이 에어컨과 이어진 상태", d:"연결부까지 한 화면에 들어오게", p:"f_a5_3" },
+    { t:"같은 경로를 지나는 다른 배선", d:"전등 · 통신 · 소방 배선", p:"f_a5_4" },
+    { t:"에어컨 외에 탄 곳", d:"제품과 함께 보이게", p:"f_x_1" },
+    { t:"불이 번져나간 흔적", d:"그을음이 어느 방향으로 났는지, 아래가 좁고 위가 넓은 V자 모양인지 보이게", p:"f_x_3|" },
   ]},
   { g:"전기설비", items:[
-    { t:"분전반 · 차단기 상태", d:"내려가 있는지, 그을음이 있는지" },
-    { t:"에어컨 전용 차단기 유무 · 용량 표시" },
-    { t:"세대 전기공사 · 리모델링 흔적", d:"배선 교체 · 증설 자국" },
+    { t:"분전반 · 차단기 상태", d:"내려가 있는지, 그을음이 있는지", p:"f_a5_5" },
+    { t:"에어컨 전용 차단기 유무 · 용량 표시", d:"용량 표시가 읽히게", p:"f_a5_6" },
+    { t:"세대 전기공사 · 리모델링 흔적", d:"배선 교체 · 증설 자국", p:"f_a6_6" },
   ]},
   { g:"외부 요인", items:[
     { t:"낙뢰 · 정전 여부", d:"고객 진술 그대로 기록" },
     { t:"인접 세대 · 공용부 전기 이상 여부" },
-    { t:"옥외 배선 · 실외기 전원선 외부 노출 상태" },
+    { t:"옥외 배선 · 실외기 전원선 외부 노출 상태", d:"전원선이 지나는 길 전체", p:"f_a6_1" },
   ]},
   { g:"사용 · 관리 상태", items:[
-    { t:"전선이 눌리거나 꺾인 곳", d:"누르고 있는 가구 등이 함께 보이게" },
-    { t:"먼지 쌓임 · 습기 · 녹", d:"접속함 안쪽은 열고 따로 촬영" },
-    { t:"기판 보호덮개 상태" },
-    { t:"고객이 손댄 흔적", d:"배선 늘림, 콘센트 교체, 직접 분해" },
+    { t:"전선이 눌리거나 꺾인 곳", d:"누르고 있는 가구 등이 함께 보이게", p:"f_a6_4" },
+    { t:"먼지 쌓임 · 습기 · 녹", d:"접속함이 열려 있는 경우 안쪽까지. 닫혀 있으면 닫힌 상태 그대로", p:"f_a6_2" },
+    { t:"기판 보호덮개 상태", d:"덮개와 기판이 함께 보이게", p:"f_a6_3" },
+    { t:"고객이 손댄 흔적", d:"배선 늘림, 콘센트 교체, 직접 분해", p:"f_a6_5" },
   ]},
 ];
 
 /* ══ 누수 촬영 ══ */
-const IN_BY_PROD = {
-  dish: [
-    { t:"급수 어댑터 체결부", d:"수전 고압호스측 · 분배기(원수 급수부)측 양쪽" },
-    { t:"연장호스 유무 및 체결부", d:"사용된 경우 양단 모두. 없으면 '없음'으로 기록" },
-    { t:"아쿠아스탑 체결부 및 작동 여부", d:"작동했는지 여부가 누수 지점을 가름" },
-    { t:"제품측 급수 연결부" },
-  ],
-  water: [
-    { t:"급수 어댑터 체결부", d:"수전 고압호스측 · 분배기(원수 급수부)측 양쪽" },
-    { t:"제품측 급수 연결부" },
-  ],
-  robot: [
-    { t:"급수 어댑터 체결부", d:"수전 고압호스측 · 분배기(원수 급수부)측 양쪽" },
-    { t:"스테이션측 급수 연결부" },
-  ],
-  wash: [
-    { t:"수전 급수호스 체결부" },
-    { t:"제품측 급수 연결부" },
-  ],
-};
-const OUT_BY_PROD = {
-  dish: [
-    { t:"Y커넥터 체결부" },
-    { t:"배수 끝단 삽입 상태", d:"매립배수관 삽입 깊이 · 이탈 여부" },
-    { t:"매립배수관 역류 흔적", d:"배수구 주변 오염 · 물넘침 자국" },
-  ],
-  water: [
-    { t:"배수튜빙선 체결부" },
-    { t:"튜빙선 꺾임 · 눌림 · 이탈" },
-  ],
-  robot: [
-    { t:"배수튜빙선 체결부" },
-    { t:"튜빙선 꺾임 · 눌림 · 이탈" },
-  ],
-  wash: [
-    { t:"배수호스 트랩 삽입 상태", d:"삽입 깊이 · 이탈 여부" },
-    { t:"배수 트랩 주변 역류 흔적" },
-  ],
-};
-const AC_OUT = [
-  { t:"드레인호스 체결부", d:"실내기 연결부 · 중간 이음부" },
-  { t:"U트랩 형성 상태", d:"트랩 유무 · 물 고임 여부" },
-  { t:"배수 구배", d:"역구배 · 처짐 구간이 보이게" },
-  { t:"드레인 끝단", d:"배수구 삽입 상태 · 이탈 여부" },
-  { t:"단열 · 보온재 마감", d:"결로 발생 여부" },
-];
 const HOLE_SHOTS = [
-  { t:"타공 위치 전경", d:"세대 내 어느 벽면인지 확인되게" },
-  { t:"타공부 근접", d:"구멍 크기 · 관통 깊이" },
-  { t:"손상된 배관", d:"우수관 / 공용 드레인관 / 급수관 / 난방배관 — 판단 없이 보이는 대로" },
-  { t:"누수 지점과 타공부의 거리", d:"이격 시 줄자를 대고 촬영" },
-  { t:"아랫집 · 인접 세대 유입 흔적", d:"확인이 가능한 경우" },
+  { t:"타공 위치 전경", d:"세대 내 어느 벽면인지 확인되게", p:"h_1_1" },
+  { t:"타공부 근접", d:"구멍 크기는 자를 대고. 사용한 드릴 비트가 있으면 나란히 놓고 한 장 더 — 관통 깊이 확인용", p:"h_1_2" },
+  { t:"누수 지점과 타공부의 거리", d:"떨어져 있으면 줄자를 대고. 벽을 열기 전에", p:"h_1_4" },
+  { t:"손상된 배관", d:"벽을 열게 되는 경우. 우수관 / 공용 드레인관 / 급수관 / 난방배관 — 판단 없이 보이는 대로, 파편이 있으면 함께", p:"h_1_3" },
+  { t:"아랫집 · 인접 세대 유입 흔적", d:"확인이 가능한 경우", p:"h_1_5" },
   { t:"관리사무소 확인 사항", d:"담당자 성함 · 연락처. 도면 보유 여부" },
-  { t:"공용부 조치 주체", d:"직접 조치 / 관리사무소 지정 업체 / 미조치 — 조치 전후 촬영" },
+  { t:"공용부 조치 주체", d:"직접 조치 / 관리사무소 지정 업체 / 미조치 — 조치 전후 촬영", p:"h_1_6" },
 ];
 const SEAL_SHOTS = [
-  { t:"타공부 마감 상태 전경", d:"실내측 · 실외측 양쪽" },
-  { t:"실리콘 마감 근접", d:"들뜸 · 균열 · 미시공 구간이 보이게" },
-  { t:"배관 관통부 틈", d:"배관과 벽면 사이 간격" },
-  { t:"물 유입 경로 흔적", d:"벽면 물 자국 · 곰팡이 · 변색" },
-  { t:"외벽측 상태", d:"확인이 가능한 경우. 불가하면 그 사실을 기록" },
+  { t:"타공부 마감 상태 전경", d:"실내측 · 실외측 양쪽", p:"s_1_1 s_1_2" },
+  { t:"실리콘 마감 근접", d:"들뜸 · 균열 · 미시공 구간이 보이게", p:"s_1_3" },
+  { t:"배관 관통부 틈", d:"배관과 벽면 사이 간격", p:"s_1_4" },
+  { t:"물 유입 경로 흔적", d:"벽면 물 자국 · 곰팡이 · 변색", p:"s_1_5" },
+  { t:"외벽측 상태", d:"타공부 위쪽 외벽의 균열과 물 자국까지. 안전하게 볼 수 없으면 그 사실을 기록", p:"s_1_6" },
 ];
 const WORK_SHOTS = [
   { t:"작업 전 상태", d:"보유하고 있는 경우. 없으면 '없음'으로 기록하고 공유" },
-  { t:"작업 부위 전경" },
-  { t:"기존 배관 노후 상태", d:"부식 · 균열 · 이물 퇴적" },
-  { t:"파손 · 균열부 근접", d:"작업으로 생긴 것인지 기존 것인지 판단 없이 그대로" },
-  { t:"교체 부품 체결부", d:"교체 작업인 경우" },
+  { t:"작업 부위 전경", d:"덮개나 연결부를 원래 자리와 함께", p:"w_*" },
+  { t:"기존 배관 노후 상태", d:"부식 · 균열 · 이물 퇴적", p:"w_1_5" },
+  { t:"파손 · 균열부 근접", d:"작업으로 생긴 것인지 기존 것인지 판단 없이 그대로", p:"w_1_6" },
+  { t:"교체 부품 체결부", d:"교체 작업인 경우", p:"w_x_1" },
 ];
+
+/* ══ 누수 촬영 — 제품 · 설치 형태별 ══
+   inn 급수 체결부, out 배수 체결부, near 근접 확인
+   near 의 s : i 급수 · o 배수 · h 타공 · e 마감 · a 공통 */
+const NEAR_DRAIN=[
+  { s:"o", t:"단열재가 벌어지거나 이슬이 맺힌 자리", d:"벌어진 자리와 드러난 배관, 이슬 자국", p:"x_woutG" },
+  { s:"o", t:"배수펌프", d:"배수펌프가 있는 경우. 펌프 전체, 전원, 호스를 꽂은 자리" },
+];
+const NEAR_BURIED=[
+  { s:"o", t:"드레인호스가 꽂힌 관", d:"CD관(매립 전선관)과 매립배수관이 함께 있으면 두 관을 한 장에. 배관과 전선이 올라오는 굵은 주름관은 배수관이 아님", p:"x_*B" },
+  { s:"o", t:"매립배수관이 막혔는지", d:"물 2리터를 500mL씩 네 번 나눠 붓고, 빠지거나 차오르는 모습을 영상으로. 차오르기 시작하면 더 붓지 않는 것이 좋습니다. 설치 때 물을 부어 확인한 사진이 있으면 함께", p:"x_*C" },
+  { s:"o", t:"매립함 안에서 꺾이거나 찢어진 자리", d:"배수관 속에 들어가 있던 부분까지. 매립함 덮개의 나사가 호스에 닿았는지 보이게" },
+];
+const NEAR_OPEN=[
+  { s:"o", t:"드레인호스가 뚫리거나 찢어진 자리", d:"고정한 못이나 나사가 닿았는지 보이게. 물을 흘려 새는 모습은 영상으로" },
+  { s:"o", t:"드레인 끝단", d:"끝과 물통, 바닥을 한 장에. 물통으로 받는 경우 물통 위쪽 공기구멍까지", p:"x_*C" },
+  { s:"oe", t:"타공부의 안쪽과 바깥쪽 높이", d:"배관이 벽을 지나는 경우. 안과 밖에서 같은 창틀 아래선부터 타공부 가운데까지 줄자로 재어 한 장씩. 바깥이 위험하거나 재기 어려우면 그 사실을 기록", p:"far_*2 hole_c hole_d hole_a hole_b" },
+  { s:"oe", t:"U트랩", d:"배관이 비 맞는 바깥벽을 지나는 경우. 타공부와 U자 맨 아래의 높이가 비교되게", p:"nr_*4b x_*D" },
+];
+const AC_WET="벽의 얼룩과 바닥의 물이 함께 보이게. 물 자국이 가장 높이 시작된 자리까지";
+const AC_HALF={ t:"바깥벽의 타공부와 U트랩", d:"실내기 쪽만 매립이고 배관이 비 맞는 바깥벽을 지나는 경우", p:"far_sout4 nr_sout4a" };
+const WET={
+  water:{
+    inn:[
+      { t:"급수 체결부 — 싱크대 아래", d:"급수 밸브 · 어댑터 · 흰 튜빙선이 이어져 보이게", p:"far_water0 nr_water0a" },
+      { t:"급수 체결부 — 제품 뒤 중간밸브", d:"흰 튜빙선과 밸브 양쪽이 보이게", p:"far_water1 nr_water1a" },
+    ],
+    out:[
+      { t:"배수 체결부", d:"파란 배수튜빙선이 꽂힌 모습과 케이블타이 · 실리콘이 보이게. 배수가 없는 모델은 해당 없음", p:"far_water2 nr_water2a" },
+      { t:"배수튜빙선 끝단", d:"배수에서 샌 것으로 보이는 경우. 꽂힌 모습을 먼저 촬영하고, 빼낸 끝의 ㄱ자 컷팅이 보이게 옆에서", p:"nr_water2b" },
+    ],
+    near:[
+      { s:"i", t:"어댑터와 너트 사이", d:"틈이 보이게 옆에서. 손으로 돌아가는지는 다시 조이기 전에 영상으로", p:"x_fridgeF" },
+      { s:"i", t:"급수 튜빙선이 빠진 자리", d:"튜빙선 끝과 꽂혀 있던 자리를 한 장에. 다시 꽂기 전에", p:"x_waterA" },
+      { s:"i", t:"고압호스 고무패킹", d:"떼어 낸 패킹의 앞뒤와, 끼워져 있던 너트 안쪽", p:"x_waterB" },
+      { s:"o", t:"배수튜빙선이 빠진 자리", d:"튜빙선 끝과 배수관을 한 장에. 기존 배수호스와 묶은 케이블타이, 배수캡이 있으면 실리콘까지. 뒤쪽도 함께", p:"x_waterC x_waterE x_waterF" },
+      { s:"o", t:"배수구 역류", d:"꽂힌 상태를 먼저 촬영하고, 빼낸 끝의 ㄱ자 컷팅을 옆에서", p:"nr_water2b x_waterD" },
+      { s:"i", t:"다른 어댑터가 함께 달린 경우", d:"급수관에서 제품까지 이음부 전부. 물이 나오는 이음부가 어느 것인지 보이게" },
+      { s:"io", t:"튜빙선이 베이거나 긁히거나 꺾인 자리", d:"상한 자리를 크게, 튜빙선이 지나온 길을 한 장 더", p:"x_waterG" },
+      { s:"i", t:"타사 밸브 · 남은 배관", d:"남은 밸브와 이음부. 금이나 본드 자국이 보이게. 쓰지 않는 어댑터나 철거한 자리가 있으면 함께", p:"x_waterI" },
+      { s:"o", t:"배수호스와 배수캡이 함께 빠진 경우", d:"빠진 캡과 빈 배수관을 한 장에. 케이블타이까지", p:"x_waterH" },
+      { s:"i", t:"체크밸브와 고압호스", d:"체크밸브가 있는 경우 위치와 그 위 너트. 고압호스가 꼬였는지 보이게" },
+      { s:"i", t:"바깥에 단 필터", d:"필터가 있는 경우 필터와 앞뒤 이음부를 한 장에" },
+      { s:"o", t:"제품 뒤 배수튜빙선 이음부", d:"파란 호스와 이음부, 양쪽 안전클립", p:"rear_water" },
+      { s:"io", t:"제품 뒤 급수 · 배수 연결", d:"흰 호스와 파란 호스가 각각 어디로 가는지 이어져 보이게", p:"rear_water" },
+      { s:"a", t:"제품 바닥과 필터 자리", d:"체결부가 모두 말랐는데 제품 아래가 젖은 경우. 슬림 모델은 냉각수 배수구의 고무 캡까지" },
+      { s:"i", t:"오래된 밸브 · 벽붙이형 수전", d:"녹과 나사부의 물기. 어댑터를 달기 전부터 있던 부품인지 기록" },
+      { s:"i", t:"출수구(파우셋)와 밸브 브라켓", d:"듀얼 정수기인 경우. 출수구 호스와 고정클립, 브라켓 체결부의 안전클립" },
+      { s:"i", t:"가압펌프", d:"펌프가 있는 경우 앞뒤 이음부를 한 장에" },
+      { s:"o", t:"물받이 배수호스와 제품 수평", d:"스탠드 · 얼음정수기에서 물이 넘친 경우. 수평계를 대고 한 장" },
+      { s:"a", t:"얼어서 갈라진 자리", d:"갈라진 자리를 크게, 설치 장소를 한 장" },
+    ]},
+  fridge:{
+    inn:[
+      { t:"급수 체결부 — 싱크대 아래", d:"하부장의 밸브와 어댑터가 이어져 보이게", p:"far_fridge0 nr_fridge0a" },
+      { t:"급수 체결부 — 중간밸브", d:"밸브 양쪽의 튜빙선이 보이게", p:"far_fridge1 nr_fridge1a" },
+      { t:"급수 체결부 — 냉장고 뒷면", d:"가장자리의 위 · 중간 · 맨 아래 중 누수 지점. 혼자 꺼내기 어려우면 그 사실을 기록", p:"far_fridge2 nr_fridge2a" },
+    ],
+    out:[ { t:"배수 체결부", d:"배수호스가 있는 모델만. 호스 끝이 꽂힌 자리" } ],
+    near:[
+      { s:"i", t:"튜빙선이 꽂힌 자리", d:"튜빙선과 체결부 사이의 틈, 안전클립", p:"x_fridgeA" },
+      { s:"i", t:"튜빙선이 끊어지거나 찢어진 자리", d:"상한 자리를 크게. 잘린 모양인지 눌린 모양인지 보이게", p:"x_fridgeB" },
+      { s:"o", t:"배수호스가 빠진 자리", d:"빠진 끝과 꽂혀 있던 자리를 한 장에" },
+      { s:"i", t:"튜빙선이 눌리거나 꼬이거나 긁힌 자리", d:"냉장고를 당기기 전의 튜빙선 길과, 상한 자리를 크게", p:"x_fridgeC" },
+      { s:"i", t:"타사 밸브 · 남은 배관", d:"남은 밸브와 잘린 튜빙선 끝, 막은 자리", p:"x_fridgeE" },
+      { s:"i", t:"중간밸브와 연결 부품", d:"양쪽 안전클립과 튜빙선이 꽂힌 자리", p:"x_fridgeD" },
+      { s:"i", t:"필터 체결부", d:"필터를 끼운 자리. 이전설치한 제품이면 함께 촬영하시기를 권장드립니다" },
+      { s:"a", t:"설치 장소", d:"베란다에 설치된 경우 장소가 보이게 한 장" },
+    ]},
+  dish:{
+    inn:[ { t:"급수 체결부", d:"급수 밸브 · 파란 손잡이 어댑터 · 아쿠아스탑과 그 사이 너트가 이어져 보이게", p:"far_dish0 nr_dish0a" } ],
+    out:[ { t:"배수 체결부", d:"Y커넥터 세 끝과 배수호스가 가장 높이 올라간 곳. 한 장에 안 들어오면 두 장으로", p:"far_dish1 nr_dish1a nr_dish2a" } ],
+    near:[
+      { s:"i", t:"아쿠아스탑 너트", d:"어댑터와의 틈, 묶은 케이블타이. 눌리거나 깨진 곳과 공구 자국이 보이게. 너트를 풀게 되면 안쪽 고무패킹까지", p:"x_dishA x_dishC x_dishB" },
+      { s:"o", t:"Y커넥터에서 호스가 빠진 자리", d:"커넥터 끝 바깥 면과 호스 안쪽 면의 본드 자국, 클램프 수와 자리. 닦거나 다시 끼우기 전에. 호스를 당기는 물건이 있으면 함께", p:"x_dishE bond" },
+      { s:"io", t:"연장호스 이음부", d:"배수는 가운데 연결관 하나에 두 호스가 양쪽으로 끼워진 자리. 호스 끝마다 링이 있는지 보이게. 급수는 너트와 금속 조임부", p:"far_dish3 ring" },
+      { s:"i", t:"다른 어댑터를 더한 경우", d:"위아래 어댑터를 한 장에. 물이 나오는 이음부가 어느 것인지 보이게" },
+      { s:"io", t:"호스가 꺾이거나 상한 자리", d:"꺾인 자국, 긁히거나 뚫린 자리를 크게. 고정 나사나 싱크대 물건에 닿았는지 보이게" },
+      { s:"i", t:"고압호스", d:"어댑터 위 고압호스의 꼬인 자리와 터진 자리" },
+      { s:"o", t:"Y커넥터가 없는 싱크대의 배수 이음부", d:"3방 배수트랩 · 음식물처리기 등 다른 방식인 경우. 호스가 들어간 자리와 클램프" },
+      { s:"io", t:"철거하고 남은 Y커넥터 · 급수 체결부", d:"빈 가지를 막은 자리와 다시 이은 고압호스" },
+      { s:"a", t:"제품 문 아래와 수평", d:"체결부가 모두 마른 경우. 열풍건조 모델은 에어필터 캡까지" },
+      { s:"a", t:"얼어서 터진 자리", d:"터진 자리와 설치 장소" },
+    ]},
+  wash:{
+    inn:[
+      { t:"급수 체결부", d:"수전 · 연결기 · 급수호스가 이어져 보이게. 위에서 비스듬히", p:"far_wash0 nr_wash0a" },
+      { t:"제품 뒤 급수구", d:"물이 제품 뒤에서 샌 경우. 제품을 당기기 전에 위쪽 틈으로 휴대전화를 넣어 먼저 한 장", p:"far_wash1 nr_wash1a" },
+    ],
+    out:[ { t:"배수 체결부", d:"배수호스가 배수관이나 바닥 배수구에 꽂힌 곳", p:"far_wash2 nr_wash2a" } ],
+    near:[
+      { s:"i", t:"급수 연결기", d:"기울기, 안쪽 플라스틱과 나사선이 보이게. 다시 조이기 전에", p:"x_washA x_washB" },
+      { s:"o", t:"배수호스가 꽂힌 관", d:"호스가 꽂힌 관과 매립배수관을 한 장에. 우수관인지 구분이 안 되면 관리사무소 확인 사항으로 기록", p:"far_wash2" },
+      { s:"o", t:"배수구 역류", d:"배수구 둘레의 휴지 · 찌꺼기와 배수트랩", p:"x_1_2" },
+      { s:"i", t:"수전 끝과 커넥터 사이", d:"금속 토막(니플 · 커플링)이 남아 있는지 보이게", p:"x_washC" },
+      { s:"i", t:"연결기 · 너트의 금과 패킹", d:"금과 공구 자국, 떼어 낸 패킹의 눌린 모양", p:"x_washD" },
+      { s:"i", t:"원터치 급수호스", d:"걸쇠와, 호스 끝이 연결기에 맞닿은 자리", p:"x_washE" },
+      { s:"i", t:"제품 뒤 급수구 패킹", d:"제품 쪽 너트 안쪽과 패킹", p:"far_wash1" },
+      { s:"i", t:"급수 연장호스 이음부", d:"너트와 감은 테이프, 호스 종류가 보이게" },
+      { s:"o", t:"배수호스가 빠진 자리", d:"빠진 끝과 배수관 · 마감캡을 한 장에. 이은 호스면 양쪽 스프링 클램프까지", p:"x_washF" },
+      { s:"o", t:"배수호스 고정고리", d:"제품 뒷면의 흰 고리와 나사" },
+      { s:"i", t:"급수호스의 목", d:"연결기 아래 금속 띠와 호스가 만나는 자리를 크게", p:"nr_wash0a" },
+      { s:"i", t:"수전 굵기와 커넥터", d:"떼어 낸 커넥터 안쪽의 흰 가이드, 줄자를 댄 수전 끝" },
+      { s:"o", t:"트윈워시의 Y커넥터", d:"트윈워시인 경우. 배수구에 꽂힌 자리와 연장호스 이음부" },
+    ]},
+  tower:{
+    inn:[
+      { t:"급수 체결부 — 수전", d:"수전 · 연결기 · 급수호스가 이어져 보이게", p:"far_tower0 nr_tower0a" },
+      { t:"급수 체결부 — 세탁기 뒤", d:"급수구와 T자 연결구가 함께 보이게. 제품을 당기기 전에 옆 틈으로 먼저 한 장", p:"far_tower1 nr_tower1a" },
+      { t:"급수 체결부 — 건조기 급수구", d:"너트와 호스가 보이게", p:"far_tower2 nr_tower2a" },
+    ],
+    out:[
+      { t:"배수 체결부 — 세탁기 호스", d:"호스가 꽂힌 곳", p:"far_tower3 nr_tower3a" },
+      { t:"배수 체결부 — 건조기 호스", d:"호스가 꽂힌 곳", p:"far_tower3 nr_tower3a" },
+    ],
+    near:[
+      { s:"o", t:"배수호스 둘레", d:"두 호스가 꽂힌 자리 둘레의 틈과 테이프", p:"far_tower3 nr_tower3a" },
+      { s:"o", t:"배수구 역류", d:"역류한 자리와 배수구 안", p:"x_1_2" },
+      { s:"i", t:"수전 쪽 연결기", d:"깨진 부품과 그 둘레. 원래 부품인지 다른 부품인지 보이게", p:"x_towerA" },
+      { s:"i", t:"T자 연결구", d:"세 끝의 틈과 물방울", p:"far_tower1 nr_tower1a" },
+      { s:"i", t:"원터치 급수호스", d:"걸쇠와, 호스 끝이 연결기에 맞닿은 자리", p:"x_towerB" },
+      { s:"o", t:"건조기 배수호스의 길", d:"제품에서 나온 자리의 클램프와 배수구까지 전체. 위로 솟은 곳이 있으면 보이게", p:"x_towerC" },
+      { s:"i", t:"건조기 급수구", d:"하늘색 너트의 틈과 물방울", p:"far_tower2 nr_tower2a" },
+      { s:"o", t:"둘레의 다른 호스", d:"보일러 배수호스 등이 어디로 가는지 전경에서 보이게" },
+      { s:"i", t:"급수호스의 목", d:"연결기 아래 금속 띠와 호스가 만나는 자리를 크게", p:"nr_tower0a" },
+      { s:"o", t:"두 배수호스를 하나로 이은 자리", d:"Y커넥터나 연장호스를 쓴 경우. 이음부와 그 뒤 호스까지", p:"x_towerD" },
+      { s:"o", t:"우수관 · 싱크대 배수에 이은 경우", d:"호스가 꽂힌 관 전체" },
+    ]},
+  sin:{ wet:AC_WET, half:true,
+    out:[
+      { t:"배수 체결부 — 제품 안쪽", d:"제품 맨 아래 안쪽에서 드레인호스를 끼운 곳", p:"far_sin0 nr_sin0a" },
+      { t:"배수 체결부 — 매립함", d:"매립함 속 매립배수관에 꽂힌 곳. 관 둘레가 함께 보이게", p:"far_sin1 nr_sin1a" },
+    ],
+    near:[
+      { s:"o", t:"드레인호스가 빠진 자리", d:"손대기 전의 매립함 안. 어느 관이 배수관인지 보이게, 케이블타이로 묶었던 자국은 근접으로", p:"x_sinA" },
+    ].concat(NEAR_BURIED,NEAR_DRAIN)},
+  sout:{ wet:AC_WET,
+    out:[
+      { t:"배수 체결부 — 제품 안쪽", d:"제품 맨 아래 안쪽에서 드레인호스를 끼운 곳", p:"far_sout0 nr_sout0a" },
+      { t:"배수 체결부 — 드레인 끝단", d:"베란다나 바깥으로 나간 끝", p:"far_sout1 nr_sout1a" },
+      { t:"바깥벽의 타공부와 U트랩", d:"배관이 비 맞는 바깥벽을 지나는 경우 한 장에", p:"far_sout4 nr_sout4a" },
+    ],
+    near:[
+      { s:"o", t:"제품 쪽에서 드레인호스가 빠진 자리", d:"아래 덮개를 연 안쪽. 배수 끝과 호스 끝, 물이 떨어진 자리", p:"x_soutA" },
+      { s:"o", t:"연장호스 이음부", d:"이음부와 감은 테이프, 단열재가 덮인 정도" },
+      { s:"o", t:"드레인호스가 꺾이거나 눌리거나 위로 올라간 자리", d:"제품 안쪽과 타공부에서 꺾인 자리. 제품에서 타공부까지 옆에서 한 장", p:"x_soutB" },
+    ].concat(NEAR_OPEN,NEAR_DRAIN)},
+  win:{ wet:AC_WET, half:true,
+    out:[
+      { t:"배수 체결부 — 드레인호스 이음부", d:"실내기에서 나온 호스와 이어진 자리", p:"nr_win0b" },
+      { t:"배수 체결부 — 매립함", d:"매립배수관에 꽂힌 곳. 덮개판이 실내기 아래로 보이면 떼기 전과 뗀 뒤를 한 장씩. 실내기에 가려 촬영이 어려우면 '손이 닿지 않음'으로 기록", p:"far_win0 nr_win0a" },
+    ],
+    near:[
+      { s:"o", t:"드레인호스가 매립배수관에서 빠진 자리", d:"실내기를 떼게 되는 경우. 배수관에 꽂힌 모습과 케이블타이", p:"x_winA" },
+      { s:"o", t:"드레인호스 이음부", d:"실내기에서 나온 호스와 이음부. 꽂힌 정도가 보이게", p:"x_woutA" },
+      { s:"o", t:"실내기의 배수 캡", d:"제품과 벽 사이의 틈을 옆에서. 실내기를 떼게 되면 캡을 끼우는 자리" },
+    ].concat(NEAR_BURIED,NEAR_DRAIN)},
+  wout:{ wet:AC_WET,
+    out:[
+      { t:"배수 체결부 — 드레인호스 이음부", d:"실내기에서 나온 호스와 이어진 자리", p:"far_wout0 nr_wout0a" },
+      { t:"배수 체결부 — 드레인 끝단", d:"베란다나 바깥으로 나간 끝", p:"far_wout1 nr_wout1a" },
+      { t:"바깥벽의 타공부와 U트랩", d:"배관이 비 맞는 바깥벽을 지나는 경우 한 장에", p:"far_wout4 nr_wout4a" },
+    ],
+    near:[
+      { s:"o", t:"드레인호스 이음부", d:"이음부와 감은 테이프. 늘어나거나 풀린 곳이 보이게", p:"x_woutA" },
+      { s:"o", t:"드레인호스가 꺾이거나 위로 올라간 자리", d:"실내기에서 타공부까지 기울기가 보이게 옆에서", p:"nr_wout0b" },
+      { s:"o", t:"실내기의 배수 캡", d:"제품과 벽 사이의 틈을 옆에서. 실내기를 떼게 되면 캡을 끼우는 자리" },
+      { s:"oe", t:"철거하고 남은 배관 · 타공부", d:"남은 배관 끝과 막지 않은 타공부" },
+      { s:"o", t:"고정 나사나 못이 드레인호스에 닿은 자리", d:"나사와 호스가 한 장에 보이게", p:"x_woutB" },
+    ].concat(NEAR_OPEN,NEAR_DRAIN)},
+  robot:{
+    inn:[
+      { t:"급수 체결부 — 싱크대 아래", d:"급수 밸브 · 어댑터 · 튜빙선이 이어져 보이게. 고압호스 쪽과 밸브 쪽 모두", p:"far_robot_in0 r_2_1" },
+      { t:"급수 체결부 — 스테이션 뒤", d:"벽에서 조금 당겨 튜빙선 두 가닥과 안전클립이 보이게", p:"far_robot_in1 r_2_3" },
+    ],
+    out:[ { t:"배수 체결부", d:"배수튜빙선이 꽂힌 자리와 둘레, 케이블타이까지", p:"far_robot_out r_2_5 r_2_6" } ],
+    near:[
+      { s:"i", t:"봉인스티커와 휴지", d:"붙어 있는 경우. 떼기 전에 먼저", p:"r_2_2" },
+      { s:"i", t:"체크밸브", d:"달린 경우. 물방울 표시가 보이는 면으로. 양쪽 안전클립까지", p:"r_2_4" },
+      { s:"io", t:"튜빙선 꺾임 · 눌림 · 이탈", d:"누르고 있는 물건이 함께 보이게", p:"r_x_1" },
+      { s:"i", t:"어댑터 파손 · 균열 · 패킹 상태", d:"떼어 낸 경우 안쪽까지" },
+      { s:"i", t:"기존 분배기 · 원수 급수부 재체결 지점", d:"분리 후 재체결한 부분과 벽체 배관의 경계가 보이게" },
+    ]},
+};
+const prodKey=()=>S.prod==='ac'?S.acform:S.prod;
+const wetOf=()=>WET[prodKey()]||null;
+function wetShots(B,W,sd,f3){
+  const k=prodKey(), sink=['water','fridge','dish','robot'].includes(k), room=['wash','tower'].includes(k);
+  if(sd==='hole'){
+    B.shots.push({g:'타공부', n:'조치 전 · 전경에서 근접 순으로', items:HOLE_SHOTS});
+    B.shots.push({g:'함께 촬영', items:[
+      { t:"피해 범위", d:"벽의 얼룩과 바닥의 물이 함께 보이게. 닦기 전에" },
+      { t:"명판", d:"설치한 제품의 모델명과 제조번호가 읽히게 정면에서", p:"plate" },
+      { t:"물이 나오는 모습", d:"새는 모습이 보이는 경우 영상으로" },
+      { t:"떼어낸 부품 · 파편", d:"버리지 않고 보관하시기를 권장드립니다" },
+    ]});
+    return;
+  }
+  B.shots.push({g:'기본 촬영', n:(S.flags||[]).includes('done')?'지금 상태 그대로':'조치 전 · 손대기 전에', items:[
+    { t:"제품 및 주변 설치 상태 전경", d:"제품 · 연결된 배관 · 바닥이 한 장에 들어오게 두세 걸음 물러나서", p:"far_"+k },
+    { t:"피해 범위", d:(W.wet||"젖은 자국 경계가 모두 보이게. 말랐으면 남은 자국을")+". 닦기 전에", p:"wet_"+k },
+  ].concat(W.inn||[], W.out||[], [
+    { t:"누수 발생 지점 근접", d:"빠진 곳 · 벌어진 틈 등 체결부의 상태가 보이는 대로 나오게. 어디서 샜는지 확인되지 않으면 체결부를 근접으로 한 장씩", p:({water:"near",fridge:"far_fridge2 x_fridgeA",dish:"far_dish0 x_dishA",wash:"far_wash0 x_washD",tower:"far_tower0 x_towerA",sin:"far_sin1 x_sinA",sout:"far_sout0 x_soutA",win:"far_win0 x_winA",wout:"far_wout0 x_woutA",robot:""})[k] },
+    { t:"명판", d:"모델명과 제조번호가 읽히게 정면에서", p:"plate" },
+  ])});
+  if(sd==='seal') B.shots.push({g:'마감부', items:SEAL_SHOTS});
+  const want=sd==='in'?'ia':sd==='out'?'oa':sd==='seal'?'e':'ioae';
+  const near=W.near.filter(x=>[...x.s].some(c=>want.indexOf(c)>=0));
+  if(near.length) B.shots.push({g:'근접 확인', n:'해당하는 상태만', items:near});
+  const ex=[{ t:"물이 나오는 모습", d:"새는 모습이 보이는 경우 영상으로 짧게", p:"x_1_1" }];
+  if(sd!=='seal') ex.push({ t:"타공부와 그 둘레", d:"벽이나 바닥을 타공한 경우", p:k==='sout'||k==='wout'?'far_'+k+'2':'' });
+  if(W.half) ex.push(AC_HALF);
+  if(sd!=='seal') ex.push({ t:"건물 배수구와 둘레 오염", d:"배수구가 역류하거나 막혀 보이는 경우", p:room?"x_1_2":"" },
+    { t:"체결부 옆의 다른 제품 · 수납물 · 밸브", d:"그 물건과 체결부가 함께 보이게", p:sink?"x_1_3":"" });
+  if(f3) ex.push({ t:"아랫집 · 인접 세대 피해", d:"방문이 가능한 경우. 어려우면 그 사실을 기록", p:"x_1_6" });
+  B.shots.push({g:'추가 촬영', n:'해당하는 경우만', items:ex});
+  B.shots.push({g:'조치', items:[
+    { t:"떼어낸 부품", d:"부품을 떼거나 바꾼 경우. 버리지 않고 보관하시기를 권장드립니다", p:"x_1_4" },
+    { t:"조치 후 상태", d:"조치 전과 같은 자리 · 같은 방향에서", p:"x_1_5" },
+  ]});
+}
 
 /* ══ 응대 문안 ══ */
 const SAY_F = [
@@ -1225,7 +1567,7 @@ const SAY_F = [
   ], no:"청구를 권하는 것이 아니라 절차를 안내드리는 것입니다. 화재보험은 피보험자인 고객이 직접 접수하는 절차로(아파트 단체보험은 관리사무소를 통해), 대신 접수할 수는 없습니다.", noInj:true },
   { id:"why", when:"\"왜 내 보험을 쓰라는 거냐\"", lines:[
     "화재보험 청구는 손해 회복을 위한 절차이며, 원인 조사와 책임 판단은 별개로 진행됨을 안내하는 것이 좋습니다.",
-    "설치상 문제가 확인되면 보험사 간 정산으로 진행되어 권리를 포기하는 것이 아님을 안내하는 것이 좋습니다.",
+    "이후 설치상 문제가 확인되더라도 보험사 사이에서 정산되는 경우가 있어, 청구가 권리를 포기하는 것은 아님을 안내하는 것이 좋습니다.",
   ], no:"할증 · 자기부담금 — \"가입하신 보험사에서 확인하셔야 정확합니다\" 선에서 마무리", noInj:true },
   { id:"stuck", when:"즉답을 요구받아 막힐 때", lines:[
     "판단할 수 있는 사안이 아니며 확인 후 안내하겠다는 선에서 마무리하는 것이 좋습니다.",
@@ -1245,6 +1587,7 @@ const SAY_W = [
   ], no:"조치 이후 당시 상태 확인 불가. 밸브 잠금 · 촬영 · 조치 시점별 기록 — 체결부 근접 / 실내 전경" },
   { id:"repro", when:"재현 양해", lines:[
     "누수 지점 확인을 위해 재현이 필요함을 설명하고 양해를 구하는 것이 좋습니다.",
+    "아랫집 · 인접 세대로 확산된 경우에는 업무 담당자와 상의한 뒤에 진행하는 것이 좋습니다.",
   ], no:"재현 중에는 영상으로 남기는 것이 좋습니다. 정지 사진만으로는 누수 경로가 확인되지 않습니다." },
   { id:"fix", when:"조치할 때", lines:[
     "추가 누수를 막기 위한 응급 조치를 먼저 진행하는 것이 좋습니다.",
@@ -1341,51 +1684,61 @@ const SAY_B = [
   ], no:"회신 기한 특정은 이후 기준으로 남을 수 있습니다." },
 ];
 
+/* 타공 중 벽 속 배관 · 전선 손상 (물이 새지 않은 경우) */
+const SHOTS_PIPE = [
+  { t:"타공 위치 전경", d:"세대 내 어느 벽면인지 확인되게", p:"h_1_1" },
+  { t:"타공부 근접", d:"구멍 크기는 자를 대고. 사용한 드릴 비트가 있으면 나란히 놓고 한 장 더 — 관통 깊이 확인용", p:"h_1_2" },
+  { t:"손상된 배관 · 전선", d:"벽을 열게 되는 경우. 어떤 배관 · 전선인지 판단 없이 보이는 대로. 전선은 차단기를 내린 뒤에", p:"h_1_3" },
+  { t:"분전반 · 차단기 상태", d:"전선이 손상된 경우. 내려간 차단기가 보이게", p:"f_a5_5" },
+  { t:"작동하지 않는 설비", d:"조명 · 콘센트 · 난방 · 인터폰 등 멈춘 것이 있는 경우" },
+  { t:"관리사무소 확인 사항", d:"담당자 성함 · 연락처. 도면 보유 여부" },
+  { t:"조치 후 상태", d:"조치 전과 같은 자리에서. 누가 조치했는지 함께 기록", p:"h_1_6" },
+];
 const SHOTS_B = {
   bld: [
-    { t:"재질 · 마감 종류", d:"마루 종류 · 벽지 무늬 · 창호 재질. 규격 표시가 있으면 함께" },
-    { t:"주변 동일 자재 상태", d:"부분 보수가 가능한지 전체 교체인지를 가름" },
-    { t:"파손 지점 수 · 분포", d:"한 곳인지 여러 곳인지. 연속인지 국부인지" },
+    { t:"재질 · 마감 종류", d:"마루 종류 · 벽지 무늬 · 창호 재질. 규격 표시가 있으면 함께", p:"b_b2_2 b_b2_3 b_b2_4 b_b2_5 b_b2_6" },
+    { t:"주변 동일 자재 상태", d:"부분 보수가 가능한지 전체 교체인지를 가름", p:"b_b2_1" },
+    { t:"파손 지점 수 · 분포", d:"한 곳인지 여러 곳인지. 연속인지 국부인지", p:"b_b1_6" },
   ],
   obj: [
-    { t:"제품 · 물건 전체", d:"모델명 · 라벨이 있으면 함께" },
-    { t:"파손 외 사용 흔적 · 기존 손상", d:"기존 상태가 확인되게" },
-    { t:"기능 이상 여부", d:"작동하지 않는 경우 상태가 보이게" },
+    { t:"제품 · 물건 전체", d:"모델명 · 라벨이 있으면 함께", p:"b_o1_2" },
+    { t:"파손 외 사용 흔적 · 기존 손상", d:"기존 상태가 확인되게", p:"b_o1_5" },
+    { t:"기능 이상 여부", d:"작동하지 않는 경우 상태가 보이게", p:"b_o1_6" },
   ],
   car: [
-    { t:"번호판", d:"차종 · 색상이 함께 보이게" },
-    { t:"바닥에서 접촉 부위까지 높이", d:"줄자를 대고. 제품 · 장비 높이와 대조하는 근거" },
-    { t:"접촉한 것으로 보이는 제품 · 장비", d:"해당 모서리 · 부위와 흔적(도료 묻음 등). 확인되지 않으면 그대로 기록" },
-    { t:"주변 패널 · 기존 손상", d:"접촉 부위와 구분되게" },
+    { t:"번호판", d:"차종 · 색상이 함께 보이게", p:"b_c1_3" },
+    { t:"바닥에서 접촉 부위까지 높이", d:"줄자를 대고. 제품 · 장비 높이와 대조하는 근거", p:"b_c1_4" },
+    { t:"접촉한 것으로 보이는 제품 · 장비", d:"해당 모서리 · 부위와 흔적(도료 묻음 등). 바닥에서 높이도 줄자로. 확인되지 않으면 그대로 기록", p:"b_c1_5" },
+    { t:"주변 패널 · 기존 손상", d:"접촉 부위와 구분되게", p:"b_c2_6" },
+    { t:"떨어진 물건에 맞은 경우", d:"파손 부위와 떨어진 물건을 한 장에. 작업하던 자리도 한 장 더", p:"b_c1_6" },
   ],
 };
 
 const SAY_D = [
   { id:"first", when:"최우선 — 상태 확인", lines:[
-    "많이 다치셨습니까. 어디가 아프신지요.",
-    "위급한 경우 — 움직이지 마시고 계십시오. 지금 119를 부르겠습니다.",
-    "그 외 — 그냥 두지 마시고 병원에서 진료를 받아보시는 것이 좋겠습니다.",
+    "어디를 어떻게 다쳤는지, 걷거나 움직일 수 있는지 먼저 확인하는 것이 좋습니다.",
+    "위급한 경우 — 움직이지 않도록 안내하고 119에 신고하는 것이 좋습니다.",
+    "그 외 — 통증이 가벼워 보여도 병원 진료를 안내하는 것이 좋습니다.",
   ], no:"상태 확인이 우선입니다. 사진과 사실 확인은 그 이후이며, 무리한 이동은 위험할 수 있습니다." },
   { id:"move", when:"이송 요청이 있는 경우", lines:[
-    "원하시면 병원까지 모셔다드리겠습니다.",
-    "진료 받으신 결과는 알려주시면 그대로 전달하겠습니다.",
+    "고객이 원하는 경우 가까운 병원까지 동행이 가능함을 안내하는 것이 좋습니다.",
+    "진료 결과를 알려주시면 그대로 전달한다는 점을 안내하는 것이 좋습니다.",
   ], no:"이송은 요청이 있는 경우에만 하는 것이 좋습니다. 접수나 비용 결제는 하지 않는 것이 좋습니다. 이송하지 않은 경우 진료 결과 회신이 확인 대상입니다." },
   { id:"nopay", when:"\"치료비는 어떻게 되냐\"", lines:[
-    "우선 치료부터 받으시고, 처리 방법은 확인 후에 안내드리겠습니다.",
-    "제가 지금 말씀드리면 오히려 정확하지 않은 안내가 됩니다.",
+    "치료를 먼저 받으시도록 안내하고, 비용 처리 방법은 확인 후 안내된다는 점을 전달하는 것이 좋습니다.",
   ], no:"치료비 부담 · 보상 — 확인 후 정해지는 사항. 초기 발언이 기준으로 남을 수 있어 대납은 하지 않는 것이 좋습니다" },
   { id:"fault", when:"\"누구 책임이냐\"", lines:[
-    "우선 치료가 먼저입니다. 확인한 내용을 전달하고, 확인되는 대로 회신하겠다고 안내하는 것이 좋습니다.",
+    "치료가 우선임을 안내하고, 확인한 내용은 그대로 전달되며 확인되는 대로 회신된다는 점을 전달하는 것이 좋습니다.",
   ], no:"인정 · 부인 모두 현장 판단에 해당합니다." },
   { id:"info", when:"인적사항 · 경위 확인", lines:[
-    "확인 절차를 위해 성함과 연락처를 알려주시겠습니까.",
-    "어떻게 다치셨는지 그대로 말씀해 주시면 그대로 전달하겠습니다.",
+    "확인 절차에 필요함을 설명하고 성함과 연락처를 확인하는 것이 좋습니다.",
+    "다친 경위는 묻는 말을 줄이고 말씀하신 그대로 기록하는 것이 좋습니다.",
   ], no:"진술 내용 그대로 기록 — 요약 · 되물음 시 내용이 달라질 수 있음" },
   { id:"photo", when:"촬영 양해", lines:[
-    "확인 절차에 필요해서 사고가 난 자리와 주변을 찍겠습니다.",
+    "확인 절차에 필요함을 설명하고, 사고가 난 자리와 주변을 촬영하는 것이 좋습니다.",
   ], no:"부상 부위 — 본인 동의가 있는 경우에만. 동의 없으면 현장 상태만" },
   { id:"wit", when:"목격자가 있는 경우", lines:[
-    "혹시 보신 분이 계시면 성함과 연락처를 알려주실 수 있겠습니까.",
+    "목격한 분이 있으면 동의를 구하고 성함과 연락처를 확인하는 것이 좋습니다.",
   ], no:"강요는 이후 분쟁의 소지가 됩니다. 확보되지 않으면 그 사실을 기록하시기를 권장드립니다." },
   { id:"sign", when:"확인서 · 각서 서명 요구", lines:[
     "법적 검토를 거치지 않은 서면은 이후 불리하게 작용할 수 있다는 점을 밝히고, 전달 후 안내를 약속하는 것이 좋습니다.",
@@ -1420,6 +1773,7 @@ function resultBody(){
     row('','고객 인적사항 · 모델명 · 제조번호')]);
 
   h+='<div class="sec">확보</div>'+box([
+    row('사고 일시','다친 날짜 · 시각 · 장소'),
     row('부상자','성명 · 연락처','고객이 아닌 경우 특히 누락되기 쉬움'),
     row('목격자','성명 · 연락처','확보되지 않으면 그 사실을 기록'),
     row('제품','모델명 · 제조번호 · 설치 주문번호'),
@@ -1448,43 +1802,54 @@ function progress(){
   const O = order(), i = O.indexOf(node);
   const bar = document.getElementById('hBar'), st = document.getElementById('hStep');
   if (node==='result' || node==='soon'){ bar.style.width='100%'; st.textContent=''; return; }
-  const j = i<0 ? O.indexOf('side') : i;      // work 등 중간 노드
-  bar.style.width = (j/O.length*100)+'%';
-  st.textContent = (j+1)+' / '+O.length;
+  if(node==='type'||EDIT){ bar.style.width='0'; st.textContent=EDIT?'답 고치기':''; return; }
+  bar.style.width = (i/O.length*100)+'%';
+  st.textContent = i+' / '+(O.length-1);
+}
+
+/* 질문보다 먼저 할 일 — 다친 사람 · 번진 범위에 따라 바로 바뀐다 */
+const FIRST={fire:"불이나 연기가 남아 있으면 대피가 먼저입니다.", water:"물이 계속 나오면 물부터 멈추고, 젖은 콘센트에는 손대지 않는 것이 좋습니다.",
+  break:"깨진 조각이나 떨어질 물건이 있으면 주변 안전을 먼저 확인하는 것이 좋습니다.", body:"상태 확인과 병원 안내가 먼저입니다."};
+const telHTML=()=>CONTACTS.length?'<div class="tels">'+CONTACTS.map(c=>
+  '<a class="tel" href="tel:'+esc(c.tel)+'"><b>'+esc(c.label)+'</b>'+(c.name?'<i>'+esc(c.name)+'</i>':'')+'<span>'+esc(c.tel)+'</span></a>').join('')+'</div>':'';
+function firstHTML(){
+  if(EDIT||!S.type||node==='type') return '';
+  if(node==='injury'||(S.type==='body'&&node==='harm')) return '<div class="first">'+lines(FIRST[S.type])+'</div>';
+  if(S.injury==='y'||S.type==='body'||S.scale===3||S.spread===3)
+    return '<div class="first call t-'+S.type+'">'+lines('⟪지금 바로 전화로⟫ 공유할 건입니다. 전화를 먼저 하고, 남은 질문은 이어서 답해도 됩니다.')+telHTML()+'</div>';
+  return '';
 }
 
 function renderQ(){
-  const d = Q[node], cur = S[d.key];
+  const d = Q[node], tx = x => typeof x==='function' ? x() : x;
+  const cur = node==='flags'&&S.noflag&&!S.flags.length ? ['none'] : S[d.key];
   const on = v => d.multi ? (cur||[]).includes(v) : cur === v;
   app.innerHTML =
-    '<p class="q">'+esc(d.q)+'</p>'+(d.s?'<p class="qs">'+esc(d.s)+'</p>':'<div style="height:14px"></div>')+
-    '<div class="opts">'+
-    (d.opts.filter(o=>!o.only||o.only.includes(S.prod))).map(o=>'<button class="opt'+(on(o.v)?' on':'')+'" data-v="'+esc(o.v)+'">'+
+    againHTML()+firstHTML()+
+    '<p class="q">'+esc(tx(d.q))+'</p>'+(d.s?'<p class="qs">'+esc(tx(d.s))+'</p>':'<div style="height:14px"></div>')+
+    '<div class="opts'+(d.multi?' multi':'')+'">'+
+    (d.opts.filter(o=>!o.only||o.only.includes(S.prod))).map(o=>'<button class="opt'+(on(o.v)?' on':'')+'" data-v="'+esc(o.v)+'" aria-pressed="'+on(o.v)+'">'+
       '<span class="chk"></span><b>'+esc(o.t)+'</b>'+(o.d?'<span>'+esc(o.d)+'</span>':'')+'</button>').join('')+
     '</div><div class="actions">'+
-      (stack.length?'<button class="back" id="bBack">이전</button>':'')+
-      (d.multi?'<button class="go" id="bNext">다음</button>':'')+
+      (EDIT||stack.length?'<button class="back" id="bBack">'+(EDIT?'고치지 않기':'이전')+'</button>':'')+
+      (d.multi?'<button class="go" id="bNext"'+((cur||[]).length?'':' disabled')+'>'+(EDIT?'고치기':'다음')+'</button>':'')+
     '</div>';
   app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
     const v=b.dataset.v;
     if(d.multi){
-      const a=S[d.key]||[];
-      const EX=['none','?'];
-      if(EX.includes(v)) S[d.key]=a.includes(v)?[]:[v];
-      else{
-        const b=a.filter(x=>!EX.includes(x));
-        S[d.key]=b.includes(v)?b.filter(x=>x!==v):b.concat([v]);
-      }
-      renderQ();
-    } else {
-      if(d.key==='type') Object.keys(S).forEach(k=>S[k]=(k==='flags'||k==='org'||k==='hist')?[]:null);
-      S[d.key] = (v!=='' && !isNaN(Number(v))) ? Number(v) : v;
-      stack.push(node); node=d.next(v); render();
-    }
+      const a=cur||[], EX=['none','?'];
+      let r;
+      if(EX.includes(v)) r=a.includes(v)?[]:[v];
+      else{ const c=a.filter(x=>!EX.includes(x)); r=c.includes(v)?c.filter(x=>x!==v):c.concat([v]); }
+      if(node==='flags'){ S.noflag=r.includes('none')?true:null; r=r.filter(x=>x!=='none'); if(!r.includes('third')) S.org=[]; }
+      S[d.key]=r;
+      const y=window.scrollY; renderQ(); saveCase(); window.scrollTo(0,y);
+    } else { setAns(node, !isNaN(Number(v)) ? Number(v) : v); goNext(); }
   });
-  const bn=document.getElementById('bNext'); if(bn) bn.onclick=()=>{ stack.push(node); node=d.next(); render(); };
+  const bn=document.getElementById('bNext'); if(bn) bn.onclick=goNext;
   fitQ();
-  const bb=document.getElementById('bBack'); if(bb) bb.onclick=()=>{ node=stack.pop(); render(); };
+  const bb=document.getElementById('bBack'); if(bb) bb.onclick=goBack;
+  bindAgain();
   if(node==='type'){
     app.insertAdjacentHTML('beforeend',
       
@@ -1511,9 +1876,9 @@ function fitQ(){
   const el=document.querySelector('.q');
   if(!el) return;
   el.style.whiteSpace='nowrap';
-  let size=44;
+  let size=window.innerWidth<1000?34:52; const min=size-4;
   el.style.fontSize=size+'px';
-  while(el.scrollWidth>el.clientWidth && size>20){ size-=1; el.style.fontSize=size+'px'; }
+  while(el.scrollWidth>el.clientWidth && size>min){ size-=1; el.style.fontSize=size+'px'; }
   if(el.scrollWidth>el.clientWidth){ el.style.whiteSpace='normal'; }
 }
 
@@ -1523,26 +1888,31 @@ function renderSoon(){
   document.getElementById('bBack').onclick=()=>{ node=stack.pop(); render(); };
 }
 
-const T_PROD={ac:"에어컨",dish:"식기세척기",water:"정수기 · 정수기냉장고",wash:"세탁기 · 워시타워",robot:"로봇청소기",tv:"TV",work:"기타 작업"};
+const T_PROD={ac:"에어컨",dish:"식기세척기",water:"정수기",fridge:"정수기냉장고",wash:"세탁기",tower:"워시타워",robot:"로봇청소기",tv:"TV",work:"기타 작업"};
 const T_WORK={clean:"배수구 클리닝",tank:"배수통 교체",room:"세탁실 클리닝",trap:"배수트랩"};
-const T_SIDE={in:"급수",out:"배수",both:"급수 · 배수",hole:"타공",seal:"마감 미흡",'?':"미확인"};
-const T_ELAPSED={m1:"1개월 이내",y1:"1개월 ~ 1년",y3:"1년 ~ 3년",y3p:"3년 초과","?":"설치일 미확인"};
-const T_ROUTE={cust:"고객 직접 알림",svc:"서비스 통보",down:"아랫집 · 관리사무소 알림"};
+const T_ACF={sin:"스탠드 매립",sout:"스탠드 일반",win:"벽걸이 매립",wout:"벽걸이 일반"};
+const T_SIDE={in:"급수",out:"배수",both:"급수 · 배수",hole:"타공",seal:"마감 미흡",'?':"누수 위치 미확인"};
+const T_ELAPSED={d0:"당일",m1:"1개월 이내",y1:"1개월 ~ 1년",y3:"1년 ~ 3년",y3p:"3년 초과","?":"설치일 미확인"};
+const T_ROUTE={self:"작업 중 현장에서 발견",cust:"고객 직접 알림",svc:"서비스 통보",down:"아랫집 · 관리사무소 알림"};
 const T_DRILL={yes:"도면 확인함",none:"도면 없었음",nog:"요청했으나 미수령",no:"요청하지 않음"};
 const T_SPREAD={1:"설치 주변 한정",2:"세대 내 확산",3:"아랫집 · 인접 세대 확산"};
 const T_SCALE={1:"소규모",2:"세대 내 확산",3:"인접 세대 확산"};
 const T_WHEN={self:"미신고 · 고객 자체 진화",rep:"소방 · 경찰 신고 건"};
 const T_FEL={y1:"1년 이내",y3:"1년 ~ 3년",y3p:"3년 초과","?":"설치일 미확인"};
 const T_HIST={svc:"서비스 방문 · 수리",elec:"세대 전기공사 · 리모델링",move:"이전설치 · 재설치",none:"해당 없음","?":"확인되지 않음"};
+const T_FPART={out:"실외기 쪽",in:"실내기 쪽","?":"미확인"};
 const T_FPROD={ac:"에어컨",etc:"에어컨 외"};
 const T_SVC={pre:"서비스 방문 전",post:"서비스 방문 후"};
 const T_HARM={none:"병원 이송 없음",hosp:"병원 이송",adm:"입원 · 수술 등 중상해"};
-const T_TARGET={bld:"건물",obj:"일반 대물",car:"차량"};
+const T_TARGET={bld:"건물",pipe:"벽 속 배관 · 전선",obj:"일반 대물",car:"차량"};
 const T_FOUND={now:"현장 즉시 확인",late:"퇴거 이후 발견"};
 const T_ORG={police:"경찰 · 수사기관",fire:"소방서",press:"언론",ins:"보험사",law:"변호사 · 법률대리인",etc:"기타"};
 const T_FLAG={third:"외부기관 접촉",sign:"서면 서명 요구",voc:"소비자원 · 법적 대응 언급",deny:"촬영 거부",done:"조치 완료 후 접수"};
 
+/* 다친 사람이 있는 건은 사고 유형과 관계없이 즉시 유선 */
+const needCall=()=>S.injury==='y'&&(S.type==='water'||S.type==='break');
 function level(){
+  if(needCall()) return {h:"지금 바로 전화로 공유", t:"즉시 유선 공유", d:"다친 분이 있는 건입니다. 상태 확인 후 ⟪지금 바로 전화로⟫ 공유하시기를 권장드립니다."};
   if (S.type==='fire'){
     if (S.injury==='y') return {h:"지금 바로 전화로 공유", t:"즉시 유선 공유", d:"인명피해 건은 ⟪지금 바로 전화로⟫ 공유한 후 추가 사항 조사를 진행하는 것이 좋습니다."};
     if (S.scale===3) return {h:"지금 바로 전화로 공유", t:"즉시 유선 공유", d:"인접 세대로 확산된 건입니다. ⟪지금 바로 전화로⟫ 공유하시기를 권장드립니다. 보험사 접촉이 발생할 수 있습니다."};
@@ -1564,8 +1934,8 @@ function scope(){
   const esc1=f.includes('voc')||f.includes('third');
   if(esc1) return {n:3, t: true ? "전건 공유 · 상향 대상" : "전건 공유 · 상향 대상",
     d: true ? "대외 확산이 예상되는 건입니다. 피해 금액과 관계없이 공유 대상입니다." : "대외 확산이 예상되는 건입니다. 피해 금액과 관계없이 공유 대상입니다."};
-  if(S.type==='fire'||S.type==='body') return {n:3, t: true ? "규모 무관 전건 공유" : "규모 무관 전건 공유",
-    d: false ? "화재 · 대인 사고는 규모와 무관하게 전건 공유 대상입니다." : "화재 · 대인 사고는 규모와 무관하게 전건 공유 대상입니다."};
+  if(infoTarget()) return {n:3, t: true ? "규모 무관 전건 공유" : "규모 무관 전건 공유",
+    d: false ? "화재 · 대인 사고와 다친 분이 있는 건은 규모와 무관하게 전건 공유 대상입니다." : "화재 · 대인 사고와 다친 분이 있는 건은 규모와 무관하게 전건 공유 대상입니다."};
   return {n:1, t:"@@P@@ 1차 확인",
     d: true ? "피해 규모는 확인한 내용을 바탕으로 이후 단계에서 판단합니다." : "피해 규모는 @@P@@에서 1차 확인하며, 자기부담금 기준을 넘을 것으로 예상되거나 판단이 어려운 경우 이후 단계로 공유하시기를 권장드립니다."};
 }
@@ -1597,7 +1967,7 @@ const FLAGNOTE={
   sign:{t:"서면 서명 요구", d:"법적 검토를 거치지 않은 서면은 이후 불리하게 작용할 수 있습니다. 수령한 서면은 촬영본이 필요합니다."},
   voc:{t:"소비자원 · 법적 대응 언급", d:"확인과 조치는 그대로 진행하며, 공유 대상입니다."},
   deny:{t:"촬영 거부", d:"강행 시 분쟁 소지가 있습니다. 거부 사실과 사유를 기록으로 남기는 것이 좋습니다."},
-  done:{t:"조치 완료 후 접수", d:"조치 전 사진과 조치 내역 확인 대상입니다."}
+  done:{t:"조치 완료 후 접수", d:"조치 전 사진과 조치 내역 확인 대상입니다. 사진이 없으면 그 사실을 그대로 기록합니다."}
 };
 
 /* 공유 절차 */
@@ -1606,6 +1976,28 @@ function nextName(){ return (ROLES[ROLE]||{}).next || '@@P@@ 담당자'; }
 function infoTarget(){ return (S.type==='fire')||(S.type==='body')||(S.injury==='y'); }
 
 function addInfoReport(B){ return; }
+
+/* ── 유형별 구성 ── */
+/* 지금 할 일의 순서 — 사람 · 안전 · 기록 · 그 밖 · 규모 */
+const rankAlerts=B=>{ const w=t=>/^정보보고/.test(t)?0:/^인명피해|^치료가/.test(t)?1:/^병원 안내/.test(t)?2:/부터 확인$|^안전 확인/.test(t)?3:/^조치 전/.test(t)?4:/^금액은/.test(t)?8:/^규모/.test(t)?9:6;
+  B.alerts=B.alerts.map((a,i)=>[w(a.t),i,a]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2]).filter(a=>!/^규모 판단은/.test(a.t)); };   /* '규모 판단은 ○○에서'는 할 일이 아니라 공유 탭의 최종 공유 범위에 있다 */
+const hurtRows=()=>needCall()?sub('유선으로 먼저 확인')+box([
+    row('','다친 분의 인원 · 고객과의 관계'),
+    row('','부상 부위 · 병원 안내 여부 · 이송 여부 · 병원명','상해 정도는 판단하지 않고 확인된 사실만 전달')]):'';
+const hurtMore=B=>{ if(!needCall()) return;
+  B.alerts.push({t:"인명피해 건", hard:true, d:"다친 분의 상태 확인과 병원 안내가 우선이며, 사진 · 경위 확인은 그 이후 사항입니다. 즉시 유선으로 공유한 뒤 확인을 이어 가는 것이 좋습니다."});
+  B.shots.push({g:'다친 분이 있는 경우', n:'병원 안내 후', items:[
+    { t:"바닥 · 통로 상태", d:"다친 자리의 걸림물 · 단차 · 물기 · 조명", p:"d_1_3 d_1_4" },
+    { t:"부상 부위", d:"본인 동의가 있는 경우에만. 동의가 없으면 촬영하지 않고 그 사실을 기록", p:"d_1_6" }]});
+  B.says=SAY_F.filter(s=>s.id==='injury').concat(B.says, SAY_D.filter(s=>s.id==='nopay')); };
+/* 물을 멈추는 방법은 새는 자리에 따라 다르다 */
+function stopText(){
+  if(S.side==='hole') return "세대 수도 밸브(계량기 쪽)를 먼저 차단하는 것이 좋습니다. 난방배관이나 공용배관으로 보이면 관리사무소에 함께 알리도록 안내하는 것이 좋습니다. 벽을 더 여는 것은 업무 담당자와 상의한 뒤에 진행하는 것이 좋습니다.";
+  if(S.prod==='ac') return "에어컨은 급수 밸브가 없어, 제품 운전을 멈춘 뒤 물이 계속 나오는지 확인하는 것이 좋습니다."+(S.side==='out'?'':" 빗물이 들어온 경우에는 운전을 멈춰도 이어질 수 있습니다.");
+  if(S.prod==='work'||S.side==='out') return "제품 사용을 멈추고, 같은 배수구로 내려가는 물도 잠시 쓰지 않도록 안내하는 것이 좋습니다.";
+  const v="제품으로 가는 급수 밸브를 먼저 차단하는 것이 좋습니다. 밸브가 잠기지 않으면 세대 수도 밸브(계량기 쪽) 차단이 필요합니다.";
+  return S.side==='in'?v:v+" 배수 쪽에서도 샐 수 있어, 같은 배수구로 내려가는 물도 잠시 쓰지 않도록 안내하는 것이 좋습니다.";
+}
 
 /* ── 유형별 구성 ── */
 function buildFire(){
@@ -1623,6 +2015,7 @@ function buildFire(){
   if(S.felapsed==='y3'||S.felapsed==='y3p'||S.felapsed==='?')
     B.alerts.push({t:"설치 후 시간이 지난 건",
       d:"설치 시점과 화재 발생 사이에 간격이 있는 건 — 그 사이 사용 환경 · 이력 확인 대상. 설치 원인 여부는 단정하기보다 확인된 내용을 남기는 것이 좋으며, 화재는 경과 기간과 무관하게 전건 공유 대상입니다."});
+  B.alerts.push({t:"안전 확인이 먼저", d:"불이나 연기가 남아 있으면 들어가지 않는 것이 좋습니다. "+(wh==='rep'?"소방 · 경찰의 통제가 끝났는지 확인하는 것이 좋습니다. ":"")+"차단기가 내려가 있는지 확인하고, 탄 제품과 콘센트에는 다시 전기를 넣지 않도록 안내하는 것이 좋습니다. 타거나 남은 전선 · 부품은 버리지 않고 그 자리에 두도록 안내하는 것이 좋습니다.", hard:true});
   if(inj) B.alerts.push({t:"인명피해 건",
     d:"즉시 유선으로 "+nextName()+"에게 사고 사항 공유 후 후속 확인이 진행됩니다.", hard:true});
 
@@ -1632,13 +2025,15 @@ function buildFire(){
     row('','화재 규모 — 소규모 / 세대 내 확산 / 인접 세대 확산'),
     row('','고객 인적사항 · 모델명 · 제조번호')]);
   n+=sub('확보')+box([
-    row('1순위', S.fprod==='etc' ? '화재 발생 기기의 모델명 · 제조번호' : '실내기 명판의 모델명 · 제조번호',
-        S.fprod==='etc' ? '' : '실외기는 타서 없어졌을 수 있음'),
+    row('1순위', S.fprod==='etc' ? '화재 발생 기기의 모델명 · 제조번호' : S.fpart==='in' ? '실외기 명판의 모델명 · 제조번호' : '실내기 명판의 모델명 · 제조번호',
+        S.fprod==='etc' ? '' : S.fpart==='in' ? '실내기 명판은 타서 없어졌을 수 있음. 남아 있으면 함께' : '실외기는 타서 없어졌을 수 있음'),
     (hi.includes('svc')?row('서비스 이력','방문 시기 · 수리 내용','고객 진술 그대로 기록'):''),
     (hi.includes('elec')?row('전기공사 이력','시기 · 범위 · 시공 주체','고객 진술 그대로 기록'):''),
     (sv==='post'?row('서비스 방문 후 건','SM 촬영 자료 요청','현장이 정리되었을 수 있습니다. 통보 시점의 사진과 제조번호가 확인 대상입니다'):''),
+    row('사고 일시','처음 발견한 날짜 · 시각','고객 진술 그대로 기록'),
     row('대조용','주문자 성명 · 연락처','배우자 명의 포함'),
     row('가능한 경우','설치 주문번호','고객 보유 문자 · 영수증에서 확인되면 조회가 빠름'),
+    row('고객 요구','고객이 요구하는 내용','들은 그대로 기록. 가능 여부는 확인 후 정해지는 사항'),
     row('확보 불가 시','해당 사실을 그대로 공유')])+
     note(false
       ? '제품에 설치 스티커가 부착되어 있더라도 설치 여부는 전산 확인이 필요합니다. 설치 이력과 귀책 여부는 확인 과정에서 정해지는 사항입니다.'
@@ -1650,7 +2045,9 @@ function buildFire(){
   if(sv==='post') B.shotNotes.push('서비스가 다녀간 뒤라 현장이 정리되었을 수 있습니다. 확인되지 않는 항목은 SM 촬영 자료 요청 대상입니다.');
   (S.fprod==='etc' ? SHOTS_ETC : SHOTS_F).forEach(g=>{
     const soft = (wh==='rep' && g.g.indexOf('결선부')===0) || sv==='post';
-    B.shots.push({g:g.g, must:g.must, n:soft?'확인 가능한 범위에서':'', items:g.items});
+    const inn=S.fprod==='ac'&&S.fpart==='in';
+    B.shots.push({g:g.g, must:g.must, n:soft?'확인 가능한 범위에서':'',
+      items:g.items.filter(x=>!(inn&&x.o)).map(x=>inn&&x.t==='명판'?{...x, d:"모델명 · 제조번호 · 제조연월. 실내기 명판이 탔으면 실외기 명판으로"}:x).map(x=>x.p&&x.p.includes('|')?{...x, p:x.p.split('|')[inn?1:0]}:x)});
   });
 
   B.says=SAY_F.filter(s=>{
@@ -1661,6 +2058,7 @@ function buildFire(){
     if(s.show) return s.show.includes(wh);
     return true;
   });
+  rankAlerts(B);
   B.reportExtra = (wh==='rep' ? ' · 조사 진행 여부와 담당 기관' : '') + (sv==='post' ? ' · SM 촬영 자료' : '');
   return B;
 }
@@ -1673,8 +2071,8 @@ function buildWater(){
     B.alerts.push({t:"대외 확산 예상 건",
       d:"외부기관 접촉 또는 소비자원 · 법적 대응이 언급된 건입니다. 피해 금액이 ⟪자기부담금 기준⟫ 이하로 예상되더라도 공유하시기를 권장드립니다."});
   if(S.elapsed==='y1'||S.elapsed==='y3'||S.elapsed==='y3p'||S.elapsed==='?')
-    B.alerts.push({t:"설치 후 시간이 지난 건",
-      d:"설치 시점과 누수 발생 사이에 간격이 있는 건 — 그 사이 다른 작업 · 사용 변경 여부 확인 대상. 설치 원인 여부는 단정하기보다 확인된 내용을 남기는 것이 좋습니다."});
+    B.alerts.push({t:(isWork?"작업":"설치")+" 후 시간이 지난 건",
+      d:(isWork?"작업":"설치")+" 시점과 누수 발생 사이에 간격이 있는 건 — 그 사이 다른 작업 · 사용 변경 여부 확인 대상. 설치 원인 여부는 단정하기보다 확인된 내용을 남기는 것이 좋습니다."});
   if(S.route==='svc')
     B.alerts.push({t:"서비스 통보 건",
       d:"현장이 이미 정리되었을 수 있는 건 — 서비스 점검 결과 / 확인되지 않는 항목 기록 대상"});
@@ -1688,49 +2086,41 @@ function buildWater(){
         ? "피해 규모를 1차 확인하시기를 권장드립니다. 피해 금액이 ⟪자기부담금 기준⟫을 넘을 것으로 예상되거나 판단이 어려운 경우 LM에게 전달하는 것이 좋습니다."
         : "피해 규모는 확인한 내용을 바탕으로 이후 단계에서 판단합니다.")});
   addInfoReport(B);
+  if(!f.includes('done')){
+  B.alerts.push({t:"전기와 물부터 확인", d:"물이 닿은 콘센트 · 멀티탭 · 분전반은 만지지 않는 것이 좋습니다. 차단기는 손과 분전반이 모두 마른 상태에서만 내리는 것이 좋습니다. 분전반까지 젖었으면 관리사무소에 알리는 것이 좋습니다. "+stopText(), hard:true});
   B.alerts.push({t:"조치 전 상태 기록",
     d:"조치 이후에는 당시 상태 확인이 불가능합니다. 조치 전 상태 / 조치 후 상태가 각각 남아야 확인이 가능하며, 재체결 · 부품 교체 전 촬영본이 확인 근거가 됩니다.", hard:true});
+  }
   if(isWork && (S.ord==='n'||S.ord==='?'))
     B.alerts.push({t:"처리 경로 확인 필요", d:"주문 연계가 확인되지 않는 단독 작업 건 — 처리 방향은 사고 내용 확인 후 정해지는 사항. 필요 시 @@P@@ 업무 담당자와 협의. 주문번호 · 작업 접수 경로 확인 대상"});
-  if(f.includes('done'))
-    B.alerts.push({t:"조치 완료 후 접수", d:"조치 전 사진 · 조치 내역 확인 대상. 미확보 시 그 사실이 기록으로 남습니다"});
 
-  B.now=sub('확보')+box([
+  B.now=hurtRows()+sub('확보')+box([
     row('1순위','제품 명판의 모델명 · 제조번호'),
+    row('사고 일시','처음 발견한 날짜 · 시각','고객 진술 그대로 기록'),
     row('대조용','주문자 성명 · 연락처','배우자 명의 포함'),
     row('가능한 경우','설치 주문번호 · 작업일자','고객 보유 문자 · 영수증에서 확인되면 조회가 빠름'),
     ((S.elapsed==='y1'||S.elapsed==='y3'||S.elapsed==='y3p'||S.elapsed==='?')?row('경과 건','그 사이 다른 작업 · 사용 변경 유무','고객 진술 그대로 기록'):''),
     (isWork?row('작업 접수 경로','주문 연계 여부 · 접수 경로','제품 설치 주문에 포함된 작업인지, 작업만 단독으로 접수된 건인지'):''),
     (sd==='hole'?row('타공 건','도면 확인 여부 · 관리사무소 담당자',(T_DRILL[S.drill]||'')+' · 성함과 연락처 확인 대상'):''),
     (S.spread===3?row('고객 측 담보','일상생활배상책임 담보 가입 여부','화재보험 · 주택종합보험 특약으로 가입된 경우가 많음. 가입 여부만 확인'):''),
+    row('떼어낸 부품','버리지 않고 보관','교체한 어댑터 · 호스 · 패킹 등. 봉투에 넣어 제품명과 날짜를 함께 기록'),
+    row('고객 요구','고객이 요구하는 내용','들은 그대로 기록. 가능 여부는 확인 후 정해지는 사항'),
     row('확보 불가 시','해당 사실을 그대로 공유')]);
 
-  B.shotNotes.push('각 단계마다 전경을 먼저 찍고 근접으로 들어가는 것이 좋습니다. 근접만 있으면 위치와 범위가 확인되지 않습니다.');
+  B.shotNotes.push('각 단계마다 전경을 먼저 촬영하고 근접으로 들어가는 것이 좋습니다. 근접만 있으면 위치와 범위가 확인되지 않습니다.');
+  const W=isWork?null:(sd==='hole'?{near:[]}:wetOf());
+  if(W) wetShots(B,W,sd,S.spread===3);
+  else {
   B.shots.push({g:'조치 전', n:'손대기 전에', items:[
     { t:"실내 전경", d:"누수 위치가 집 안 어디인지 확인되게. 여러 방향에서" },
     { t:"제품 및 주변 설치 상태 전경", d:"제품과 체결부 · 배관이 함께 보이게" },
     { t:"물이 고인 범위 · 젖은 자국 경계", d:"경계가 어디까지인지 바닥 · 벽면 전체가 들어오게" },
-    { t:"누수 발생 지점 근접", d:"전경을 찍은 뒤에" },
+    { t:"누수 발생 지점 근접", d:"전경을 촬영한 뒤에" },
   ]});
 
   if(isWork){
     B.shots.push({g:'작업 부위', n:T_WORK[S.work]||'', items:WORK_SHOTS});
     B.shotNotes.push('기존 설비를 취급하는 작업입니다. 작업 전 상태가 남아 있지 않으면 파손이 작업으로 생긴 것인지 기존 것인지 확인할 방법이 없습니다.');
-  } else {
-    if(sd==='hole'){
-      B.shots.push({g:'타공부', items:HOLE_SHOTS});
-      B.shotNotes.push('공용배관 손상은 관리사무소가 별도로 복구 · 배상을 요구할 수 있습니다. 복구 방법과 비용은 확인 후 정해지는 사항입니다.');
-    }
-    else if(sd==='seal') B.shots.push({g:'마감부', items:SEAL_SHOTS});
-    else if(pr==='ac') B.shots.push({g:'배수부', n:'에어컨', items:AC_OUT});
-    else {
-    if(sd==='in'||sd==='both'||sd==='?')
-      B.shots.push({g:'급수부', n:T_PROD[pr], items:(IN_BY_PROD[pr]||[]).concat([
-        { t:"어댑터 파손 · 균열 · 패킹 상태" },
-        { t:"기존 분배기 · 원수 급수부 재체결 지점", d:"분리 후 재체결한 부분과 벽체 배관의 경계가 보이게" }])});
-    if(sd==='out'||sd==='both'||sd==='?')
-      B.shots.push({g:'배수부', n:T_PROD[pr], items:OUT_BY_PROD[pr]||[]});
-    }
   }
 
   if(sd!=='hole'&&sd!=='seal') B.shots.push({g:'재현', n:'영상', items:[
@@ -1741,8 +2131,8 @@ function buildWater(){
   ].filter(x=>!(x.skipIf&&sd===x.skipIf))});
 
   if(sd!=='hole'&&sd!=='seal') B.shots.push({g:'배관 · 역류 확인', items:[
-    { t:"역류 발생 여부", d:"배수구에서 물이 올라오는 상태" },
-    { t:"배수구 주변 오염 · 이물", d:"슬러지 · 침전물" },
+    { t:"역류 발생 여부", d:"배수구에서 물이 올라오는 상태", p:"x_1_2" },
+    { t:"배수구 주변 오염 · 이물", d:"슬러지 · 침전물", p:"x_1_2" },
     { t:"배관 내부", d:"내시경 확인이 가능한 경우. 어려우면 '장비 없음'으로 기록" },
   ]});
   if(sd!=='hole'&&sd!=='seal') B.shotNotes.push('매립배수관에서 역류가 확인되면 배관 내부 상태도 확인 대상입니다. 배관 내부는 시공 범위 밖의 원인을 확인할 수 있는 유일한 자료입니다.');
@@ -1754,10 +2144,16 @@ function buildWater(){
   ]});
   B.shots.push({g:'피해 범위', items:[
     { t:"세대 내 피해 범위", d:"바닥 · 벽 · 가구 · 가전. 방마다 전경 1매 이상, 젖은 자국 경계가 보이게" },
-    ...(S.spread===3?[{ t:"아랫집 · 인접 세대 피해", d:"방문이 가능한 경우. 어려우면 그 사실을 기록" }]:[]),
+    ...(S.spread===3?[{ t:"아랫집 · 인접 세대 피해", d:"방문이 가능한 경우. 어려우면 그 사실을 기록", p:"x_1_6" }]:[]),
   ]});
+  }
+  if(W&&sd==='hole') B.shotNotes.push('공용배관 손상은 관리사무소가 별도로 복구 · 배상을 요구할 수 있습니다. 복구 방법과 비용은 확인 후 정해지는 사항입니다.');
 
+  const buried=!isWork&&S.prod==='ac'?S.acform==='sin'||S.acform==='win':true;
   B.says=SAY_W.filter(s=>{
+    if(s.id==='back') return buried&&sd!=='in'&&sd!=='hole'&&sd!=='seal';
+    if(s.id==='repro') return sd!=='hole';
+    if(s.id==='stop'||s.id==='fix') return !f.includes('done');
     if(s.flag) return f.includes(s.flag);
     if(s.spread3) return S.spread===3;
     if(s.solo) return isWork && (S.ord==='n'||S.ord==='?');
@@ -1765,6 +2161,8 @@ function buildWater(){
     if(s.late) return S.elapsed==='y1'||S.elapsed==='y3'||S.elapsed==='y3p'||S.elapsed==='?';
     return true;
   });
+  B.says=B.says.map(s=>s.id==='stop'?{...s, lines:[stopText()].concat(s.lines.slice(1))}:s);
+  hurtMore(B); rankAlerts(B);
   B.reportExtra=' · 조치 내역';
   return B;
 }
@@ -1774,7 +2172,8 @@ function buildBreak(){
   const B={alerts:[], now:'', shots:[], shotNotes:[], says:[], report:[]};
 
   addInfoReport(B);
-  B.alerts.push({t:"금액은 이후 확인 과정에서 정해집니다", d:"피해 규모는 촬영본으로 확인됩니다. 전경 · 범위 · 근접 · 크기 비교물 — 근접만으로는 규모 확인 불가", hard:true});
+  if(tg==='pipe') B.alerts.push({t:"안전 확인이 먼저", d:"전선이 손상된 것으로 보이면 차단기를, 가스 배관으로 보이면 가스 밸브를 먼저 확인하는 것이 좋습니다. 공용배관이나 난방배관으로 보이면 손대기 전에 관리사무소에 알리도록 안내하는 것이 좋습니다.", hard:true});
+  B.alerts.push({t:"금액은 이후 확인 과정에서 정해집니다", d:"피해 규모는 촬영본으로 확인됩니다. "+(tg==="pipe"?"타공 위치 전경 · 타공부 근접 · 손상된 배관이나 전선":"전경 · 범위 · 근접 · 크기 비교물")+" — 근접만으로는 규모 확인 불가", hard:true});
   if((S.flags||[]).includes('voc') || (S.flags||[]).includes('third'))
     B.alerts.push({t:"대외 확산 예상 건",
       d:"외부기관 접촉 또는 소비자원 · 법적 대응이 언급된 건입니다. 피해 금액이 ⟪자기부담금 기준⟫ 이하로 예상되더라도 공유하시기를 권장드립니다."});
@@ -1786,33 +2185,39 @@ function buildBreak(){
         : "피해 규모는 확인한 내용을 바탕으로 이후 단계에서 판단합니다.")});
   if(late) B.alerts.push({t:"퇴거 이후 발견된 건", d:"설치 과정(하차 · 설치 · 퇴거) 중 발생 여부가 쟁점입니다. 확인 대상 — 파손 부위의 진입 · 이동 경로 포함 여부 / 발견 시점과 그 사이 작업 / 설치 시점 품질사진 포함 여부(설치 주문번호 필요)"});
 
-  B.now=sub('확보')+box([
+  B.now=hurtRows()+sub('확보')+box([
     row('1순위','제품 명판의 모델명 · 제조번호'),
+    row('사고 일시','처음 발견한 날짜 · 시각','고객 진술 그대로 기록'),
     row('대조용','주문자 성명 · 연락처','배우자 명의 포함'),
     row('가능한 경우','설치 주문번호 · 설치일자','고객 보유 문자 · 영수증에서 확인되면 조회가 빠름'),
     (late?row('사후 확인 건','발견 시점 · 그 사이 타 작업 유무','고객 진술 그대로 기록'):''),
+    (tg==='pipe'?row('타공 건','도면 확인 여부 · 관리사무소 담당자',(T_DRILL[S.drill]||'')+' · 성함과 연락처 확인 대상'):''),
     (tg==='car'?row('차주 확인','차주 성명 · 연락처 · 차량번호','고객 본인 차량이 아닐 수 있음'):''),
     (tg==='car'?row('영상 유무','블랙박스 · 주차장 CCTV 유무','영상 확보는 차주 · 관리사무소를 통해 — 현장에서는 유무만 확인'):''),
+    row('고객 요구','고객이 요구하는 내용','들은 그대로 기록. 가능 여부는 확인 후 정해지는 사항'),
     row('확보 불가 시','해당 사실을 그대로 공유')]);
 
-  B.shots.push({g:'위치 · 범위', items: tg==='car' ? [
-    { t:"사고 장소 전경", d:"주차장 · 도로 등 차량이 있던 곳 전체. 지상 · 지하 구분이 되게" },
-    { t:"차량과 작업 위치의 관계", d:"차량 · 하차 지점 · 제품 이동 경로가 한 장에 들어가게" },
-    { t:"차량 4면", d:"앞 · 뒤 · 좌 · 우. 접촉 부위 외 기존 손상 확인용" },
+  if(tg==='pipe') B.shots.push({g:'타공부', n:'전경에서 근접 순으로', items:SHOTS_PIPE});
+  else B.shots.push({g:'위치 · 범위', items: tg==='car' ? [
+    { t:"사고 장소 전경", d:"주차장 · 도로 등 차량이 있던 곳 전체. 지상 · 지하 구분이 되게", p:"b_c1_1" },
+    { t:"차량과 작업 위치의 관계", d:"차량 · 하차 지점 · 제품 이동 경로가 한 장에 들어가게", p:"b_c1_2" },
+    { t:"차량 4면", d:"앞 · 뒤 · 좌 · 우. 접촉 부위 외 기존 손상 확인용", p:"b_c2_1 b_c2_2 b_c2_3 b_c2_4" },
   ] : [
-    { t:"실내 전경", d:"파손 부위가 집 안 어디인지 확인되게. 여러 방향에서" },
-    { t:"설치 진입 · 이동 경로 전경", d:"현관에서 설치 위치까지. 경로상 위치인지 판단 근거" },
-    { t:"파손 부위가 포함된 공간 전체", d:"방 · 벽면 전체에서 어느 위치인지" },
+    { t:"실내 전경", d:"파손 부위가 집 안 어디인지 확인되게. 여러 방향에서", p:tg==='bld'?"b_b1_1":"b_o1_1" },
+    { t:"설치 진입 · 이동 경로 전경", d:"현관에서 설치 위치까지. 경로상 위치인지 판단 근거", p:"b_b1_2" },
+    { t:"파손 부위가 포함된 공간 전체", d:"방 · 벽면 전체에서 어느 위치인지", p:tg==='bld'?"b_b1_3":"" },
   ]});
-  B.shots.push({g:'파손 상태', items:[
-    { t:"파손 부위 근접", d:"깊이 · 형태가 보이게" },
-    { t:"크기 비교물을 대고 촬영", d:"줄자 · 자 · 동전 등. 사진만으로는 규모가 확인되지 않습니다" },
+  if(tg!=='pipe') B.shots.push({g:'파손 상태', n:'같은 자리를 근접으로', items:[
+    { t:"파손 부위 근접", d:"깊이 · 형태가 보이게", p:({bld:"b_b1_3 b_b1_4",obj:"b_o1_1 b_o1_3",car:"b_c1_2 b_c2_5"})[tg] },
+    { t:"크기 비교물을 대고 촬영", d:"줄자 · 자 · 동전 등. 사진만으로는 규모가 확인되지 않습니다", p:({bld:"b_b1_5",obj:"b_o1_4",car:""})[tg] },
     ...(SHOTS_B[tg]||[]),
   ]});
+  if(tg==='pipe') B.shotNotes.push('물이 새는 경우에는 처음 화면에서 누수를 선택하면 피해 범위까지 함께 볼 수 있습니다.');
   if(tg==='car') B.shotNotes.push('제품 이동 중 접촉에 해당하는 경우입니다. 배송 차량의 주행 중 접촉은 자동차보험 처리 영역으로 본 절차 대상이 아닙니다.');
 
-  B.says=SAY_B.filter(s=>{ if(s.flag) return f.includes(s.flag); if(s.late) return late; return true; });
-  B.reportExtra=' · 크기 비교 촬영본';
+  B.says=(tg==='pipe'?SAY_W.filter(s=>s.id==='mgmt'||s.id==='fix2'):[]).concat(SAY_B).filter(s=>{ if(s.flag) return f.includes(s.flag); if(s.late) return late; return true; });
+  hurtMore(B); rankAlerts(B);
+  B.reportExtra=tg==='pipe'?' · 도면 확인 여부':' · 크기 비교 촬영본';
   return B;
 }
 
@@ -1831,17 +2236,18 @@ function buildBody(){
     row('','사고 경위','제품 걸림 · 낙하 · 전도 등 들은 그대로'),
     row('','고객 인적사항 · 모델명 · 제조번호')])+
     sub('확보')+box([
+    row('사고 일시','다친 날짜 · 시각 · 장소'),
     row('부상자','성명 · 연락처','고객이 아닌 경우 특히 누락되기 쉬움'),
     row('목격자','성명 · 연락처','확보되지 않으면 그 사실을 기록'),
     row('제품','모델명 · 제조번호 · 설치 주문번호'),
     row('진술','부상자 · 목격자 진술','진술 내용 그대로 — 요약 · 되물음 없이')]);
 
   B.shots.push({g:'현장', n:'이송 후', items:[
-    { t:"사고 발생 지점 전경", d:"어디에서 어떻게 났는지 확인되게. 여러 방향에서" },
-    { t:"제품 위치 · 상태", d:"넘어진 · 떨어진 상태 그대로. 옮기기 전에" },
-    { t:"바닥 · 통로 상태", d:"걸림물 · 단차 · 미끄러움 · 조명" },
-    { t:"제품 적재 · 고정 상태", d:"작업 중이던 경우 당시 상태" },
-    { t:"부상 부위", d:"본인 동의가 있는 경우에만. 동의가 없으면 촬영하지 않고 그 사실을 기록" },
+    { t:"사고 발생 지점 전경", d:"어디에서 어떻게 났는지 확인되게. 여러 방향에서", p:"d_1_1" },
+    { t:"제품 위치 · 상태", d:"넘어진 · 떨어진 상태 그대로. 옮기기 전에", p:"d_1_1 d_1_2" },
+    { t:"바닥 · 통로 상태", d:"걸림물 · 단차 · 미끄러움 · 조명", p:"d_1_3 d_1_4" },
+    { t:"제품 적재 · 고정 상태", d:"작업 중이던 경우 당시 상태", p:"d_1_5" },
+    { t:"부상 부위", d:"본인 동의가 있는 경우에만. 동의가 없으면 촬영하지 않고 그 사실을 기록", p:"d_1_6" },
   ]});
   B.shotNotes.push('정리 이후에는 당시 상태 확인이 불가능합니다. 다만 부상자 이송과 추가 위험 제거가 우선입니다.');
 
@@ -1872,6 +2278,7 @@ function denyRows(){
     base.splice(3,0,["피해 금액 · 복구 범위","피해 금액과 복구 범위는 촬영본을 바탕으로 확인한 뒤 정해집니다. 필요한 경우 @@P@@ 업무 담당자와 협의 후 안내하는 것이 좋습니다."],
                     ["처리 방식(보험 · 자체) 언급","보험 처리 여부를 포함한 처리 방식은 사고 내용을 확인한 뒤 정해지는 사항입니다. 필요한 경우 @@P@@ 업무 담당자와 협의 후 안내하는 것이 좋습니다."]);
   }
+  if(needCall()) base.splice(3,0,["치료비 부담 · 보상 약속","치료비와 보상은 치료 경과와 사고 내용을 확인한 뒤 정해지며, 초기에 한 말이 기준으로 남을 수 있습니다."]);
   return base;
 }
 
@@ -1879,9 +2286,11 @@ function reportRows(lv, extra){
   return box([
     row('지금 알릴 곳', (ROLES[ROLE]||{}).next || '@@P@@ 담당자', (ROLES[ROLE]||{}).to || ''),
     row('최종 공유 범위',scope().t,scope().d),
-    row('시점',lv.t+(lv.h?' · '+lv.h:'')),
+    row('시점',lv.h||lv.t),
     row('함께 제출','촬영본 · 영상 전체'+(extra||'')),
-    row('즉시 통보', S.type==='fire' ? '증거물 폐기 · 현장 정리 예정이 확인되는 경우'
+    row('즉시 통보', needCall() ? '입원 · 수술 등 다친 분의 상태가 달라지거나 진단서가 발급된 경우'
+        : (S.type==='water'&&S.side==='hole')||(S.type==='break'&&S.target==='pipe') ? '공용배관 · 전선 손상으로 다른 세대의 단수 · 정전 · 난방 중단이 확인되는 경우'
+        : S.type==='fire' ? '증거물 폐기 · 현장 정리 예정이 확인되는 경우'
         : S.type==='body' ? '입원 · 수술 · 진단서 발급 등 상태 변화가 확인되는 경우. 진료 결과 회신 시 포함'
         : S.type==='break' ? '고객이 즉시 복구 · 금액을 요구하거나 확대 우려가 있는 경우'
         : '조치로 해소되지 않거나 시공 범위를 넘는 원인이 확인되는 경우'),
@@ -1894,20 +2303,20 @@ function reportRows(lv, extra){
 function chips(){
   const c=[];
   if(S.type==='fire'){
-    c.push(['제품', T_FPROD[S.fprod]], ['규모', T_SCALE[S.scale]]);
+    c.push(['제품', T_FPROD[S.fprod]], ['탄 흔적', S.fprod==='ac' ? T_FPART[S.fpart] : ''], ['규모', T_SCALE[S.scale]]);
     c.push(['인명피해', S.injury==='y' ? (T_HARM[S.harm]||'있음') : '없음']);
     c.push(['신고 여부', T_WHEN[S.when]], ['서비스 방문', T_SVC[S.svc]],
       ['설치 후 경과', T_FEL[S.felapsed]],
       ['설치 후 이력', (S.hist||[]).map(x=>T_HIST[x]).filter(Boolean).join(' · ')||'해당 없음']);
   } else if(S.type==='water'){
-    c.push(['제품 · 작업', T_PROD[S.prod]+(S.prod==='work'&&T_WORK[S.work]?' · '+T_WORK[S.work]:'')]);
+    c.push(['제품 · 작업', T_PROD[S.prod]+(S.prod==='work'&&T_WORK[S.work]?' · '+T_WORK[S.work]:'')+(S.prod==='ac'&&S.side!=='hole'&&T_ACF[S.acform]?' · '+T_ACF[S.acform]:'')]);
     if(S.prod==='work') c.push(['주문 연계', {y:'주문 포함',n:'단독 작업','?':'미확인'}[S.ord]]);
-    else { c.push(['누수 계통', T_SIDE[S.side]]);
+    else { c.push(['누수 위치', T_SIDE[S.side]]);
       if(S.side==='hole') c.push(['도면 확인', T_DRILL[S.drill]]); }
-    c.push(['설치 후 경과', T_ELAPSED[S.elapsed]], ['접수 경로', T_ROUTE[S.route]], ['피해 범위', T_SPREAD[S.spread]],
+    c.push([S.prod==='work'?'작업 후 경과':'설치 후 경과', T_ELAPSED[S.elapsed]], ['접수 경로', T_ROUTE[S.route]], ['피해 범위', T_SPREAD[S.spread]],
       ['인명피해', S.injury==='y' ? (T_HARM[S.harm]||'있음') : '없음']);
   } else if(S.type==='break'){
-    c.push(['피해 대상', T_TARGET[S.target]], ['확인 시점', T_FOUND[S.found]],
+    c.push(['피해 대상', T_TARGET[S.target]], ['도면 확인', S.target==='pipe' ? T_DRILL[S.drill] : ''], ['확인 시점', T_FOUND[S.found]],
       ['인명피해', S.injury==='y' ? (T_HARM[S.harm]||'있음') : '없음']);
   } else if(S.type==='body'){
     c.push(['피해 정도', T_HARM[S.harm]]);
@@ -1918,10 +2327,129 @@ function chips(){
   return c.filter(x=>x[1]);
 }
 
+/* ── 촬영 예시 그림 ── */
+const PBASE=(ROLE==='pro'?'':'../')+'img/';
+const PCAP={s_a_2:'슬리브 전체', s_a_1:'압착슬리브', s_a_3:'꼬임 설치', s_a_4:'커넥터', f_a3_2:'실외기 전원선 연결부', f_a3_3:'접속함 내부', f_a3_4:'벽체 관통부', f_a3_5:'변색', f_a3_6:'녹아 뭉친 자국',
+  f_e2_2:'전원 연결부', f_e2_1:'플러그 · 콘센트', s_a_5:'왼쪽부터 절연테이프, 열수축튜브, 마감 없음', nr_water2b:'ㄱ자로 자른 끝', x_waterD:'ㄱ자로 자르지 않은 끝', x_waterC:'관 바깥으로 나온 경우', x_waterE:'기존 배수호스와 묶이지 않은 경우', x_waterF:'배수캡 구멍이 열린 경우',
+  x_dishA:'틈이 벌어진 너트', x_dishC:'눌린 너트', x_dishB:'패킹', x_dishE:'빠진 자리', bond:'본드 자국: 왼쪽은 있음, 오른쪽은 없음', ring:'왼쪽은 이은 상태, 오른쪽은 한쪽이 빠진 상태', nr_dish1a:'Y커넥터', nr_dish2a:'가장 높은 곳', x_washA:'안쪽 플라스틱이 올라온 경우', x_washB:'기울어진 경우',
+  r_2_5:'배수캡', r_2_6:'Y커넥터', s_1_1:'실내측', s_1_2:'실외측', b_b2_2:'벽지', b_b2_3:'문틀', b_b2_4:'창호', b_b2_5:'대리석 벽', b_b2_6:'싱크대 상판', b_c2_1:'앞', b_c2_2:'뒤', b_c2_3:'왼쪽', b_c2_4:'오른쪽', d_1_3:'걸림물 · 단차', d_1_4:'미끄러움 · 조명',
+  hole_c:'안에서 재기', hole_d:'밖에서 재기', hole_a:'바깥쪽이 낮은 경우', hole_b:'실내 쪽이 낮은 경우', x_woutG:'벽걸이로 그린 예시', near:'왼쪽부터 전경, 체결부, 누수 지점'};
+[['soutD','woutD'].map(k=>['x_'+k,'U트랩이 없는 경우']),['sout4b','wout4b'].map(k=>['nr_'+k,'U트랩 맨 아래'])].flat().forEach(([k,v])=>PCAP[k]=v);
+/* 크게 볼 때만 붙는 설명 */
+const PNOTE={nr_water2a:'관 속을 보인 그림입니다. 실제로는 겉만 촬영됩니다.', nr_sin1a:'보온재를 덮기 전 모습입니다. 덮여 있으면 뜯지 않고 보이는 대로 촬영합니다.', nr_win0b:'옆에서 본 단면 그림입니다. 실제로는 실내기 아래쪽 틈으로 보이는 만큼 촬영합니다.'};
+PNOTE.plate_x='명판이 붙은 자리는 모델에 따라 다를 수 있습니다.'; Object.assign(PCAP,{plate_acs:'스탠드 실내기',plate_acw:'벽걸이 실내기',plate_out:'실외기',plate_x:'근접'}); for(const k of ['dish','water','fridge','wash','tower','robot','tv']) PCAP['plate_'+k]='붙은 자리'; PNOTE.nr_wash2a=PNOTE.nr_tower3a=PNOTE.nr_water2a; PNOTE.nr_win0a=PNOTE.x_sinA=PNOTE.x_sinB=PNOTE.x_sinC=PNOTE.x_winA=PNOTE.x_winB=PNOTE.x_winC=PNOTE.nr_sin1a;
+const W_PIC={clean:'w_1_1',tank:'w_1_2',room:'w_1_3',trap:'w_1_4'};
+const SINKP={dish:1,water:1,fridge:1,robot:1};
+const PLATEOF=()=>{ if(S.type==='fire') return S.fprod==='ac'?'plate_acs plate_acw plate_out plate_x':'plate_x'; const p=S.prod;
+  return (p==='ac'?(!S.acform?'plate_acs plate_acw':S.acform[0]==='s'?'plate_acs':'plate_acw'):p&&p!=='work'?'plate_'+p:'')+' plate_x'; };
+/* 명판이 붙은 자리 — LG전자 고객지원 '모델명 확인 방법'(2026-12-31 확인) */
+const PLATED={acs:'실내기 오른쪽 옆면. ',acw:'실내기 오른쪽 옆면. ',dish:'문을 열고 문짝의 오른쪽 옆면. ',water:'제품 왼쪽 옆면 위쪽. 본체가 싱크대 아래에 있으면 본체에서. ',fridge:'냉장실 문을 열고 안쪽 왼쪽 벽 맨 위. ',
+  wash:'문을 열고 입구 바로 위, 또는 제품 오른쪽 옆면. ',tower:'위아래 문을 열고 입구 바로 위. ',robot:'로봇 본체를 뒤집은 바닥면, 또는 본체 옆면. ',tv:'제품 뒷면. 벽에 걸려 보이지 않으면 설정 메뉴의 TV 정보 화면. '};
+const descOf=it=>{ if(it.p!=='plate') return it.d||''; if(S.type==='fire') return S.fprod==='ac'?'실내기는 오른쪽 옆면, 실외기는 오른쪽 옆면 또는 뒷면. '+it.d:it.d; const p=S.prod;
+  return (p==='ac'?PLATED.acs:PLATED[p]||'')+it.d; };
+/* 같은 항목이라도 제품에 맞는 그림으로 */
+const byProd=k=>{ if(k==='plate') return PLATEOF(); if(S.type!=='water') return k; const p=S.prod;
+  if(k==='h_1_1') return p==='tv'?'hx_tv':p==='tower'?'hx_tower':SINKP[p]?'hx_sink':k;
+  const m=/^x_1_([145])$/.exec(k); if(!m) return k; const n=m[1];
+  if(p==='dish') return 'xd_'+n; if(p==='wash'||p==='tower') return 'xw_'+n;
+  if(p==='ac') return S.side==='seal'?'':n==='1'?'xa_'+(S.acform[0]==='s'?'s':'w')+'1':'xa_'+n; return SINKP[p]?k:''; };
+const picsOf=it=>String(it.p||'').split(' ').map(byProd).join(' ').replace('w_*',W_PIC[S.work]||'').replace(/\*/g,S.prod==='ac'?S.acform:S.prod).split(' ').filter(Boolean);
+/* 여러 장이면 첫 장이 전경, 다음이 같은 자리 근접 */
+const picCap=(k,i,n)=>PCAP[k]||(n<2?'':/^far_/.test(k)||(i===0&&!PCAP[k])?'전경':'근접');
+let PRINTING=false;
+const picHTML=(it,at)=>{ const a=picsOf(it); if(PRINTING||!a.length) return '';
+  return '<button type="button" class="pv n'+(a.length>4?5:a.length)+'" data-at="'+at+'" aria-label="'+esc(it.t)+' 예시 그림 크게 보기">'+a.map((k,i)=>{ const c=picCap(k,i,a.length);
+    return '<span><img loading="lazy" decoding="async" src="'+PBASE+k+'.webp" alt="">'+(a.length>1&&c?'<i>'+esc(c)+'</i>':'')+'</span>'; }).join('')+'</button>'; };
+/* 인터넷이 끊겨 그림을 못 받으면 그림 자리만 감추고 글은 그대로 둔다 */
+document.addEventListener('error',e=>{ const t=e.target; if(t&&t.tagName==='IMG'&&t.closest){ const z=t.closest('.sf'); if(z){ z.hidden=true; return; } const s=t.closest('.pv span'); if(s){ s.hidden=true; const b=s.parentNode; if(![...b.children].some(x=>!x.hidden)) b.hidden=true; } else { const f=t.closest('.pz figure'); if(f) f.innerHTML='<figcaption>그림을 불러오지 못했습니다. 인터넷 연결을 확인하시기 바랍니다.</figcaption>'; } } },true);
+/* 이번 사고에 쓰는 그림을 미리 받아 두기 — 지하 등 연결이 끊기는 곳 대비 */
+const warmPics=()=>{ if(!/^http/.test(location.protocol)||(navigator.connection&&navigator.connection.saveData)) return;
+  const a=[...new Set(BUILT.shots.flatMap(g=>g.items.flatMap(picsOf)))]; setTimeout(()=>a.forEach(k=>{ new Image().src=PBASE+k+'.webp'; }),800); };
+function openPic(at){
+  const L=BUILT.shots.filter(g=>g.must).concat(BUILT.shots.filter(g=>!g.must)).flatMap(g=>g.items.map(it=>({g:g.g,it}))).map((x,i)=>({...x,i})).filter(x=>picsOf(x.it).length);
+  let p=L.findIndex(x=>x.i===at); if(p<0||document.querySelector('.pz')) return;
+  const from=document.activeElement, w=document.createElement('div');
+  w.className='pz'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.tabIndex=-1;
+  const draw=()=>{ const x=L[p], a=picsOf(x.it);
+    w.innerHTML='<div class="pz-h"><span>'+esc(x.g)+'</span><button type="button" class="pz-x">닫기</button></div><div class="pz-b"><h2>'+esc(x.it.t)+'</h2>'+(x.it.d?'<p>'+esc(x.it.d)+'</p>':'')+
+      a.map((k,i)=>{ const c=picCap(k,i,a.length); return '<figure>'+(c?'<figcaption>'+esc(c)+'</figcaption>':'')+'<img src="'+PBASE+k+'.webp" alt="'+esc(x.it.t+(c?' — '+c:'')+' 예시 그림')+'">'+(PNOTE[k]?'<p class="pn">'+PNOTE[k]+'</p>':'')+'</figure>'; }).join('')+
+      '</div><div class="pz-f"><button type="button" class="pz-p"'+(p?'':' disabled')+'>이전</button><span>'+(p+1)+' / '+L.length+'</span><button type="button" class="pz-n"'+(p<L.length-1?'':' disabled')+'>다음</button></div>';
+    w.setAttribute('aria-label',x.it.t+' 예시 그림'); w.querySelector('.pz-b').scrollTop=0;
+    w.querySelector('.pz-x').onclick=()=>history.back();
+    w.querySelector('.pz-p').onclick=()=>{ p--; draw(); w.focus(); }; w.querySelector('.pz-n').onclick=()=>{ p++; draw(); w.focus(); }; };
+  const key=e=>{ if(e.key==='Escape') history.back(); else if(e.key==='ArrowLeft'&&p){ p--; draw(); } else if(e.key==='ArrowRight'&&p<L.length-1){ p++; draw(); }
+    else if(e.key==='Tab'){ const f=[...w.querySelectorAll('button:not([disabled])')], i=f.indexOf(document.activeElement); e.preventDefault(); f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus(); } };
+  /* 휴대폰의 뒤로 가기로도 그림만 닫히게 */
+  const shut=()=>{ window.removeEventListener('popstate',shut); document.removeEventListener('keydown',key); document.documentElement.classList.remove('pz-on'); w.remove(); if(from&&from.focus) from.focus({preventScroll:true}); };
+  history.pushState({pic:1},''); window.addEventListener('popstate',shut); document.addEventListener('keydown',key);
+  document.documentElement.classList.add('pz-on'); draw(); document.body.appendChild(w); w.focus();
+}
+
+/* ── 촬영 화면 ── 체크하는 목록 대신 그림 순서표 */
+const ASKER=ROLE!=='pro';
+const SGO={};
+const sgOpen=(g,i)=>i===0||/^(결선부|전원부|파손 상태|작업 부위|마감부)$/.test(g.g);
+const sgItems=g=>{ const a=g.items.map(it=>({it,p:picsOf(it)})); return a.filter(x=>x.p.length).concat(a.filter(x=>!x.p.length)); };
+function sheetHTML(g,gi){
+  const L=sgItems(g); let h='<div class="sheet">';
+  const on=x=>ASKER&&CK[ckId(g,x.it)], no=(x,i)=>'<b><u>'+(i+1)+'</u>'+esc(x.it.t)+(on(x)?'<em class="rqt">요청</em>':'')+'</b>';
+  const pic=x=>'<span class="sp n'+Math.min(5,x.p.length)+(x.p.length>1&&picCap(x.p[0],0,x.p.length)==='전경'||/^plate_/.test(x.p[0])&&x.p.length===2?' ar':'')+'">'+x.p.map((k,j)=>{ const c=picCap(k,j,x.p.length);
+    return '<span class="sf"><img loading="lazy" decoding="async" src="'+PBASE+k+'.webp" alt="">'+(x.p.length>1&&(c==='전경'||c==='근접')?'<i>'+c+'</i>':'')+'</span>'; }).join('')+'</span>';
+  const btn=(x,i,cls)=>'<button type="button" class="sh'+cls+'" data-g="'+gi+'" data-i="'+i+'">'+(cls===' w lone'
+    ?pic(x)+'<span>'+no(x,i)+(descOf(x.it)?'<em>'+esc(descOf(x.it))+'</em>':'')+'</span>':no(x,i)+pic(x))+'</button>';
+  for(let i=0;i<L.length;i++){ const x=L[i], n=x.p.length;
+    if(!n) h+=(ASKER?'<button type="button" class="sh w tx" data-g="'+gi+'" data-i="'+i+'">':'<div class="sh w tx">')+no(x,i)+(descOf(x.it)?'<em>'+esc(descOf(x.it))+'</em>':'')+(ASKER?'</button>':'</div>');
+    else if(n>1) h+=btn(x,i,n>2?' w w3':' w');
+    else if(x.p[0]==='near') h+=btn(x,i,' w nr');
+    else if(L[i+1]&&L[i+1].p.length===1&&L[i+1].p[0]!=='near'){ h+=btn(x,i,'')+btn(L[i+1],i+1,''); i++; }
+    else h+=btn(x,i,' w lone'); }
+  return h+'</div>';
+}
+function shotSheet(B){
+  const A=B.shots.filter(g=>g.must).concat(B.shots.filter(g=>!g.must)), at=g=>B.shots.indexOf(g);
+  const op=A.filter((g,i)=>sgOpen(g,i)), cl=A.filter((g,i)=>!sgOpen(g,i));
+  let h='<p class="hint">'+(ASKER?'그림을 눌러 받은 사진과 비교하고, 빠진 사진은 담아 두면 한 번에 요청할 수 있습니다.':(A[0].must?'':'필수 촬영사항은 아닙니다. ')+'그림을 누르면 크게 보입니다.')+'</p>'+(ASKER?askHTML():''), said=false;
+  const say=g=>{ if(!said&&!g.must){ said=true; return true; } };
+  op.forEach(g=>{ say(g); h+=grp(g.g,g.n,1,'','')+sheetHTML(g,at(g)); });
+  if(cl.length){ h+=sub('해당하는 경우 함께 촬영');
+    cl.forEach(g=>{ say(g); h+='<details class="more" data-gn="'+esc(g.g)+'"'+(SGO[g.g]?' open':'')+'><summary><b>'+esc(g.g)+'</b><span>'+esc(sgItems(g).map(x=>x.it.t).join(', '))+'</span></summary>'+(g.n?note(g.n):'')+sheetHTML(g,at(g))+'</details>'; }); }
+  if(said) h+=note('사진 촬영은 사고 조사 시 중요한 증거자료로 활용될 수 있습니다. 필수 촬영사항은 아니며, 객관적 원인 파악을 위한 내용으로 확인해 주시기 바랍니다.');
+  B.shotNotes.forEach(n=>h+=note(n));
+  return h+note('목록에 없더라도 특이한 부분은 촬영본이 도움이 됩니다. 판단은 하지 않는 것이 좋습니다.');
+}
+const bindSheet=()=>{ document.querySelectorAll('button.sh').forEach(b=>b.onclick=()=>openShots(+b.dataset.g,+b.dataset.i));
+  document.querySelectorAll('.more').forEach(d=>d.ontoggle=()=>{ SGO[d.dataset.gn]=d.open; }); };
+/* 한 장씩 크게 — 옆으로 밀거나 [다음]. 카메라에 다녀와도 보던 사진에서 이어진다 */
+function openShots(gi,at){
+  const g=BUILT.shots[gi]; if(!g||document.querySelector('.pz')) return;
+  const L=sgItems(g), from=document.activeElement, w=document.createElement('div'); let p=Math.min(Math.max(at|0,0),L.length-1);
+  w.className='pz'; w.setAttribute('role','dialog'); w.setAttribute('aria-modal','true'); w.setAttribute('aria-label',g.g+' 예시 그림'); w.tabIndex=-1;
+  w.innerHTML='<div class="pz-h"><span>'+esc(g.g)+'</span><button type="button" class="pz-x">닫기</button></div><div class="tk">'+
+    L.map(x=>'<section class="sl"><h2>'+esc(x.it.t)+'</h2>'+(descOf(x.it)?'<p>'+esc(descOf(x.it))+'</p>':'')+(x.p.length?'<div class="sv n'+Math.min(6,x.p.length)+'">'+
+      x.p.map((k,j)=>{ const c=picCap(k,j,x.p.length); return '<figure>'+(c?'<figcaption>'+esc(c)+'</figcaption>':'')+'<img src="'+PBASE+k+'.webp" alt="'+esc(x.it.t+(c?' — '+c:'')+' 예시 그림')+'">'+(PNOTE[k]?'<p class="pn">'+PNOTE[k]+'</p>':'')+'</figure>'; }).join('')+'</div>':'')+'</section>').join('')+
+    '</div>'+(ASKER?'<button type="button" class="want"></button>':'')+'<div class="pz-f"><button type="button" class="pz-p">이전</button><span aria-live="polite"></span><button type="button" class="pz-n">다음</button></div>';
+  const q=s=>w.querySelector(s), tk=q('.tk'), P=q('.pz-p'), N=q('.pz-n');
+  const mark=()=>{ q('.pz-f span').textContent=(p+1)+' / '+L.length; P.disabled=!p; N.textContent=p<L.length-1?'다음':'목록으로'; PICAT=[gi,p]; saveCase(); const b=q('.want'); if(b){ const on=!!CK[ckId(g,L[p].it)]; b.textContent=on?'빠진 사진에 담았습니다 · 빼기':'빠진 사진으로 담기'; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); } };
+  const go=(n,fast)=>{ p=Math.min(Math.max(n,0),L.length-1); tk.scrollTo({left:p*tk.clientWidth,behavior:fast?'instant':'smooth'}); mark(); };
+  let tm; tk.onscroll=()=>{ clearTimeout(tm); tm=setTimeout(()=>{ if(!tk.clientWidth) return; const n=Math.round(tk.scrollLeft/tk.clientWidth); if(n!==p){ p=n; mark(); } },90); };
+  P.onclick=()=>go(p-1); N.onclick=()=>p<L.length-1?go(p+1):history.back(); q('.pz-x').onclick=()=>history.back();
+  if(q('.want')) q('.want').onclick=()=>{ const id=ckId(g,L[p].it); if(CK[id]) delete CK[id]; else CK[id]=true; saveCK(); mark(); };
+  w.querySelectorAll('.sv:not(.n1) figure').forEach(f=>f.onclick=()=>{ const v=f.parentNode, on=v.classList.toggle('big'); v.querySelectorAll('figure').forEach(x=>x.classList.toggle('on',on&&x===f)); });
+  const key=e=>{ if(e.key==='Escape') history.back(); else if(e.key==='ArrowLeft'){ e.preventDefault(); go(p-1); } else if(e.key==='ArrowRight'){ e.preventDefault(); go(p+1); }
+    else if(e.key==='Tab'){ const f=[...w.querySelectorAll('button:not([disabled])')], i=f.indexOf(document.activeElement); e.preventDefault(); f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus(); } };
+  const turn=()=>go(p,true);
+  const shut=()=>{ clearTimeout(tm); window.removeEventListener('popstate',shut); window.removeEventListener('resize',turn); document.removeEventListener('keydown',key); document.documentElement.classList.remove('pz-on'); w.remove(); PICAT=null; saveCase(); if(ASKER&&TAB==='shot'){ const y=window.scrollY; document.getElementById('panel').innerHTML=panelHTML(); bindPanel(); window.scrollTo(0,y); }
+    const b=document.querySelector('button.sh[data-g="'+gi+'"][data-i="'+p+'"]'); if(b){ b.focus({preventScroll:true}); b.scrollIntoView({block:'center'}); } else if(from&&from.focus) from.focus({preventScroll:true}); };
+  history.pushState({pic:1},''); window.addEventListener('popstate',shut); window.addEventListener('resize',turn); document.addEventListener('keydown',key);
+  document.documentElement.classList.add('pz-on'); document.body.appendChild(w); w.focus(); go(p,true);
+}
+
 /* ── 결과 렌더 ── */
 let TAB='now', BUILT=null, CK={};
-const CKKEY='shot-check';
+const CKKEY='shot-check4-'+ROLE;
 try{ const raw=localStorage.getItem(CKKEY); if(raw) CK=JSON.parse(raw)||{}; }catch(e){}
+const ckId=(g,it)=>g.g+'/'+it.t;
+const ckDone=()=>BUILT?BUILT.shots.reduce((a,g)=>a+g.items.filter(it=>CK[ckId(g,it)]).length,0):0;
 const saveCK=()=>{ try{ localStorage.setItem(CKKEY, JSON.stringify(CK)); }catch(e){} };
 
 function renderResult(){
@@ -1935,29 +2463,78 @@ function renderResult(){
       '<span class="tt"><b class="kind">'+esc(T_KIND[S.type]||'사고')+'</b></span></div>'+
     '<div class="d">'+lines(lv.d)+'</div>'+
     
-    (CONTACTS.length
-      ? '<div class="tels">'+CONTACTS.map(c=>
-          '<a class="tel" href="tel:'+esc(c.tel)+'"><b>'+esc(c.label)+'</b>'+
-          (c.name?'<i>'+esc(c.name)+'</i>':'')+'<span>'+esc(c.tel)+'</span></a>').join('')+'</div>'
-      : '')+
+    telHTML()+
     ((infoTarget() && true)?'<div class="cmpl">'+((S.type==='fire'||S.type==='body')?'화재 · 대인 사고는':'다친 분이 있는 건은')+' 인적 · 물적 피해 규모와 관계없이 예외 없이 공유하시기를 권장드립니다.</div>':'')+
     
     '<div class="chips">'+chips().filter(([k,v])=>v&&v!=='없음'&&v!=='해당 없음')
-      .map(([k,v])=>'<span>'+esc(v)+'</span>').join('')+'</div>'+
+      .map(([k,v])=>'<span>'+esc(v)+'</span>').join('')+'<button type="button" class="ed" id="bEdit">답 고치기</button></div>'+
   '</div>';
 
   const nShot = BUILT.shots.reduce((a,g)=>a+g.items.length,0);
-  const done  = Object.values(CK).filter(Boolean).length;
+  const done  = ckDone();
   h+='<div class="tabs" id="tabs">'+
-    [['now','지금 할 일',''],['shot','촬영', done+'/'+nShot],['say','응대',''],['rep','공유','']]
+    [['now','지금 할 일',''],['shot','촬영',''],['say','응대',''],['rep','공유','']]
     .map(([k,t,n])=>'<button class="tab'+(TAB===k?' on':'')+'" data-k="'+k+'">'+esc(t)+
       (n?'<i>'+esc(n)+'</i>':'')+'</button>').join('')+'</div>';
 
   h+='</aside><div class="panel" id="panel">'+panelHTML()+'</div></div>';
-  app.innerHTML='<div class="res t-'+S.type+'"><aside class="side">'+h;
-  bindTabs(); bindPanel();
+  app.innerHTML=againHTML()+'<div class="res t-'+S.type+'"><aside class="side">'+h;
+  bindAgain(); document.getElementById('bEdit').onclick=openEdit;
+  bindTabs(); bindPanel(); warmPics();
   window.scrollTo(0,0);
+  if(PICGO){ const x=PICGO; PICGO=null; openShots(x[0],x[1]); }
 }
+
+/* ── 이어 보기 ── 촬영하러 카메라로 나갔다 오면 화면이 새로 열리는 휴대폰이 있어, 고른 답을 이 휴대폰에만 남긴다.
+   고른 답과 촬영 체크만 저장하고 직접 적은 글은 저장하지 않는다 */
+const CASEKEY='case1-'+ROLE; let AGAIN=null, OLD=null, PICAT=null, PICGO=null;
+function saveCase(){ if(EDIT) return; try{ if(node==='type') return; localStorage.setItem(CASEKEY, JSON.stringify({rev:REV,S,stack,node,TAB,pic:PICAT,at:Date.now()})); }catch(e){} }
+const dropCase=()=>{ OLD=null; try{ localStorage.removeItem(CASEKEY); }catch(e){} };
+function openCase(c){ Object.keys(S).forEach(k=>{ if(k in c.S) S[k]=c.S[k]; }); stack=c.stack; node=c.node; TAB=c.TAB||'now'; OLD=null; AGAIN=c.at; PICGO=TAB==='shot'&&Date.now()-c.at<18e5?c.pic:null; }
+(function(){ try{ const c=JSON.parse(localStorage.getItem(CASEKEY)||'null'); if(!c) return;
+  const h=(Date.now()-c.at)/36e5; if(c.rev!==REV||h>168||!(c.node==='result'||Q[c.node])) return dropCase();
+  if(h<6) openCase(c); else OLD=c; }catch(e){} })();
+const whenTxt=t=>{ const d=new Date(t); return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+d.getHours()+'시 '+String(d.getMinutes()).padStart(2,'0')+'분'; };
+function againHTML(){
+  if(AGAIN) return '<div class="again"><span>'+whenTxt(AGAIN)+'까지 보던 '+esc(T_KIND[S.type]||'사고')+'입니다. 다른 사고이면 처음부터 선택해주세요.</span><button type="button" id="agNew">처음부터</button></div>';
+  if(OLD&&node==='type') return '<div class="again"><span>'+whenTxt(OLD.at)+'에 보던 '+esc(T_KIND[OLD.S.type]||'사고')+'가 있습니다. 새로 시작하면 지워집니다.</span><button type="button" id="agOld">이어서 보기</button></div>';
+  return ''; }
+function bindAgain(){
+  const n=document.getElementById('agNew'), o=document.getElementById('agOld'); AGAIN=null;
+  if(n) n.onclick=()=>askReset(); if(o) o.onclick=()=>{ openCase(OLD); AGAIN=null; render(); }; }
+
+/* 휴대폰의 뒤로 가기 — 열린 창을 닫거나 앞 질문으로. 가이드 밖으로 바로 나가지 않게 한다 */
+const guardBack=()=>{ if(node!=='type'&&!(history.state&&history.state.g)) history.pushState({g:1},''); };
+window.addEventListener('popstate',()=>{ if(document.querySelector('.pz')) return;
+  const w=document.querySelector('.comp,.ask'); if(w){ w.remove(); guardBack(); return; }
+  if(EDIT||stack.length) goBack(); });
+
+/* 답 고치기 — 결과 화면에서 하나만 바꾼다. 촬영 체크는 그대로 남는다 */
+function openEdit(){
+  if(document.querySelector('.ask')) return;
+  const w=document.createElement('div'); w.className='ask'; const tx=x=>typeof x==='function'?x():x;
+  w.innerHTML='<div class="ask-in wide" role="dialog" aria-modal="true"><div class="ask-t">답 고치기</div><div class="ask-d">고칠 질문을 선택해주세요.</div><div class="edl">'+
+    order().filter(n=>n!=='type').map(n=>'<button type="button" data-n="'+n+'"><span>'+esc(tx(Q[n].q))+'</span><b>'+esc(ansText(n))+'</b></button>').join('')+
+    '</div><div class="ask-b"><button class="ask-no">닫기</button></div></div>';
+  document.body.appendChild(w);
+  w.querySelector('.ask-no').onclick=()=>w.remove(); w.onclick=e=>{ if(e.target===w) w.remove(); };
+  w.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{ w.remove(); EDIT=JSON.stringify(S); node=b.dataset.n; render(); window.scrollTo(0,0); });
+}
+
+/* 공유하는 글에 들어갈 내용 — 이 창에서만 쓰고 창을 닫으면 지워진다 */
+const NOTEKEY='case-note-'+ROLE; let NOTE={}; try{ NOTE=JSON.parse(sessionStorage.getItem(NOTEKEY)||'{}')||{}; }catch(e){}
+const saveNote=()=>{ try{ sessionStorage.setItem(NOTEKEY,JSON.stringify(NOTE)); }catch(e){} };
+function clearNote(){ NOTE={}; saveNote(); }
+function noteFields(){
+  return [['at','사고 일시','예: 오늘 오후 2시쯤'],['ord','설치 주문번호',''],['model','모델명 · 제조번호','명판 그대로'],['story','사고 경위','보고 들은 내용 그대로',1]]
+    .concat(S.type==='water'||(S.type==='break'&&S.target==='pipe')?[['act','현장 조치 내용','예: 밸브 잠금, 촬영 후 호스 재체결',1]]:[],
+      S.type==='body'||S.injury==='y'?[['hurt','다친 분 상태 · 병원 이송 여부','확인된 사실만',1]]:[], [['ask','고객 요구사항','들은 그대로',1]]);
+}
+const noteHTML=()=>PRINTING ? sub('확인 내용')+box(noteFields().map(([k,t])=>row(t,(NOTE[k]||'').trim()||'확인 전')))
+  : sub('공유할 내용')+'<div class="nform">'+noteFields().map(([k,t,p,m])=>'<label class="fld"><span>'+esc(t)+'</span>'+
+      (m?'<textarea rows="2" data-nt="'+k+'" placeholder="'+esc(p)+'">'+esc(NOTE[k]||'')+'</textarea>':'<input type="text" autocomplete="off" data-nt="'+k+'" placeholder="'+esc(p)+'" value="'+esc(NOTE[k]||'')+'">')+'</label>').join('')+'</div>'+
+    note('비워 둔 칸은 확인 전으로 표시됩니다. 고객 성함 · 연락처는 적지 않고 전화로 전달하는 것이 안전합니다. 적은 내용은 이 창을 닫으면 지워집니다.')+
+    '<details class="pvw"><summary>보낼 글 미리 보기</summary><pre id="shPv">'+esc(shareText())+'</pre></details>';
 
 const ACT={
   intro:"신분과 방문 사유 안내",
@@ -1970,7 +2547,7 @@ const ACT={
   fhist:"설치 이후 이력 청취",
   ins:"화재보험 청구 절차 안내",
   end:"확인 내용 정리 및 마무리",
-  stop:"밸브 잠금 및 조치 전 상태 촬영",
+  stop:"물 차단 및 조치 전 상태 촬영",
   repro:"누수 지점 확인",
   fix:"응급 조치",
   back:"배관 역류 확인 시 사실 전달",
@@ -1987,12 +2564,14 @@ const ACT={
 };
 const SEQ={
   fire:["intro","injury","p_inv","p_self","photo","no","fhist","remain","ins","end"],
-  water:["intro","stop","repro","fix","back","mgmt","fix2","no","hist","down","liab","end"],
-  break:["intro","photo","late","end"],
+  water:["injury","intro","stop","repro","fix","back","mgmt","fix2","no","hist","down","liab","end"],
+  break:["injury","intro","photo","mgmt","fix2","late","end"],
   body:["first","move","info","photo","wit","end"]
 };
 
-function panelHTML(){ return numbered(panelBody()); }
+let SAYOPEN=false;
+const NEXTT={now:['shot','촬영으로'],shot:['say','응대로'],say:['rep','공유로']};
+function panelHTML(){ return numbered(panelBody())+(!PRINTING&&NEXTT[TAB]?'<button type="button" class="go nextt" id="bTab">'+NEXTT[TAB][1]+'</button>':''); }
 function panelBody(){
   const B=BUILT, lv=level();
   if(TAB==='now'){
@@ -2014,24 +2593,23 @@ function panelBody(){
     h+=B.now;
     return h;
   }
+  if(TAB==='shot'&&!PRINTING) return shotSheet(B);
   if(TAB==='shot'){
     const tot=B.shots.reduce((a,g)=>a+g.items.length,0);
-    const dn=Object.values(CK).filter(Boolean).length;
-    let h='<div class="prog"><div class="pt"><b id="pDone">'+dn+'</b><i>/</i>'+tot+
-      '<span id="pLeft">'+(dn===tot?'모두 확인':(tot-dn)+'개 남음')+'</span></div>'+
-      '<div class="pb"><i id="pBar" style="width:'+(tot?dn/tot*100:0)+'%"></i></div></div>';
+    const dn=ckDone();
+    let h='';
     B.shotNotes.forEach(n=>h+=note(n));
     let i=0, gi=0, opened=false;
     const must=B.shots.filter(g=>g.must), more=B.shots.filter(g=>!g.must);
     const render1=g=>{
-      const ids=g.items.map((_,k)=>'c'+(i+k));
+      const ids=g.items.map(it=>ckId(g,it));
       const gd=ids.filter(x=>CK[x]).length;
-      let r=grp(g.g, g.n, ++gi, gd+'/'+g.items.length, ids.join(','));
+      let r=grp(g.g, g.n, ++gi, '', '');
       r+='<div class="box">'+g.items.map(it=>{
-        const id='c'+(i++);
-        return '<label class="ck"><input type="checkbox" data-id="'+id+'"'+(CK[id]?' checked':'')+
+        const id=ckId(g,it), at=i++;
+        return '<div class="ci'+(picsOf(it).length===1?' one':'')+'"><label class="ck"><input type="checkbox" data-id="'+esc(id)+'"'+(CK[id]?' checked':'')+
           '><span class="bx"></span><span class="tx"><b>'+esc(it.t)+'</b>'+
-          (it.d?'<span>'+esc(it.d)+'</span>':'')+'</span></label>';
+          (it.d?'<span>'+esc(it.d)+'</span>':'')+'</span></label>'+picHTML(it,at)+'</div>';
       }).join('')+'</div>';
       return r;
     };
@@ -2047,21 +2625,19 @@ function panelBody(){
     const ord=SEQ[S.type]||[];
     const seq=ord.map(id=>B.says.find(x=>x.id===id)).filter(Boolean);
     const qs=B.says.filter(x=>ord.indexOf(x.id)<0);
-    const card=(s,i)=>'<div class="say">'+
-      (i!=null
-        ? (s.when?'<div class="eyebrow">'+esc(s.when)+'</div>':'')+
-          '<div class="stp"><b>'+esc(ACT[s.id]||s.when)+'</b></div>'
-        : '<div class="stp"><b>'+esc(s.when)+'</b></div>')+
-      s.lines.map(l=>'<div class="line">'+esc(l)+'</div>').join('')+
-      (s.no?'<div class="no">'+lines(s.no)+'</div>':'')+'</div>';
+    const card=(s,i)=>{
+      const hd=(i!=null&&s.when?'<div class="eyebrow">'+esc(s.when)+'</div>':'')+'<div class="stp"><b>'+esc(i!=null?(ACT[s.id]||s.when):s.when)+'</b></div>';
+      const bd=s.lines.map(l=>'<div class="line">'+esc(l)+'</div>').join('')+(s.no?'<div class="no">'+lines(s.no)+'</div>':'');
+      return PRINTING?'<div class="say">'+hd+bd+'</div>':'<details class="say"'+(SAYOPEN?' open':'')+'><summary>'+hd+'</summary><div class="bd">'+bd+'</div></details>'; };
     let h='<div class="denywrap"><div class="dh">'+NUM+'답변 시 유의 사항</div>'+
       '<p class="dlead">아래 사항은 현장에서 바로 답변하기보다 확인 후 안내드리는 것이 좋습니다.</p>'+
       '<div class="deny">'+box(denyRows().map(([a,b])=>row('',a,b)))+'</div></div>';
-    h+=sub('상황별 참고')+'<div class="box flow">'+seq.map(x=>card(x,1)).join('')+'</div>';
+    h+=(PRINTING?sub('상황별 참고'):'<div class="shead">'+sub('상황별 참고')+'<button type="button" id="bSayAll">'+(SAYOPEN?'모두 접기':'모두 펼치기')+'</button></div>')+'<div class="box flow">'+seq.map(x=>card(x,1)).join('')+'</div>';
     if(qs.length) h+=sub('질문을 받으면')+'<div class="box">'+qs.map(x=>card(x)).join('')+'</div>';
     return h;
   }
   let h=sub('공유 절차')+reportRows(lv, B.reportExtra);
+  h+=noteHTML();
   h+='<div class="tools"><button class="primary" id="bShare">공유하기</button>'+
      '<button id="bPrint">인쇄 · PDF 저장</button></div>';
   h+=
@@ -2074,24 +2650,32 @@ function bindTabs(){
   document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
     TAB=b.dataset.k;
     document.querySelectorAll('.tab').forEach(x=>x.className='tab'+(x.dataset.k===TAB?' on':''));
-    const p=document.getElementById('panel'); p.innerHTML=panelHTML(); bindPanel();
-    window.scrollTo(0,0);
+    const p=document.getElementById('panel'); p.innerHTML=panelHTML(); bindPanel(); saveCase();
+    /* 요약까지 올라가지 않고 고른 탭의 첫머리로 */
+    const t=document.getElementById('tabs'), y=p.getBoundingClientRect().top+window.scrollY-t.offsetHeight-document.querySelector('header').offsetHeight;
+    if(window.scrollY>y||TAB==='shot') window.scrollTo(0,Math.max(0,y));
   });
 }
 function bindPanel(){
   document.querySelectorAll('.ck input').forEach(inp=>inp.onchange=()=>{
-    CK[inp.dataset.id]=inp.checked; saveCK();
+    CK[inp.dataset.id]=inp.checked; saveCK(); saveCase();
     const n=BUILT.shots.reduce((a,g)=>a+g.items.length,0);
-    const d=Object.values(CK).filter(Boolean).length;
+    const d=ckDone();
     const t=document.querySelector('.tab[data-k="shot"] i'); if(t) t.textContent=d+'/'+n;
     const pd=document.getElementById('pDone'); if(pd) pd.textContent=d;
     const pl=document.getElementById('pLeft'); if(pl) pl.textContent = d===n?'모두 확인':(n-d)+'개 남음';
     const pb=document.getElementById('pBar'); if(pb) pb.style.width=(n?d/n*100:0)+'%';
     document.querySelectorAll('.grp[data-ids]').forEach(g=>{
-      const ids=g.dataset.ids.split(',');
+      const ids=g.dataset.ids.split('¦');
       const u=g.querySelector('u'); if(u) u.textContent=ids.filter(x=>CK[x]).length+'/'+ids.length;
     });
   });
+
+  bindSheet();
+
+  const ba=document.getElementById('bSayAll'); if(ba) ba.onclick=()=>{ SAYOPEN=!SAYOPEN; ba.textContent=SAYOPEN?'모두 접기':'모두 펼치기'; document.querySelectorAll('details.say').forEach(d=>d.open=SAYOPEN); };
+  const bt=document.getElementById('bTab'); if(bt) bt.onclick=()=>document.querySelector('.tab[data-k="'+NEXTT[TAB][0]+'"]').click();
+  document.querySelectorAll('[data-nt]').forEach(i=>i.oninput=()=>{ NOTE[i.dataset.nt]=i.value; saveNote(); document.getElementById('shPv').textContent=shareText(); });
 
   const sh=document.getElementById('bShare');
   if(sh) sh.onclick=()=>doShare();
@@ -2107,12 +2691,12 @@ function shareText(){
   lines.push('['+kind+' 현장 확인]');
   chips().forEach(([k,v])=>{ if(v) lines.push('· '+k+' : '+v); });
   lines.push('· 공유 시점 : '+lv.t);
-  const done=Object.keys(CK).filter(k=>CK[k]).length;
+  const done=ckDone();
   const total=(BUILT&&BUILT.shots)?BUILT.shots.reduce((a,g)=>a+g.items.length,0):0;
-  if(total) lines.push('· 촬영 : '+done+' / '+total);
+  lines.push('', '[확인 내용]');
+  noteFields().forEach(([k,t])=>lines.push('· '+t+' : '+((NOTE[k]||'').trim()||'확인 전')));
   lines.push('');
   lines.push('사고 현장 대응 가이드');
-  lines.push(location.href.split('#')[0]);
   return fillP(lines.join('\n'));
 }
 
@@ -2148,11 +2732,12 @@ function buildPrint(){
   const keep=TAB;
   const T={now:'지금 할 일',shot:'촬영',say:'응대',rep:'공유'};
   let body='';
+  PRINTING=true;
   ['now','shot','say','rep'].forEach(k=>{
     TAB=k;
     body+='<section class="pchunk"><h2 class="ph">'+T[k]+'</h2>'+panelHTML()+'</section>';
   });
-  TAB=keep;
+  TAB=keep; PRINTING=false;
   const link=[...document.querySelectorAll('link[rel=stylesheet]')].map(x=>x.outerHTML).join('');
   const kind=(T_KIND[S.type]||'사고');
   const now=new Date();
@@ -2275,7 +2860,7 @@ function buildPrint(){
     w.document.open(); w.document.write(fillP(html)); w.document.close();
     // 체크 상태 반영
     setTimeout(()=>{ try{
-      w.document.querySelectorAll('.ck input').forEach(inp=>{ if(CK[inp.dataset.id]) inp.checked=true; });
+      w.document.querySelectorAll('.ck input').forEach(inp=>{  });
     }catch(e){} }, 200);
     return;
   }
@@ -2292,7 +2877,7 @@ function buildPrint(){
 function bindComp(){
   const b=document.getElementById('hComp');
   if(!b) return;
-  b.hidden = !(node!=='role');
+  b.hidden = !(node==='type'||node==='result');   /* 질문에 답하는 동안에는 보이지 않는다 */
   b.onclick=()=>openComp();
 }
 
@@ -2300,7 +2885,7 @@ function bindComp(){
 function bindReset(){
   const r=document.getElementById('hReset');
   if(!r) return;
-  r.hidden = (node!=='result');
+  r.hidden = (node==='type'||!!EDIT);
   r.onclick=()=>askReset();
 }
 
@@ -2310,7 +2895,7 @@ function askReset(){
   w.className='ask';
   w.innerHTML='<div class="ask-in">'+
     '<div class="ask-t">처음부터 다시 하시겠습니까?</div>'+
-    '<div class="ask-d">선택한 내용과 촬영 체크가 모두 지워집니다.</div>'+
+    '<div class="ask-d">선택한 내용과 적은 내용이 모두 지워집니다.</div>'+
     '<div class="ask-b"><button class="ask-no">취소</button>'+
     '<button class="ask-yes">처음부터</button></div></div>';
   document.body.appendChild(w);
@@ -2319,7 +2904,7 @@ function askReset(){
   w.onclick=e=>{ if(e.target===w) close(); };
   w.querySelector('.ask-yes').onclick=()=>{
     close();
-    Object.keys(S).forEach(k=>S[k]=(k==='flags'||k==='org'||k==='hist')?[]:null);
+    clearS(); clearNote(); dropCase(); EDIT=null; AGAIN=null;
     CK={}; saveCK(); TAB='now'; stack=[]; node='type'; render();
   };
 }
@@ -2329,6 +2914,7 @@ function render(){
     node==='result' ? ({fire:'화재사고',water:'누수사고',break:'파손사고',body:'대인사고'}[S.type]||'사고')+' 대응'
                     : '사고 현장 대응 가이드';
   progress(); bindComp(); bindReset();
+  saveCase(); guardBack();
   if(node==='result') renderResult();
   else if(node==='soon') renderSoon();
   else renderQ();
@@ -2336,7 +2922,7 @@ function render(){
 if(!PARTNER){
   const g=document.getElementById('gate');
   if(g) g.hidden=false;
-  const h=document.querySelector('header'); if(h) h.style.display='none';
+  document.querySelectorAll('header,.notice').forEach(x=>x.style.display='none');
 } else {
 render();
 }
@@ -2364,7 +2950,7 @@ const A2HS_IMG='data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHCAkIB
   window.addEventListener('beforeinstallprompt', e=>{ e.preventDefault(); prompt=e; });
 
   const show=()=>{
-    if(document.querySelector('.a2hs')) return;
+    if(document.querySelector('.a2hs')||node!=='type') return;   /* 답하는 중에는 가리지 않는다 */
     const w=document.createElement('div');
     w.className='a2hs';
     if(inApp){
@@ -2416,6 +3002,8 @@ if('serviceWorker' in navigator && location.protocol.startsWith('http')){
     navigator.serviceWorker.register('sw.js').catch(()=>{});
   });
 }
+
+{const hd=document.querySelector('header'),f=()=>document.documentElement.style.setProperty('--htop',hd.offsetHeight+'px');f();new ResizeObserver(f).observe(hd)}
 </script>
 </body>
 </html>
