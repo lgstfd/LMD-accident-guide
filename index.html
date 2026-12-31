@@ -1091,7 +1091,7 @@ const Q = {
       { v:"yes",  t:"확인함" },
       { v:"none", t:"확인 안 함 — 도면이 없었음", d:"관리사무소에 도면 미보유" },
       { v:"nog",  t:"확인 안 함 — 요청했으나 받지 못함" },
-      { v:"no",   t:"확인 안 함 — 요청하지 않음" },
+      { v:"no",   t:"확인하지 못함" },
     ]
   },
   elapsed: {
@@ -1523,7 +1523,7 @@ function wetShots(B,W,sd){
     { t:"제품 및 주변 설치 상태 전경", d:"제품 · 연결된 배관 · 바닥이 한 장에 들어오게 두세 걸음 물러나서", p:"far_"+k },
     { t:"피해 범위", d:(W.wet||"젖은 자국 경계가 모두 보이게. 말랐으면 남은 자국을")+". 닦기 전에", p:"wet_"+k },
   ].concat(W.inn||[], W.out||[], [
-    { t:"누수 발생 지점 근접", d:"빠진 곳 · 벌어진 틈 등 체결부의 상태가 보이는 대로 나오게. 어디서 샜는지 확인되지 않으면 체결부를 근접으로 한 장씩", p:({water:"near",fridge:"far_fridge2 x_fridgeA",dish:"far_dish0 x_dishA",wash:"far_wash0 x_washD",tower:"far_tower0 x_towerA",sin:"far_sin1 x_sinA",sout:"far_sout0 x_soutA",win:"far_win0 x_winA",wout:"far_wout0 x_woutA",robot:""})[k] },
+    { t:"누수 발생 지점 근접", d:"빠진 곳 · 벌어진 틈 등 체결부의 상태가 보이는 대로 나오게. 어디서 샜는지 확인되지 않으면 체결부를 근접으로 한 장씩", p:({water:"near",fridge:"far_fridge2 x_fridgeA",dish:"far_dish0 x_dishA",wash:"far_wash0 x_washD",tower:"far_tower0 x_towerA",sin:"far_sin1 x_sinA",sout:"far_sout0 x_soutA",win:"far_win0 x_winA",wout:"far_wout0 x_woutA",robot:"far_robot_in1 r_leak"})[k] },
     { t:"명판", d:"모델명과 제조번호가 읽히게 정면에서", p:"plate" },
   ], downOf())});
   if(sd==='seal') B.shots.push({g:'마감부', must:true, items:SEAL_SHOTS});
@@ -1691,9 +1691,9 @@ const SAY_B = [
   ], no:"\"저희 잘못으로\", \"저희 때문에\" 등 원인 전제 표현도 동일합니다." },
   { id:"photo", when:"촬영 양해", lines:[
     "복구 방법 판단을 위해 파손 부위와 주변 상태 촬영이 필요함을 설명하는 것이 좋습니다.",
-    "크기 확인을 위해 자를 함께 놓고 촬영하시기를 권장드립니다.",
+    "크기를 알 수 있게 촬영하시기를 권장드립니다. 줄자가 있으면 함께 놓고 한 장 더.",
     "꺼리실 경우 — 확인에 필요한 범위로 한정하고 다른 용도로 사용하지 않음을 안내하는 것이 좋습니다.",
-  ], no:"전경 · 범위 · 근접 · 크기 비교물 — 근접만으로는 규모 확인 불가" },
+  ], no:"전경 · 범위 · 근접 — 근접만으로는 규모 확인 불가" },
   { id:"cost", when:"\"얼마나 물어주냐 · 언제 고쳐주냐\"", lines:[
     "금액과 방법은 확인 후 정해지는 사항이라 현장 답변이 어렵다는 점을 안내하는 것이 좋습니다.",
     "확인한 내용을 전달하고, 확인되는 대로 회신하겠다고 안내하는 것이 좋습니다.",
@@ -1757,7 +1757,7 @@ const SAY_D = [
     "그 외 — 통증이 가벼워 보여도 병원 진료를 안내하는 것이 좋습니다.",
   ], no:"상태 확인이 우선입니다. 사진과 사실 확인은 그 이후이며, 무리한 이동은 위험할 수 있습니다." },
   { id:"move", when:"이송 요청이 있는 경우", lines:[
-    "고객이 원하는 경우 가까운 병원까지 동행이 가능함을 안내하는 것이 좋습니다.",
+    "동행 여부는 @@P@@ 업무 담당자와 상의한 뒤 안내하는 것이 좋습니다.",
     "진료 결과를 알려주시면 그대로 전달한다는 점을 안내하는 것이 좋습니다.",
   ], no:"이송은 요청이 있는 경우에만 하는 것이 좋습니다. 접수나 비용 결제는 하지 않는 것이 좋습니다. 이송하지 않은 경우 진료 결과 회신이 확인 대상입니다." },
   { id:"nopay", when:"\"치료비는 어떻게 되냐\"", lines:[
@@ -1930,7 +1930,7 @@ const T_ACF={sin:"스탠드 매립",sout:"스탠드 일반",win:"벽걸이 매�
 const T_SIDE={in:"급수",out:"배수",both:"급수 · 배수",hole:"타공",seal:"마감 미흡",'?':"누수 위치 미확인"};
 const T_ELAPSED={d0:"당일",m1:"1개월 이내",y1:"1개월 ~ 1년",y3:"1년 ~ 3년",y3p:"3년 초과","?":"설치일 미확인"};
 const T_ROUTE={self:"작업 중 현장에서 발견",cust:"고객 직접 알림",svc:"서비스 통보",down:"아랫집 · 관리사무소 알림"};
-const T_DRILL={yes:"도면 확인함",none:"도면 없었음",nog:"요청했으나 미수령",no:"요청하지 않음"};
+const T_DRILL={yes:"도면 확인함",none:"도면 없었음",nog:"요청했으나 미수령",no:"도면 확인하지 못함"};
 const T_SPREAD={1:"설치 주변 한정",2:"세대 내 확산",3:"아랫집 · 인접 세대 확산"};
 const T_SCALE={1:"소규모",2:"세대 내 확산",3:"인접 세대 확산"};
 const T_WHEN={self:"미신고 · 고객 자체 진화",rep:"소방 · 경찰 신고 건"};
@@ -1961,17 +1961,17 @@ function level(){
     return {h:"오늘 안에 공유", t:"당일 공유", d:"피해 규모는 촬영본으로 판단합니다. 확인한 내용을 ⟪오늘 안에⟫ 공유하시기를 권장드립니다."};
   }
   if (S.spread===3) return {h:"지금 바로 전화로 공유", t:"즉시 유선 공유", d:"아랫집 · 인접 세대로 확산된 건입니다. ⟪지금 바로 전화로⟫ 공유하시기를 권장드립니다. 보험사 접촉이 발생할 수 있습니다."};
-  return {h:"오늘 안에 공유", t:"당일 공유", d:"조치 완료 여부와 무관하게 ⟪오늘 안에⟫ 전건 공유하시기를 권장드립니다."};
+  return {h:"오늘 안에 공유", t:"당일 공유", d:"조치 완료 여부와 무관하게 ⟪오늘 안에⟫ 공유하시기를 권장드립니다."};
 }
 
 const DEPT=["@@P@@ 담당자"];
 function scope(){
   const f=S.flags||[];
   const esc1=f.includes('voc')||f.includes('third');
-  if(esc1) return {n:3, t: true ? "전건 공유 · 상향 대상" : "전건 공유 · 상향 대상",
-    d: true ? "대외 확산이 예상되는 건입니다. 피해 금액과 관계없이 공유 대상입니다." : "대외 확산이 예상되는 건입니다. 피해 금액과 관계없이 공유 대상입니다."};
-  if(infoTarget()) return {n:3, t: true ? "규모 무관 전건 공유" : "규모 무관 전건 공유",
-    d: false ? "화재 · 대인 사고와 다친 분이 있는 건은 규모와 무관하게 전건 공유 대상입니다." : "화재 · 대인 사고와 다친 분이 있는 건은 규모와 무관하게 전건 공유 대상입니다."};
+  if(esc1) return {n:3, t: true ? "공유 권장" : "공유 권장",
+    d: true ? "대외 확산이 예상되는 건입니다. 피해 금액과 관계없이 공유하시기를 권장드립니다." : "대외 확산이 예상되는 건입니다. 피해 금액과 관계없이 공유하시기를 권장드립니다."};
+  if(infoTarget()) return {n:3, t: true ? "규모와 무관하게 공유" : "규모와 무관하게 공유",
+    d: false ? "화재 · 대인 사고와 다친 분이 있는 건은 규모와 무관하게 공유하시기를 권장드립니다." : "화재 · 대인 사고와 다친 분이 있는 건은 규모와 무관하게 공유하시기를 권장드립니다."};
   return {n:1, t:"@@P@@ 1차 확인",
     d: true ? "피해 규모는 확인한 내용을 바탕으로 이후 단계에서 판단합니다." : "피해 규모는 @@P@@에서 1차 확인하며, 자기부담금 기준을 넘을 것으로 예상되거나 판단이 어려운 경우 이후 단계로 공유하시기를 권장드립니다."};
 }
@@ -2050,7 +2050,7 @@ function buildFire(){
     d:(false?"설치 이력 확인이 필요합니다. ":"설치 이력 확인이 필요합니다. ")+"이전설치 시기 · 시공 주체 확인 대상"});
   if(S.felapsed==='y3'||S.felapsed==='y3p'||S.felapsed==='?')
     B.alerts.push({t:"설치 후 시간이 지난 건",
-      d:"설치 시점과 화재 발생 사이에 간격이 있는 건 — 그 사이 사용 환경 · 이력 확인 대상. 설치 원인 여부는 단정하기보다 확인된 내용을 남기는 것이 좋으며, 화재는 경과 기간과 무관하게 전건 공유 대상입니다."});
+      d:"설치 시점과 화재 발생 사이에 간격이 있는 건 — 그 사이 사용 환경 · 이력 확인 대상. 설치 원인 여부는 단정하기보다 확인된 내용을 남기는 것이 좋으며, 화재는 경과 기간과 무관하게 공유하시기를 권장드립니다."});
   B.alerts.push({t:"안전 확인이 먼저", d:"불이나 연기가 남아 있으면 들어가지 않는 것이 좋습니다. "+(wh==='rep'?"소방 · 경찰의 통제가 끝났는지 확인하는 것이 좋습니다. ":"")+"차단기가 내려가 있는지 확인하고, 탄 제품과 콘센트에는 다시 전기를 넣지 않도록 안내하는 것이 좋습니다. 타거나 남은 전선 · 부품은 버리지 않고 그 자리에 두도록 안내하는 것이 좋습니다.", hard:true});
   if(inj) B.alerts.push({t:"인명피해 건",
     d:"즉시 유선으로 "+nextName()+"에게 사고 사항 공유 후 후속 확인이 진행됩니다.", hard:true});
@@ -2148,10 +2148,10 @@ function buildWater(){
   if(W) wetShots(B,W,sd);
   else {
   B.shots.push({g:'조치 전', must:true, n:'손대기 전에', items:[
-    { t:"실내 전경", d:"누수 위치가 집 안 어디인지 확인되게. 여러 방향에서" },
-    { t:"제품 및 주변 설치 상태 전경", d:"제품과 체결부 · 배관이 함께 보이게" },
-    { t:"물이 고인 범위 · 젖은 자국 경계", d:"경계가 어디까지인지 바닥 · 벽면 전체가 들어오게" },
-    { t:"누수 발생 지점 근접", d:"전경을 촬영한 뒤에" },
+    { t:"실내 전경", d:"누수 위치가 집 안 어디인지 확인되게. 여러 방향에서", p:"wk1" },
+    { t:"제품 및 주변 설치 상태 전경", d:"제품과 체결부 · 배관이 함께 보이게", p:"wk2" },
+    { t:"물이 고인 범위 · 젖은 자국 경계", d:"경계가 어디까지인지 바닥 · 벽면 전체가 들어오게", p:"wk3" },
+    { t:"누수 발생 지점 근접", d:"전경을 촬영한 뒤에", p:"far_wk wk4" },
   ]});
 
   if(isWork){
@@ -2179,7 +2179,7 @@ function buildWater(){
     { t:"조치 후 재현으로 해소 확인", c:1, d:"해소되지 않으면 그 사실을 즉시 공유" },
   ]});
   B.shots.push({g:'피해 범위', must:true, items:[
-    { t:"세대 내 피해 범위", d:"바닥 · 벽 · 가구 · 가전. 방마다 전경 1매 이상, 젖은 자국 경계가 보이게" },
+    { t:"세대 내 피해 범위", d:"바닥 · 벽 · 가구 · 가전. 방마다 전경 1매 이상, 젖은 자국 경계가 보이게", p:"wk5" },
     ...downOf(),
   ]});
   }
@@ -2209,7 +2209,7 @@ function buildBreak(){
 
   addInfoReport(B);
   if(tg==='pipe') B.alerts.push({t:"안전 확인이 먼저", d:"전선이 손상된 것으로 보이면 차단기를, 가스 배관으로 보이면 가스 밸브를 먼저 확인하는 것이 좋습니다. 공용배관이나 난방배관으로 보이면 손대기 전에 관리사무소에 알리도록 안내하는 것이 좋습니다.", hard:true});
-  B.alerts.push({t:"금액은 이후 확인 과정에서 정해집니다", d:"피해 규모는 촬영본으로 확인됩니다. "+(tg==="pipe"?"타공 위치 전경 · 타공부 근접 · 손상된 배관이나 전선":"전경 · 범위 · 근접 · 크기 비교물")+" — 근접만으로는 규모 확인 불가", hard:true});
+  B.alerts.push({t:"금액은 이후 확인 과정에서 정해집니다", d:"피해 규모는 촬영본으로 확인됩니다. "+(tg==="pipe"?"타공 위치 전경 · 타공부 근접 · 손상된 배관이나 전선":"전경 · 범위 · 근접")+" — 근접만으로는 규모 확인 불가", hard:true});
   if((S.flags||[]).includes('voc') || (S.flags||[]).includes('third'))
     B.alerts.push({t:"대외 확산 예상 건",
       d:"외부기관 접촉 또는 소비자원 · 법적 대응이 언급된 건입니다. 피해 금액이 ⟪자기부담금 기준⟫ 이하로 예상되더라도 공유하시기를 권장드립니다."});
@@ -2241,11 +2241,10 @@ function buildBreak(){
   ] : [
     { t:"실내 전경", d:"파손 부위가 집 안 어디인지 확인되게. 여러 방향에서", p:tg==='bld'?"b_b1_1":"b_o1_1" },
     { t:"설치 진입 · 이동 경로 전경", d:"현관에서 설치 위치까지. 경로상 위치인지 판단 근거", p:"b_b1_2" },
-    { t:"파손 부위가 포함된 공간 전체", d:"방 · 벽면 전체에서 어느 위치인지", p:tg==='bld'?"b_b1_3":"" },
+    { t:"파손 부위가 포함된 공간 전체", d:"방 · 벽면 전체에서 어느 위치인지", p:tg==='bld'?"b_b1_3":"b_o1_7" },
   ]});
   if(tg!=='pipe') B.shots.push({g:'파손 상태', must:true, n:'같은 자리를 근접으로', items:[
-    { t:"파손 부위 근접", d:"깊이 · 형태가 보이게", p:({bld:"b_b1_3 b_b1_4",obj:"b_o1_1 b_o1_3",car:"b_c1_2 b_c2_5"})[tg] },
-    { t:"크기 비교물을 대고 촬영", d:"줄자 · 자 · 동전 등. 사진만으로는 규모가 확인되지 않습니다", p:({bld:"b_b1_5",obj:"b_o1_4",car:""})[tg] },
+    { t:"파손 부위 근접", d:"깊이 · 형태가 보이게. 줄자가 있으면 대고 한 장 더", p:({bld:"b_b1_3 b_b1_4",obj:"b_o1_1 b_o1_3",car:"b_c1_2 b_c2_5"})[tg] },
     ...(SHOTS_B[tg]||[]),
     { t:"설치 제품 명판", c:tg==='car'?1:0, d:(tg==='car'?'제품이 닿은 것으로 보이는 경우. ':'')+"모델명과 제조번호가 읽히게 정면에서. 아직 포장된 상태면 상자 라벨", p:"plate_x" },
   ]});
@@ -2254,7 +2253,7 @@ function buildBreak(){
 
   B.says=(tg==='pipe'?SAY_W.filter(s=>s.id==='mgmt'||s.id==='fix2'):[]).concat(SAY_B).filter(s=>{ if(s.flag) return f.includes(s.flag); if(s.late) return late; return true; });
   hurtMore(B); rankAlerts(B);
-  B.reportExtra=tg==='pipe'?' · 도면 확인 여부':' · 크기 비교 촬영본';
+  B.reportExtra=tg==='pipe'?' · 도면 확인 여부':'';
   return B;
 }
 
@@ -2325,8 +2324,8 @@ function reportRows(lv, extra){
     row('지금 알릴 곳', (ROLES[ROLE]||{}).next || '@@P@@ 담당자', (ROLES[ROLE]||{}).to || ''),
     row('최종 공유 범위',scope().t,scope().d),
     row('시점',lv.h||lv.t),
-    row('함께 제출','촬영본 · 영상 전체'+(extra||'')),
-    row('즉시 통보', needCall() ? '입원 · 수술 등 다친 분의 상태가 달라지거나 진단서가 발급된 경우'
+    row('함께 전달','촬영본 · 영상 전체'+(extra||'')),
+    row('상황이 달라진 경우', needCall() ? '입원 · 수술 등 다친 분의 상태가 달라지거나 진단서가 발급된 경우'
         : (S.type==='water'&&S.side==='hole')||(S.type==='break'&&S.target==='pipe') ? '공용배관 · 전선 손상으로 다른 세대의 단수 · 정전 · 난방 중단이 확인되는 경우'
         : S.type==='fire' ? '증거물 폐기 · 현장 정리 예정이 확인되는 경우'
         : S.type==='body' ? '입원 · 수술 · 진단서 발급 등 상태 변화가 확인되는 경우. 진료 결과 회신 시 포함'
@@ -2386,7 +2385,7 @@ const PLATED={acs:'실내기 오른쪽 옆면. ',acw:'실내기 오른쪽 옆면
 const descOf=it=>{ if(it.p!=='plate') return it.d||''; if(S.type==='fire') return S.fprod==='ac'?'실내기는 오른쪽 옆면, 실외기는 오른쪽 옆면 또는 뒷면. '+it.d:it.d; const p=S.prod;
   return (p==='ac'?PLATED.acs:PLATED[p]||'')+it.d; };
 /* 같은 항목이라도 제품에 맞는 그림으로 */
-const byProd=k=>{ if(k==='plate') return PLATEOF(); if(S.type!=='water') return k; const p=S.prod;
+const byProd=k=>{ if(k==='plate') return PLATEOF(); if(S.work==='tank'&&/^(far_wk|wk[1-4])$/.test(k)) return k+'s'; if(S.type!=='water') return k; const p=S.prod;
   if(k==='h_1_1') return p==='tv'?'hx_tv':p==='tower'?'hx_tower':SINKP[p]?'hx_sink':k;
   const m=/^x_1_([145])$/.exec(k); if(!m) return k; const n=m[1];
   if(p==='dish') return 'xd_'+n; if(p==='wash'||p==='tower') return 'xw_'+n;
@@ -2444,12 +2443,12 @@ function sheetHTML(g,gi){
 function shotSheet(B){
   const A=B.shots.filter(g=>g.must).concat(B.shots.filter(g=>!g.must)), at=g=>B.shots.indexOf(g);
   const op=A.filter((g,i)=>sgOpen(g,i)), cl=A.filter((g,i)=>!sgOpen(g,i));
-  let h='<p class="hint">'+(ASKER?'그림을 눌러 받은 사진과 비교하고, 빠진 사진은 담아 두면 한 번에 요청할 수 있습니다.':(A[0].must?'':'필수 촬영사항은 아닙니다. ')+'그림을 누르면 크게 보입니다.')+'</p>'+(ASKER?askHTML():''), said=false;
+  let h='<p class="hint">'+(ASKER?'그림을 눌러 받은 사진과 비교하고, 빠진 사진은 담아 두면 한 번에 요청할 수 있습니다.':'필수 촬영사항은 아닙니다. 그림을 누르면 크게 보입니다.')+'</p>'+(ASKER?askHTML():''), said=false;
   const say=g=>{ if(!said&&!g.must){ said=true; return true; } };
   op.forEach(g=>{ say(g); h+=grp(g.g,g.n,1,'','')+sheetHTML(g,at(g)); });
   if(cl.length){ h+=sub('해당하는 경우 함께 촬영');
     cl.forEach(g=>{ say(g); h+='<details class="more" data-gn="'+esc(g.g)+'"'+(SGO[g.g]?' open':'')+'><summary><b>'+esc(g.g)+'</b><span>'+esc(sgItems(g).map(x=>x.it.t).join(', '))+'</span></summary>'+(g.n?note(g.n):'')+sheetHTML(g,at(g))+'</details>'; }); }
-  if(said) h+=note('사진 촬영은 사고 조사 시 중요한 증거자료로 활용될 수 있습니다. '+(A[0].must?'해당하는 경우의 사진은 ':'')+'필수 촬영사항은 아니며, 객관적 원인 파악을 위한 내용으로 확인해 주시기 바랍니다.');
+  if(said) h+=note('사진 촬영은 사고 조사 시 중요한 증거자료로 활용될 수 있습니다. '+'필수 촬영사항은 아니며, 객관적 원인 파악을 위한 내용으로 확인해 주시기 바랍니다.');
   B.shotNotes.forEach(n=>h+=note(n));
   return h+note('목록에 없더라도 특이한 부분은 촬영본이 도움이 됩니다. 판단은 하지 않는 것이 좋습니다.');
 }
@@ -2500,7 +2499,7 @@ function renderResult(){
     '<div class="d">'+lines(lv.d)+'</div>'+
     
     telHTML()+
-    ((infoTarget() && true)?'<div class="cmpl">'+((S.type==='fire'||S.type==='body')?'화재 · 대인 사고는':'다친 분이 있는 건은')+' 인적 · 물적 피해 규모와 관계없이 예외 없이 공유하시기를 권장드립니다.</div>':'')+
+    ((infoTarget() && true)?'<div class="cmpl">'+((S.type==='fire'||S.type==='body')?'화재 · 대인 사고는':'다친 분이 있는 건은')+' 인적 · 물적 피해 규모와 관계없이 공유하시기를 권장드립니다.</div>':'')+
     
     '<div class="chips">'+chips().filter(([k,v])=>v&&v!=='없음'&&v!=='해당 없음')
       .map(([k,v])=>'<span>'+esc(v)+'</span>').join('')+'<button type="button" class="ed" id="bEdit">답 고치기</button></div>'+
@@ -2562,7 +2561,7 @@ const NOTEKEY='case-note-'+ROLE; let NOTE={}; try{ NOTE=JSON.parse(sessionStorag
 const saveNote=()=>{ try{ sessionStorage.setItem(NOTEKEY,JSON.stringify(NOTE)); }catch(e){} };
 function clearNote(){ NOTE={}; saveNote(); }
 function noteFields(){
-  return [['at','사고 일시','예: 오늘 오후 2시쯤'],['ord','설치 주문번호',''],['model','모델명 · 제조번호','명판 그대로'],['story','사고 경위','보고 들은 내용 그대로',1]]
+  return [['at','사고 일시','예: 오늘 오후 2시쯤'],['ord','설치 주문번호','']].concat(S.type==='fire'&&S.fprod==='etc'||S.type==='break'||S.type==='body'?[['prod',S.type==='fire'?'불이 난 제품':'설치 · 배송한 제품','예: 냉장고']]:[],[['model','모델명 · 제조번호','명판 그대로'],['story','사고 경위','보고 들은 내용 그대로',1]])
     .concat(S.type==='water'||(S.type==='break'&&S.target==='pipe')?[['act','현장 조치 내용','예: 밸브 잠금, 촬영 후 호스 재체결',1]]:[],
       S.type==='body'||S.injury==='y'?[['hurt','다친 분 상태 · 병원 이송 여부','확인된 사실만',1]]:[], [['ask','고객 요구사항','들은 그대로',1]]);
 }
@@ -2590,7 +2589,7 @@ const ACT={
   down:"아랫집 피해 범위 확인",
   late:"발견 시점과 그 사이 작업 이력 청취",
   first:"상태 확인 및 병원 안내",
-  move:"이송 요청 시 동행",
+  move:"이송 요청 시 안내",
   info:"인적사항과 사고 경위 확인",
   wit:"목격자 확보",
   liab:"일상생활배상책임 담보 가입 여부 확인",
